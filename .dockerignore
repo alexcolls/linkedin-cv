@@ -33,15 +33,16 @@ output/
 *.pdf
 .env
 .env.local
-poetry.lock
+sessions/
+.session/
 .pre-commit-config.yaml
 
 # Documentation
-README.md
 CHANGELOG.md
 PROJECT_SUMMARY.md
 docs/
 *.md
+!README.md
 
 # CI/CD
 .github/
