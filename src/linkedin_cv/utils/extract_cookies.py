@@ -91,7 +91,9 @@ def main():
     session_dir = Path.cwd() / ".session"
     session_dir.mkdir(exist_ok=True)
     session_file = session_dir / "linkedin_session.json"
-    with open(session_file, "w") as f:
+    # Session cookies are credentials: owner-only, like the scraper's own session file
+    fd = os.open(session_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
         json.dump(cookies, f, indent=2)
 
     print(f"✅ Saved to: {session_file}")
