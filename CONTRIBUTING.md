@@ -37,7 +37,7 @@ By participating in this project, you agree to maintain a respectful and collabo
 
 Before you begin, ensure you have the following installed:
 
-- **Python 3.11+** ([Download](https://www.python.org/downloads/))
+- **Python 3.11.5+** ([Download](https://www.python.org/downloads/))
 - **uv** for dependency management ([Install Guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **Git** for version control
 

@@ -1,11 +1,11 @@
 [project]
 name = "linkedin-cv"
-version = "1.1.0"
+version = "1.1.1"
 description = "Generate beautiful, themeable PDF and HTML CVs from LinkedIn profiles"
 authors = [{ name = "Alex Colls" }]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.11,<4.0"
+requires-python = ">=3.11.5,<4.0"
 keywords = ["linkedin", "cv", "resume", "pdf", "scraper", "playwright", "weasyprint"]
 classifiers = [
     "Development Status :: 4 - Beta",

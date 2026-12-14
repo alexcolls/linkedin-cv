@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
+### Fixed
+- Python 3.11.5 or newer is required, so every install gets soupsieve 4.1.5:
+  the releases that fix its advisories need 3.11.5, and Python 3.11.0 to 3.11.4
+  still resolved to the vulnerable soupsieve 2.10.
+
 ## [1.1.0] - 2026-12-14
 
 ### Changed
@@ -573,7 +580,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.1
 [1.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.0
 [1.0.5]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.5
 [1.0.4]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.4
