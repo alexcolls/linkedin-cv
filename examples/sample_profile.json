@@ -1,0 +1,101 @@
+{
+  "username": "avery-quinn",
+  "name": "Avery Quinn",
+  "headline": "Staff Software Engineer · Distributed Systems & Developer Platforms",
+  "location": "Barcelona, Spain",
+  "about": "Engineer with 10+ years building reliable, high-throughput backend platforms.\nI lead teams that turn messy infrastructure into products developers love: fast CI, self-service deploys and observability that answers questions before they are asked.",
+  "contact_info": {
+    "email": "avery.quinn@example.com",
+    "phone": "+34 600 000 000",
+    "website": "https://averyquinn.dev"
+  },
+  "stats": { "connections": "500+", "followers": "2,140" },
+  "experience": [
+    {
+      "title": "Staff Software Engineer",
+      "company": "Northwind Labs · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Mar 2021 – Present · 3 yrs 9 mos",
+      "location": "Barcelona · Hybrid",
+      "description": "Tech lead for the developer platform (40 engineers served).\nCut median CI time from 22 to 6 minutes by redesigning build caching.\nDesigned the multi-region deploy pipeline used by 120+ services.",
+      "skills": ["Go", "Kubernetes", "Terraform", "gRPC", "PostgreSQL"]
+    },
+    {
+      "title": "Senior Backend Engineer",
+      "company": "Contoso Payments",
+      "employment_type": "Full-time",
+      "duration": "Jun 2017 – Feb 2021 · 3 yrs 9 mos",
+      "location": "Madrid, Spain",
+      "description": "Built the ledger service processing 4M transactions/day with exactly-once semantics.\nMentored 6 engineers; introduced design reviews and on-call runbooks.",
+      "skills": ["Python", "Kafka", "AWS", "Event Sourcing"]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Fabrikam Studio",
+      "employment_type": "Full-time",
+      "duration": "Sep 2014 – May 2017 · 2 yrs 9 mos",
+      "location": "Valencia, Spain",
+      "description": "Shipped REST APIs and real-time features for a SaaS analytics product.",
+      "skills": ["Node.js", "Redis", "React"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitat Politècnica de Catalunya",
+      "degree": "MSc",
+      "field": "Computer Science",
+      "duration": "2012 – 2014",
+      "grade": "Distinction"
+    },
+    {
+      "institution": "Universitat de València",
+      "degree": "BSc",
+      "field": "Software Engineering",
+      "duration": "2008 – 2012"
+    }
+  ],
+  "skills": [
+    { "name": "Distributed Systems", "endorsements": 48 },
+    { "name": "Go", "endorsements": 35 },
+    { "name": "Kubernetes", "endorsements": 31 },
+    { "name": "Python", "endorsements": 29 },
+    { "name": "System Design", "endorsements": 27 },
+    { "name": "Terraform", "endorsements": 18 },
+    { "name": "PostgreSQL", "endorsements": 15 },
+    { "name": "Observability", "endorsements": 12 },
+    { "name": "Technical Leadership", "endorsements": 10 }
+  ],
+  "languages": [
+    { "name": "Spanish", "proficiency": "Native" },
+    { "name": "English", "proficiency": "Full professional" },
+    { "name": "Catalan", "proficiency": "Professional working" }
+  ],
+  "certifications": [
+    { "name": "Certified Kubernetes Administrator", "issuer": "CNCF", "date": "Issued Jan 2023", "credential_id": "CKA-2300-0042" },
+    { "name": "AWS Solutions Architect – Professional", "issuer": "Amazon Web Services", "date": "Issued Aug 2021" }
+  ],
+  "projects": [
+    {
+      "name": "fastcache",
+      "date": "2022 – Present",
+      "description": "Open-source content-addressed build cache; 3k GitHub stars.",
+      "url": "https://github.com/example/fastcache"
+    }
+  ],
+  "volunteer": [
+    {
+      "role": "Mentor",
+      "organization": "Code Club Barcelona",
+      "duration": "2019 – Present",
+      "cause": "Education",
+      "description": "Weekly programming workshops for teenagers."
+    }
+  ],
+  "publications": [
+    { "title": "Exactly-once payments at scale", "publisher": "InfoQ", "date": "2020" }
+  ],
+  "honors": [
+    { "title": "Engineering Excellence Award", "issuer": "Northwind Labs", "date": "2023" }
+  ],
+  "courses": ["Designing Data-Intensive Applications", "Site Reliability Engineering"]
+}

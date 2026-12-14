@@ -1,7 +1,9 @@
 """Tests for security validator module."""
+
 import pytest
-from src.security.validator import SecurityValidator
+
 from src.exceptions import ValidationError
+from src.security.validator import SecurityValidator
 
 
 class TestSecurityValidator:
@@ -40,7 +42,7 @@ class TestSecurityValidator:
         for url in invalid_urls:
             with pytest.raises(ValidationError):
                 validator.validate_linkedin_url(url)
-        
+
         # Test null byte URL separately (different error message)
         with pytest.raises(ValidationError, match="null bytes"):
             validator.validate_linkedin_url("https://www.linkedin.com/in/\x00username/")
@@ -93,7 +95,7 @@ class TestSecurityValidator:
 
     def test_sanitize_filename(self, validator):
         """Test filename sanitization."""
-        result = validator.sanitize_filename("unsafe<>:\"|?*chars")
+        result = validator.sanitize_filename('unsafe<>:"|?*chars')
         assert "<" not in result
         assert ">" not in result
         assert ":" not in result
@@ -123,7 +125,7 @@ class TestSecurityValidator:
         for path in invalid_paths:
             with pytest.raises(ValidationError):
                 validator.validate_path(path)
-        
+
         # Test excessive traversal (more than 3 ..)
         with pytest.raises(ValidationError, match="excessive traversal"):
             validator.validate_path("/path/../../../../sensitive/file")
@@ -270,7 +272,7 @@ class TestSecurityValidator:
         for url in valid_urls:
             result = validator.validate_linkedin_url(url)
             assert result == url
-        
+
         # Dot is not allowed in LinkedIn usernames
         with pytest.raises(ValidationError):
             validator.validate_linkedin_url("https://www.linkedin.com/in/user.name/")
@@ -279,9 +281,9 @@ class TestSecurityValidator:
         """Test validation of empty strings."""
         with pytest.raises(ValidationError):
             validator.validate_linkedin_url("")
-        
+
         with pytest.raises(ValidationError):
             validator.validate_filename("")
-        
+
         with pytest.raises(ValidationError):
             validator.validate_hex_color("")

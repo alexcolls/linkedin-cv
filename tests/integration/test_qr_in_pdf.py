@@ -1,8 +1,7 @@
 """Integration tests for QR code functionality."""
-import pytest
-from pathlib import Path
-from src.utils.qr_generator import QRGenerator
+
 from src.pdf.generator import PDFGenerator
+from src.utils.qr_generator import QRGenerator
 
 
 class TestQRCodeGeneration:
@@ -17,7 +16,7 @@ class TestQRCodeGeneration:
         """Test basic QR code generation."""
         qr_gen = QRGenerator()
         qr_data = qr_gen.generate("https://linkedin.com/in/test")
-        
+
         assert qr_data is not None
         assert qr_data.startswith("data:image/png;base64,")
         assert len(qr_data) > 100  # Should have substantial data
@@ -34,11 +33,9 @@ class TestQRCodeGeneration:
         """Test QR code with custom colors."""
         qr_gen = QRGenerator()
         qr_data = qr_gen.generate(
-            "https://linkedin.com/in/test",
-            fill_color="#FF0000",
-            back_color="#FFFFFF"
+            "https://linkedin.com/in/test", fill_color="#FF0000", back_color="#FFFFFF"
         )
-        
+
         assert qr_data is not None
         assert qr_data.startswith("data:image/png;base64,")
 
@@ -60,7 +57,7 @@ class TestQRCodeGeneration:
         """Test QR code generation with empty data."""
         qr_gen = QRGenerator()
         qr_data = qr_gen.generate("")
-        
+
         # Should still generate a valid QR code
         assert qr_data is not None
         assert qr_data.startswith("data:image/png;base64,")
@@ -70,7 +67,7 @@ class TestQRCodeGeneration:
         qr_gen = QRGenerator()
         long_url = "https://linkedin.com/in/test?" + "param=value&" * 50
         qr_data = qr_gen.generate(long_url)
-        
+
         assert qr_data is not None
         assert qr_data.startswith("data:image/png;base64,")
 
@@ -80,26 +77,28 @@ class TestQRCodeInPDF:
 
     def test_pdf_generation_with_qr_code(self, sample_profile_data, temp_output_dir):
         """Test PDF generation includes QR code."""
-        sample_profile_data['qr_code'] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-        sample_profile_data['profile_url'] = "https://linkedin.com/in/test"
-        
+        sample_profile_data["qr_code"] = (
+            "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+        )
+        sample_profile_data["profile_url"] = "https://linkedin.com/in/test"
+
         generator = PDFGenerator(theme="modern")
         output_file = temp_output_dir / "test_qr_cv.pdf"
-        
+
         generator.generate(sample_profile_data, str(output_file))
-        
+
         assert output_file.exists()
         assert output_file.stat().st_size > 0
 
     def test_pdf_generation_without_qr_code(self, sample_profile_data, temp_output_dir):
         """Test PDF generation without QR code."""
-        sample_profile_data['qr_code'] = None
-        
+        sample_profile_data["qr_code"] = None
+
         generator = PDFGenerator(theme="modern")
         output_file = temp_output_dir / "test_no_qr_cv.pdf"
-        
+
         generator.generate(sample_profile_data, str(output_file))
-        
+
         assert output_file.exists()
         assert output_file.stat().st_size > 0
 
@@ -107,17 +106,17 @@ class TestQRCodeInPDF:
         """Test QR code works with all themes."""
         qr_gen = QRGenerator()
         qr_data = qr_gen.generate("https://linkedin.com/in/test")
-        sample_profile_data['qr_code'] = qr_data
-        sample_profile_data['profile_url'] = "https://linkedin.com/in/test"
-        
+        sample_profile_data["qr_code"] = qr_data
+        sample_profile_data["profile_url"] = "https://linkedin.com/in/test"
+
         themes = ["modern", "creative", "executive", "classic"]
-        
+
         for theme in themes:
             generator = PDFGenerator(theme=theme)
             output_file = temp_output_dir / f"test_qr_{theme}.pdf"
-            
+
             generator.generate(sample_profile_data, str(output_file))
-            
+
             assert output_file.exists(), f"PDF not generated for theme: {theme}"
             assert output_file.stat().st_size > 0
 
@@ -131,44 +130,40 @@ class TestQRCodeWorkflow:
         qr_gen = QRGenerator()
         profile_url = "https://linkedin.com/in/johndoe"
         qr_data = qr_gen.generate(profile_url)
-        
+
         # Step 2: Create profile data with QR code
         profile_data = {
-            'name': 'John Doe',
-            'headline': 'Software Engineer',
-            'location': 'San Francisco, CA',
-            'qr_code': qr_data,
-            'profile_url': profile_url,
-            'linkedin_url': profile_url,
-            'about': 'Experienced software engineer',
-            'experience': [
+            "name": "John Doe",
+            "headline": "Software Engineer",
+            "location": "San Francisco, CA",
+            "qr_code": qr_data,
+            "profile_url": profile_url,
+            "linkedin_url": profile_url,
+            "about": "Experienced software engineer",
+            "experience": [
                 {
-                    'title': 'Senior Engineer',
-                    'company': 'Tech Corp',
-                    'duration': '2020 - Present',
-                    'location': 'Remote',
-                    'description': 'Building scalable systems'
+                    "title": "Senior Engineer",
+                    "company": "Tech Corp",
+                    "duration": "2020 - Present",
+                    "location": "Remote",
+                    "description": "Building scalable systems",
                 }
             ],
-            'education': [
+            "education": [
                 {
-                    'institution': 'University',
-                    'degree': 'BS Computer Science',
-                    'duration': '2016 - 2020'
+                    "institution": "University",
+                    "degree": "BS Computer Science",
+                    "duration": "2016 - 2020",
                 }
             ],
-            'skills': [
-                {'name': 'Python'},
-                {'name': 'JavaScript'},
-                {'name': 'Docker'}
-            ]
+            "skills": [{"name": "Python"}, {"name": "JavaScript"}, {"name": "Docker"}],
         }
-        
+
         # Step 3: Generate PDF
         generator = PDFGenerator(theme="modern")
         output_file = temp_output_dir / "full_workflow_qr.pdf"
         generator.generate(profile_data, str(output_file))
-        
+
         # Verify
         assert output_file.exists()
         assert output_file.stat().st_size > 5000  # Should be substantial
@@ -178,21 +173,21 @@ class TestQRCodeWorkflow:
         qr_gen = QRGenerator(box_size=10)
         profile_url = "https://linkedin.com/in/janedoe"
         qr_data = qr_gen.generate(profile_url)
-        
+
         profile_data = {
-            'name': 'Jane Doe',
-            'headline': 'Product Manager',
-            'qr_code': qr_data,
-            'profile_url': profile_url,
-            'experience': [],
-            'education': [],
-            'skills': []
+            "name": "Jane Doe",
+            "headline": "Product Manager",
+            "qr_code": qr_data,
+            "profile_url": profile_url,
+            "experience": [],
+            "education": [],
+            "skills": [],
         }
-        
+
         for theme in ["modern", "creative", "executive", "classic"]:
             generator = PDFGenerator(theme=theme)
             output_file = temp_output_dir / f"workflow_{theme}_qr.pdf"
-            
+
             generator.generate(profile_data, str(output_file))
             assert output_file.exists()
 
@@ -205,7 +200,7 @@ class TestQRCodeEdgeCases:
         qr_gen = QRGenerator()
         special_url = "https://linkedin.com/in/john-doe?ref=test&utm_source=app"
         qr_data = qr_gen.generate(special_url)
-        
+
         assert qr_data is not None
         assert qr_data.startswith("data:image/png;base64,")
 
@@ -214,27 +209,27 @@ class TestQRCodeEdgeCases:
         qr_gen = QRGenerator()
         unicode_url = "https://linkedin.com/in/josé-garcía"
         qr_data = qr_gen.generate(unicode_url)
-        
+
         assert qr_data is not None
 
     def test_qr_code_multiple_generations(self):
         """Test generating multiple QR codes in sequence."""
         qr_gen = QRGenerator()
-        
+
         urls = [
             "https://linkedin.com/in/user1",
             "https://linkedin.com/in/user2",
             "https://linkedin.com/in/user3",
         ]
-        
+
         qr_codes = []
         for url in urls:
             qr_data = qr_gen.generate(url)
             qr_codes.append(qr_data)
-        
+
         # All should be unique
         assert len(set(qr_codes)) == len(qr_codes)
-        
+
         # All should be valid
         for qr in qr_codes:
             assert qr.startswith("data:image/png;base64,")
@@ -243,8 +238,8 @@ class TestQRCodeEdgeCases:
         """Test that same input produces same QR code."""
         qr_gen = QRGenerator()
         url = "https://linkedin.com/in/consistent"
-        
+
         qr1 = qr_gen.generate(url)
         qr2 = qr_gen.generate(url)
-        
+
         assert qr1 == qr2

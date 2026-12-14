@@ -1,10 +1,11 @@
 """Tests for rate limiter module."""
+
 import time
-import pytest
+
 from src.security.rate_limiter import (
+    MultiKeyRateLimiter,
     RateLimiter,
     SlidingWindowRateLimiter,
-    MultiKeyRateLimiter,
     check_rate_limit,
     get_wait_time,
     reset_rate_limit,
@@ -36,10 +37,10 @@ class TestRateLimiter:
         # Use the token
         assert limiter.allow_request() is True
         assert limiter.allow_request() is False
-        
+
         # Wait for refill (1 request per second at 60 rpm)
         time.sleep(1.1)
-        
+
         # Should be allowed again
         assert limiter.allow_request() is True
 
@@ -63,10 +64,10 @@ class TestRateLimiter:
         limiter.allow_request()
         limiter.allow_request()
         assert limiter.allow_request() is False
-        
+
         # Reset
         limiter.reset()
-        
+
         # Should work again
         assert limiter.allow_request() is True
 
@@ -92,18 +93,15 @@ class TestSlidingWindowRateLimiter:
 
     def test_sliding_window_expiration(self):
         """Test that old requests slide out of window."""
-        limiter = SlidingWindowRateLimiter(
-            requests_per_minute=2,
-            window_size_seconds=1
-        )
+        limiter = SlidingWindowRateLimiter(requests_per_minute=2, window_size_seconds=1)
         # Use limit
         assert limiter.allow_request("test") is True
         assert limiter.allow_request("test") is True
         assert limiter.allow_request("test") is False
-        
+
         # Wait for window to slide
         time.sleep(1.1)
-        
+
         # Should be allowed again
         assert limiter.allow_request("test") is True
 
@@ -111,20 +109,17 @@ class TestSlidingWindowRateLimiter:
         """Test getting current request count."""
         limiter = SlidingWindowRateLimiter(requests_per_minute=10)
         assert limiter.get_request_count() == 0
-        
+
         limiter.allow_request("test")
         assert limiter.get_request_count() == 1
-        
+
         limiter.allow_request("test")
         limiter.allow_request("test")
         assert limiter.get_request_count() == 3
 
     def test_get_wait_time_sliding(self):
         """Test get_wait_time with sliding window."""
-        limiter = SlidingWindowRateLimiter(
-            requests_per_minute=1,
-            window_size_seconds=1
-        )
+        limiter = SlidingWindowRateLimiter(requests_per_minute=1, window_size_seconds=1)
         limiter.allow_request("test")
         wait = limiter.get_wait_time()
         assert wait > 0.0
@@ -136,7 +131,7 @@ class TestSlidingWindowRateLimiter:
         limiter.allow_request("test")
         limiter.allow_request("test")
         assert limiter.get_request_count() == 2
-        
+
         limiter.reset()
         assert limiter.get_request_count() == 0
 
@@ -147,12 +142,12 @@ class TestMultiKeyRateLimiter:
     def test_independent_keys(self):
         """Test that different keys are rate limited independently."""
         limiter = MultiKeyRateLimiter(requests_per_minute=2)
-        
+
         # User1 makes 2 requests
         assert limiter.allow_request("user1") is True
         assert limiter.allow_request("user1") is True
         assert limiter.allow_request("user1") is False
-        
+
         # User2 should still be allowed
         assert limiter.allow_request("user2") is True
         assert limiter.allow_request("user2") is True
@@ -161,11 +156,11 @@ class TestMultiKeyRateLimiter:
     def test_get_request_count_per_key(self):
         """Test getting request count for specific keys."""
         limiter = MultiKeyRateLimiter(requests_per_minute=10)
-        
+
         limiter.allow_request("user1")
         limiter.allow_request("user1")
         limiter.allow_request("user2")
-        
+
         assert limiter.get_request_count("user1") == 2
         assert limiter.get_request_count("user2") == 1
         assert limiter.get_request_count("user3") == 0
@@ -173,56 +168,58 @@ class TestMultiKeyRateLimiter:
     def test_get_wait_time_per_key(self):
         """Test getting wait time for specific keys."""
         limiter = MultiKeyRateLimiter(requests_per_minute=1)
-        
+
         limiter.allow_request("user1")
         wait1 = limiter.get_wait_time("user1")
         wait2 = limiter.get_wait_time("user2")
-        
+
         assert wait1 > 0.0
         assert wait2 == 0.0
 
     def test_reset_specific_key(self):
         """Test resetting specific key."""
         limiter = MultiKeyRateLimiter(requests_per_minute=1)
-        
+
         limiter.allow_request("user1")
         limiter.allow_request("user2")
-        
+
         # Reset user1 only
         limiter.reset("user1")
-        
+
         assert limiter.get_request_count("user1") == 0
         assert limiter.get_request_count("user2") == 1
 
     def test_reset_all_keys(self):
         """Test resetting all keys."""
         limiter = MultiKeyRateLimiter(requests_per_minute=1)
-        
+
         limiter.allow_request("user1")
         limiter.allow_request("user2")
-        
+
         # Reset all
         limiter.reset()
-        
+
         assert limiter.get_request_count("user1") == 0
         assert limiter.get_request_count("user2") == 0
 
-    def test_cleanup_old_limiters(self):
-        """Test cleanup of inactive limiters."""
+    def test_cleanup_old_limiters(self, monkeypatch):
+        """Idle keys are dropped, recently used ones are kept."""
+        clock = [1000.0]
+        monkeypatch.setattr("src.security.rate_limiter.time.time", lambda: clock[0])
         limiter = MultiKeyRateLimiter(requests_per_minute=60)
-        
-        # Create some limiters
-        limiter.allow_request("user1")
-        limiter.allow_request("user2")
-        
-        # Wait for requests to age out
-        time.sleep(61)
-        
-        # Cleanup (with 60 second threshold)
+
+        limiter.allow_request("idle")
+        clock[0] += 30
+        limiter.allow_request("active")
+        clock[0] += 35  # idle: 65 s ago, active: 35 s ago
+
         limiter.cleanup_old_limiters(inactive_seconds=60)
-        
-        # Old limiters should be removed
-        # Note: This is tricky to test perfectly due to timing
+        assert set(limiter.limiters) == {"active"}
+
+        clock[0] += 3600
+        limiter.get_request_count("active")  # expires its window
+        limiter.cleanup_old_limiters()
+        assert limiter.limiters == {}
 
 
 class TestGlobalFunctions:
@@ -231,7 +228,7 @@ class TestGlobalFunctions:
     def test_check_rate_limit_without_key(self):
         """Test check_rate_limit with global limiter."""
         reset_rate_limit()  # Reset first
-        
+
         # Should allow requests within limit
         for _ in range(5):
             assert check_rate_limit() is True
@@ -239,7 +236,7 @@ class TestGlobalFunctions:
     def test_check_rate_limit_with_key(self):
         """Test check_rate_limit with multi-key limiter."""
         reset_rate_limit("testkey")  # Reset first
-        
+
         # Should allow requests within limit
         for _ in range(5):
             assert check_rate_limit("testkey") is True
@@ -261,10 +258,10 @@ class TestGlobalFunctions:
         # Use some tokens
         for _ in range(5):
             check_rate_limit()
-        
+
         # Reset
         reset_rate_limit()
-        
+
         # Should work again
         assert check_rate_limit() is True
 
@@ -273,10 +270,10 @@ class TestGlobalFunctions:
         # Use some tokens
         for _ in range(5):
             check_rate_limit("testkey3")
-        
+
         # Reset
         reset_rate_limit("testkey3")
-        
+
         # Should work again
         assert check_rate_limit("testkey3") is True
 
@@ -287,26 +284,26 @@ class TestConcurrency:
     def test_thread_safety_basic(self):
         """Test basic thread safety of rate limiter."""
         import threading
-        
+
         limiter = RateLimiter(requests_per_minute=100)
         results = []
-        
+
         def make_requests():
             for _ in range(10):
                 result = limiter.allow_request()
                 results.append(result)
-        
+
         # Create multiple threads
         threads = [threading.Thread(target=make_requests) for _ in range(5)]
-        
+
         # Start all threads
         for t in threads:
             t.start()
-        
+
         # Wait for completion
         for t in threads:
             t.join()
-        
+
         # Check that we got expected number of results
         assert len(results) == 50
         # Should allow at least 100 requests total (within limit)
@@ -334,18 +331,18 @@ class TestEdgeCases:
         """Test that fractional token accumulation works."""
         # At 60 rpm, we get 1 token per second
         limiter = RateLimiter(requests_per_minute=60, burst_size=1)
-        
+
         # Use initial token
         limiter.allow_request()
-        
+
         # Wait half a second
         time.sleep(0.5)
-        
+
         # Should not have full token yet
         assert limiter.allow_request() is False
-        
+
         # Wait another half second
         time.sleep(0.5)
-        
+
         # Now should have token
         assert limiter.allow_request() is True
