@@ -165,7 +165,7 @@
             <h2 class="section-title">Skills</h2>
             <div class="section-content">
                 <div class="skills-grid">
-                    {% for skill in skills %}
+                    {% for skill in skills[:30] %}
                     <div class="skill-item">
                         {% if skill is mapping %}
                         <span class="skill-name">{{ skill.name }}</span>

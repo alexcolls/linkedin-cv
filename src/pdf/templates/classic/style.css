@@ -917,7 +917,9 @@ body {
 .education-item.has-logo { position: relative; padding-left: 40px; }
 .education-item.has-logo > .entry-logo { position: absolute; left: 0; top: 2px; margin: 0; }
 
-/* QR codes side by side at the end (inline-block: WeasyPrint can't fragment flex-wrap) */
-.qr-row { margin-top: var(--spacing-xl); padding-top: var(--spacing-lg); border-top: 1px solid var(--border-light); break-inside: avoid; }
-.qr-row .qr-block { display: inline-block; width: 110px; margin-right: var(--spacing-lg); text-align: center; font-size: 10px; color: var(--text-secondary); vertical-align: top; }
-.qr-row .qr-code { display: block; width: 72px; height: 72px; margin: 0 auto 4px; }
+/* QR codes side by side at the end, caption beside each code to keep the row short
+   (inline-block: WeasyPrint can't fragment flex-wrap) */
+.qr-row { margin-top: var(--spacing-md); padding-top: var(--spacing-sm); border-top: 1px solid var(--border-light); break-inside: avoid; }
+.qr-row .qr-block { display: inline-block; margin-right: var(--spacing-xl); font-size: 10px; color: var(--text-secondary); }
+.qr-row .qr-code { display: inline-block; width: 60px; height: 60px; margin-right: var(--spacing-sm); vertical-align: middle; }
+.qr-row .qr-caption { display: inline-block; width: 90px; vertical-align: middle; }
