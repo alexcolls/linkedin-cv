@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14
+
+### Added
+- Nine themes (aurora, classic, creative, elegant, executive, midnight, minimal, modern,
+  terminal) discovered from `theme.json`, sharing base CSS, layout and macros.
+- CV options: `--photo`, `--no-photo`, `--photo-shape`; contact details (`--email`,
+  `--phone`, `--website`, `--github`, `--linkedin`, `--link`); profile overrides
+  (`--name`, `--headline`, `--location`, `--summary`); `--palette` and colour overrides;
+  `--hide` sections; `--page-size`; `--from-json` to build without scraping.
+- Company and school logos, scraped from the profile and embedded in every theme.
+- A GitHub QR code next to the LinkedIn one when `--github` is given.
+- `--github-stack` (`CVOptions(github_stack=True)`): a Tech Stack section read from the
+  badges in the GitHub profile README, one line per group; `tech_stack` in profile JSON.
+- Library API: `from linkedin_cv import build_cv, CVOptions, discover_themes`, with
+  `build_cv(..., output_file=...)` to write to an exact path.
+- Parser for LinkedIn's server-driven profile markup (2025 onwards).
+- The author's CV in every theme, with and without photo, under `examples/`.
+- Unit, integration and e2e test tiers, and a GitHub Actions workflow.
+
+### Changed
+- **Breaking:** the package is `linkedin_cv` instead of `src`; the `linkedin-cv` command
+  is unchanged.
+- **Breaking:** Python 3.10 or newer is required.
+- **Breaking:** `--json-file` and the standalone HTML exporter are removed; use
+  `--format html`.
+- uv replaces Poetry for development, locking and building.
+- Output files are named `<username>_<theme>_<timestamp>`.
+- CVs leave out LinkedIn noise: connection and endorsement counts, emoji, "Full-time",
+  "(Programming Language)" and the generator footer; every theme shows up to 30 skills.
+- The Docker image runs Python 3.12 as a non-root user.
+
+### Fixed
+- Experience and skills lists are loaded in full: entries revealed by "Show more" render
+  only once scrolled into view, so the scraper stopped at 10 roles and 20 skills.
+- The scraper fails fast with a login hint on LinkedIn's authwall, no longer hangs trying
+  Chrome's own profile, and saves the session file as owner-only (0600).
+- Rate limiters with an empty window are cleaned up; logging configuration applies;
+  `--parse-html` stores the profile's username; scraper debug HTML is git-ignored.
+- Importing the package no longer configures the root logger of the host application.
+
 ## [0.7.0] - 2025-11-08
 
 ### Added
@@ -503,5 +543,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.8.0
 [0.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.1.0
