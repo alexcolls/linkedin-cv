@@ -44,9 +44,10 @@
 </section>
 {%- endmacro %}
 
-{% macro entry(title, subtitle=None, meta=None, meta2=None, description=None, tags=None, badge=None, url=None) -%}
+{% macro entry(title, subtitle=None, meta=None, meta2=None, description=None, tags=None, badge=None, url=None, logo=None) -%}
 <div class="entry{{ ' long' if (description or '')|length > 300 else '' }}">
     <div class="entry-head">
+        {% if logo %}<img class="entry-logo" src="{{ logo }}" alt="">{% endif %}
         <div class="entry-main">
             <h3 class="entry-title">{% if url %}<a class="cv-link" href="{{ url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
             {% if subtitle or badge %}
@@ -75,7 +76,7 @@
 {% if experience %}{% call section("experience", title) %}
 <div class="entries timeline">
 {% for job in experience %}
-{{ entry(job.title, (job.company or "").split("·")[0].strip(), job.duration, job.location, job.description, (job.skills or [])[:8], job.employment_type) }}
+{{ entry(job.title, (job.company or "").split("·")[0].strip(), job.duration, job.location, job.description, (job.skills or [])[:8], job.employment_type, logo=job.logo) }}
 {% endfor %}
 </div>
 {% endcall %}{% endif %}
@@ -85,7 +86,7 @@
 {% if education %}{% call section("education", title) %}
 <div class="entries">
 {% for edu in education %}
-{{ entry(edu.institution, [edu.degree, edu.field]|select|join(", "), edu.duration, edu.grade, edu.description or edu.activities) }}
+{{ entry(edu.institution, [edu.degree, edu.field]|select|join(", "), edu.duration, edu.grade, edu.description or edu.activities, logo=edu.logo) }}
 {% endfor %}
 </div>
 {% endcall %}{% endif %}

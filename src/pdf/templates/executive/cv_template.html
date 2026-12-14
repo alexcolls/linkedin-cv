@@ -59,6 +59,7 @@
             {% for job in experience %}
             <div class="experience-item{{ ' long' if (job.description or '')|length > 300 else '' }}">
                 <div class="exp-header">
+                    {% if job.logo %}<img class="entry-logo" src="{{ job.logo }}" alt="">{% endif %}
                     <div class="exp-left">
                         <h3 class="job-title">{{ job.title }}</h3>
                         <div class="company-name">{{ job.company }}</div>
@@ -95,6 +96,7 @@
             {% for edu in education %}
             <div class="education-item">
                 <div class="edu-header">
+                    {% if edu.logo %}<img class="entry-logo" src="{{ edu.logo }}" alt="">{% endif %}
                     <div class="edu-left">
                         <h3 class="edu-institution">{{ edu.institution }}</h3>
                         {% if edu.degree %}

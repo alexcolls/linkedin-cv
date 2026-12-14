@@ -1,5 +1,6 @@
 """The single pipeline from parsed profile data to a CV file on disk."""
 
+import asyncio
 import re
 from datetime import datetime
 from pathlib import Path
@@ -26,6 +27,36 @@ def resolve_username(profile_data: Dict[str, Any], profile_url: Optional[str] = 
     return re.sub(r"[^\w.-]", "_", username).strip(".") or "cv"
 
 
+async def add_logos(data: Dict[str, Any]) -> None:
+    """Embed company and school logos (scraped as ``logo_url``) as ``logo`` data URIs.
+
+    Entries are copied, never mutated in place. Each URL is fetched once; a logo
+    that cannot be fetched is left out and the theme falls back to initials.
+    """
+    entries = []
+    for key in ("experience", "education"):
+        if data.get(key):
+            data[key] = [dict(e) if isinstance(e, dict) else e for e in data[key]]
+            entries += [e for e in data[key] if isinstance(e, dict)]
+    # Scraped data: only fetch web images, never a local path.
+    urls = list(
+        dict.fromkeys(
+            e["logo_url"] for e in entries if str(e.get("logo_url")).startswith("https://")
+        )
+    )
+    processor = ImageProcessor(max_size=100)
+    fetched = await asyncio.gather(*(processor.process(u) for u in urls), return_exceptions=True)
+    logos = {}
+    for url, result in zip(urls, fetched, strict=True):
+        if isinstance(result, BaseException):
+            logger.warning("logo_unavailable", source=url, error=str(result))
+        else:
+            logos[url] = result
+    for e in entries:
+        if not e.get("logo"):
+            e["logo"] = logos.get(e.get("logo_url"))
+
+
 async def build_cv(
     profile_data: Dict[str, Any],
     output_dir: Path,
@@ -36,7 +67,7 @@ async def build_cv(
     template_path: Optional[str] = None,
     profile_url: Optional[str] = None,
 ) -> Path:
-    """Fetch the photo, add the QR code, render and write the CV.
+    """Fetch the photo and logos, add the QR code, render and write the CV.
 
     Returns:
         Path of the written file (``<output_dir>/<username>/<username>_<timestamp>.<ext>``).
@@ -66,6 +97,8 @@ async def build_cv(
             if options.photo:  # the user asked for this exact photo: fail loudly
                 raise ValueError(f"Could not load photo '{photo}': {e}") from e
             logger.warning("photo_unavailable", source=photo, error=str(e))
+
+    await add_logos(data)
 
     if options.qr_code and url and not data.get("qr_code"):
         data["qr_code"] = QRGenerator(box_size=10, border=1).generate(url)

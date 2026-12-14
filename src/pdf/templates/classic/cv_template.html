@@ -67,7 +67,7 @@
                             <div class="experience-header">
                                 <!-- Inside the unsplittable header so it never strands on the previous page -->
                                 <div class="company-logo">
-                                    <div class="logo-placeholder">{{ (job.company or 'CO')[:2]|upper }}</div>
+                                    {% if job.logo %}<img class="logo-img" src="{{ job.logo }}" alt="">{% else %}<div class="logo-placeholder">{{ (job.company or 'CO')[:2]|upper }}</div>{% endif %}
                                 </div>
                                 {% if job.title %}
                                 <h3 class="job-title">{{ job.title }}</h3>
@@ -126,7 +126,8 @@
             <h2 class="section-title">Education</h2>
             <div class="section-content">
                 {% for edu in education %}
-                <div class="education-item">
+                <div class="education-item{{ ' has-logo' if edu.logo }}">
+                    {% if edu.logo %}<img class="entry-logo" src="{{ edu.logo }}" alt="">{% endif %}
                     {% if edu.institution %}
                     <div class="institution-name">{{ edu.institution }}</div>
                     {% endif %}

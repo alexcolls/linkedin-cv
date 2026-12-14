@@ -38,3 +38,8 @@ h2, h3 { break-after: avoid; }
     page-break-after: avoid;
 }
 .long p { orphans: 3; widows: 3; }
+
+/* Company / school logos. A flex item in themes whose entry head is a row, a float in
+   column (sidebar) layouts. Logos are opaque on white, so round them a little. */
+.entry-logo { flex: none; align-self: flex-start; float: left; width: 26px; height: 26px; margin: 1px 9px 0 0; border-radius: 4px; }
+.entry-logo + * { flex: 1 1 auto; overflow: hidden; }

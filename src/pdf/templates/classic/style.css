@@ -912,3 +912,8 @@ body {
     transform: scale(1.05);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
+/* Company and school logos */
+.logo-img { display: block; width: 48px; height: 48px; border-radius: 4px; }
+.education-item.has-logo { position: relative; padding-left: 40px; }
+.education-item.has-logo > .entry-logo { position: absolute; left: 0; top: 2px; margin: 0; }
+

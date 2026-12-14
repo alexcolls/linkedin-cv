@@ -606,3 +606,6 @@ body {
         page-break-after: avoid;
     }
 }
+
+/* Company and school logos fill the icon square */
+.exp-icon img, .edu-icon img { display: block; width: 100%; height: 100%; border-radius: inherit; }

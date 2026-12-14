@@ -131,6 +131,7 @@
                             <div class="timeline-marker"></div>
                             <div class="timeline-content">
                                 <div class="job-header">
+                                    {% if job.logo %}<img class="entry-logo" src="{{ job.logo }}" alt="">{% endif %}
                                     <div>
                                         <h3 class="job-title">{{ job.title }}</h3>
                                         <div class="company-info">
@@ -173,6 +174,7 @@
                     {% for edu in education %}
                     <div class="education-item">
                         <div class="edu-header">
+                            {% if edu.logo %}<img class="entry-logo" src="{{ edu.logo }}" alt="">{% endif %}
                             <div>
                                 <h3 class="edu-institution">{{ edu.institution }}</h3>
                                 {% if edu.degree %}
