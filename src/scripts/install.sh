@@ -53,11 +53,11 @@ check_python() {
         PYTHON_MAJOR=$(echo $PYTHON_VERSION | cut -d. -f1)
         PYTHON_MINOR=$(echo $PYTHON_VERSION | cut -d. -f2)
         
-        if [ "$PYTHON_MAJOR" -ge 3 ] && [ "$PYTHON_MINOR" -ge 10 ]; then
+        if [ "$PYTHON_MAJOR" -ge 3 ] && [ "$PYTHON_MINOR" -ge 11 ]; then
             print_success "Python $PYTHON_VERSION detected"
             return 0
         else
-            print_warning "Python $PYTHON_VERSION found, need Python 3.10+"
+            print_warning "Python $PYTHON_VERSION found, need Python 3.11+"
             return 1
         fi
     else
@@ -81,7 +81,7 @@ check_uv() {
 # ═══════════════════════════════════════════════════════════════
 
 install_python() {
-    print_step "Installing Python 3.10+"
+    print_step "Installing Python 3.11+"
     
     case $OS in
         debian)
@@ -99,7 +99,7 @@ install_python() {
             ;;
         *)
             print_error "Automatic Python installation not supported"
-            print_info "Install Python 3.10+ from: https://www.python.org/downloads/"
+            print_info "Install Python 3.11+ from: https://www.python.org/downloads/"
             exit 1
             ;;
     esac

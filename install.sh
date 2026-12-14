@@ -10,6 +10,8 @@
 #
 
 # Note: We don't use 'set -e' to allow graceful error handling
+# pipefail makes `cmd | tee log` report cmd's failure, not tee's success
+set -o pipefail
 
 # Colors for output
 RED='\033[0;31m'
@@ -150,11 +152,11 @@ check_python() {
         
         print_success "Python found: $PYTHON_VERSION"
         
-        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 10 ]]; then
-            print_success "Python version is compatible (>= 3.10)"
+        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 11 ]]; then
+            print_success "Python version is compatible (>= 3.11)"
             return 0
         else
-            print_error "Python version must be >= 3.10"
+            print_error "Python version must be >= 3.11"
             print_info "Current version: $PYTHON_VERSION"
             return 1
         fi
@@ -238,7 +240,7 @@ if command -v apt-get &> /dev/null; then
     
     FAILED_PACKAGES=()
     for pkg in "${PACKAGES[@]}"; do
-        if dpkg -l | grep -q "^ii  $pkg"; then
+        if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null)" == "install ok installed" ]]; then
             print_info "$pkg already installed"
         else
             if sudo apt-get install -y -qq "$pkg" 2>/dev/null; then
@@ -267,7 +269,7 @@ if [[ "$INSTALL_MODE" == "system" ]] || [[ "$INSTALL_MODE" == "both" ]]; then
     
     # Install dependencies
     print_info "Installing Python dependencies..."
-    if uv sync --quiet 2>&1 | tee /tmp/uv-sync.log | grep -q "error\|Error\|ERROR"; then
+    if ! uv sync --quiet 2>&1 | tee /tmp/uv-sync.log; then
         print_error "Failed to install Python dependencies"
         print_info "Check /tmp/uv-sync.log for details"
         exit 1

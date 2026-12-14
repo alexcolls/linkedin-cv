@@ -260,9 +260,9 @@ run_tests() {
     echo ""
     
     if [[ "$verbose" =~ ^[Yy]$ ]]; then
-        bash "$SCRIPT_DIR/src/scripts/test.sh" -v
+        uv run pytest -v
     else
-        bash "$SCRIPT_DIR/src/scripts/test.sh"
+        uv run pytest
     fi
     
     press_any_key
