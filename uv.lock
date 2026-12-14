@@ -1364,7 +1364,7 @@ requires-dist = [
     { name = "cryptography", specifier = ">=43" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "lxml", specifier = ">=5.3" },
-    { name = "pillow", specifier = ">=11" },
+    { name = "pillow", specifier = ">=13" },
     { name = "playwright", specifier = ">=1.48" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "qrcode", specifier = ">=8" },
