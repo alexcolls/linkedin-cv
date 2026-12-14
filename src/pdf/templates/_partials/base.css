@@ -1,0 +1,40 @@
+/* Shared rules for every theme. Loaded before the theme stylesheet. */
+
+.pre-line, .job-description, .exp-description, .project-description { white-space: pre-line; }
+.contact-item { white-space: nowrap; }
+
+a { color: inherit; text-decoration: none; }
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.qr-code { width: 72px; height: 72px; }
+
+/* --photo-shape overrides (selector specificity beats theme defaults) */
+body.photo-circle .profile-photo,
+body.photo-circle .profile-photo img { border-radius: 50%; }
+body.photo-rounded .profile-photo,
+body.photo-rounded .profile-photo img { border-radius: 18%; }
+body.photo-square .profile-photo,
+body.photo-square .profile-photo img { border-radius: 0; }
+
+/* Keep entries whole across PDF page breaks */
+.entry, .experience-item, .education-item, .project-item, .cert-item { break-inside: avoid; }
+h2, h3 { break-after: avoid; }
+
+/* Long entries may split across pages (header stays with the text); short ones stay whole.
+   !important: themes mark whole entries unsplittable, which leaves half-empty pages. */
+.long, .long * { break-inside: auto !important; page-break-inside: auto !important; }
+.long .entry-head, .long .job-header, .long .experience-header, .long .exp-header {
+    break-inside: avoid !important;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+.long p { orphans: 3; widows: 3; }

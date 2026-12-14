@@ -1,7 +1,6 @@
 /* LinkedIn CV Generator - Professional Stylesheet */
 
 /* Import logo color variations */
-@import url('logo_colors.css');
 
 :root {
   /* LinkedIn Brand Colors */
@@ -115,35 +114,6 @@ body {
   gap: var(--spacing-xs);
 }
 
-.location::before {
-  content: "📍";
-}
-
-/* Stats Section */
-.stats {
-  display: flex;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-sm);
-  align-items: center;
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.stat-icon {
-  font-size: 14px;
-}
-
-.stat-value {
-  font-weight: 500;
-}
-
-/* Contact Info Section */
 .contact-info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -176,7 +146,6 @@ body {
 /* Section Styles */
 .section {
   margin-bottom: 32px;
-  page-break-inside: avoid;
 }
 
 .section-title {
@@ -235,13 +204,21 @@ body {
 }
 
 /* Company logo and container */
-.experience-container {
-  display: flex;
-  gap: 16px;
+/* Float, not flex: WeasyPrint can't split a flex row across pages. */
+.experience-container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.experience-header {
+  position: relative;
 }
 
 .company-logo {
-  flex-shrink: 0;
+  position: absolute;
+  left: -64px;
+  top: 0;
   width: 48px;
   height: 48px;
 }
@@ -262,13 +239,10 @@ body {
 }
 
 .experience-content {
-  flex: 1;
-  min-width: 0;
+  margin-left: 64px;
 }
 
 .experience-header {
-  display: flex;
-  flex-direction: column;
   margin-bottom: 12px;
 }
 
@@ -282,11 +256,8 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Inline metadata lines: WeasyPrint mis-sizes wrapping flex rows. */
 .company-info {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px;
   margin-bottom: 4px;
 }
 
@@ -308,10 +279,6 @@ body {
 }
 
 .job-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
   font-size: 14px;
   color: rgba(0, 0, 0, 0.6);
   margin-bottom: 8px;
@@ -323,8 +290,9 @@ body {
   gap: 4px;
 }
 
+/* Meta items are stacked one per line, so the inline separator would sit alone. */
 .meta-separator {
-  color: rgba(0, 0, 0, 0.4);
+  display: none;
 }
 
 .job-location {
@@ -429,8 +397,6 @@ body {
 
 .education-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
   margin-top: var(--spacing-xs);
   font-size: 13px;
   color: var(--text-muted);
@@ -482,6 +448,8 @@ body {
 }
 
 .skill-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
   background: var(--background-section);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: 6px;
@@ -553,8 +521,6 @@ body {
 
 .certification-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
   margin-top: var(--spacing-xs);
   font-size: 13px;
   color: var(--text-muted);
@@ -585,7 +551,7 @@ body {
 /* Languages Section */
 .languages-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr); /* WeasyPrint has no auto-fill */
   gap: var(--spacing-md);
   margin-top: var(--spacing-md);
 }
@@ -718,8 +684,6 @@ body {
 
 .volunteer-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
   margin-top: var(--spacing-xs);
   font-size: 13px;
   color: var(--text-muted);
@@ -843,9 +807,6 @@ body {
     page-break-inside: avoid;
   }
 
-  .section {
-    page-break-inside: avoid;
-  }
 
   .section-title {
     page-break-after: avoid;
@@ -900,3 +861,54 @@ body {
 .font-bold { font-weight: 600; }
 .font-semibold { font-weight: 500; }
 .font-normal { font-weight: 400; }
+
+/* Dynamic Logo Color Gradients */
+
+/* Default gradients for company logos */
+.logo-placeholder:nth-child(1) { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+/* Specific company patterns */
+.logo-tech { background: linear-gradient(135deg, #0575E6 0%, #021B79 100%); }
+.logo-startup { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.logo-corp { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.logo-consulting { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.logo-finance { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+/* Color variations based on position in list */
+.experience-item:nth-child(odd) .logo-placeholder {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.experience-item:nth-child(even) .logo-placeholder {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.experience-item:nth-child(3n) .logo-placeholder {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.experience-item:nth-child(4n) .logo-placeholder {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.experience-item:nth-child(5n) .logo-placeholder {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.experience-item:nth-child(6n) .logo-placeholder {
+    background: linear-gradient(135deg, #0575E6 0%, #021B79 100%);
+}
+
+.experience-item:nth-child(7n) .logo-placeholder {
+    background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+}
+
+/* Hover effect for interactive viewing */
+.logo-placeholder {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logo-placeholder:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}

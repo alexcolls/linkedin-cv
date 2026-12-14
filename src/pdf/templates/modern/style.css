@@ -59,7 +59,11 @@ body {
 /* Page Layout */
 @page {
     size: A4;
-    margin: 0;
+    margin: 12mm 0;
+}
+
+@page :first {
+    margin-top: 0;
 }
 
 .container {
@@ -146,6 +150,7 @@ body {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
+    white-space: nowrap;
     font-size: 9pt;
     opacity: 0.9;
 }
@@ -157,13 +162,16 @@ body {
 }
 
 /* Two Column Layout */
-.main-content {
-    display: flex;
-    gap: 0;
+/* Floats paginate in WeasyPrint; flex/grid columns do not. */
+.main-content::after {
+    content: "";
+    display: block;
+    clear: both;
 }
 
 /* Sidebar (Left Column) */
 .sidebar {
+    float: left;
     width: 35%;
     background: var(--background-light);
     padding: var(--spacing-xl) var(--spacing-lg);
@@ -204,9 +212,10 @@ body {
 
 /* Contact Items */
 .contact-items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
+}
+
+.contact-items > * + * {
+    margin-top: var(--spacing-md);
 }
 
 .contact-item {
@@ -232,58 +241,28 @@ body {
 }
 
 /* Skills with Progress Bars */
-.skills-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-}
-
+/* Skills as compact chips (inline-block: WeasyPrint mis-sizes wrapping flex rows) */
 .skill-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-}
-
-.skill-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: inline-block;
+    margin: 0 4px 5px 0;
+    padding: 3px 9px;
+    background: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
 }
 
 .skill-name {
-    font-size: 9pt;
+    font-size: 8.5pt;
     font-weight: 500;
     color: var(--text-primary);
 }
 
-.skill-count {
-    font-size: 8pt;
-    color: var(--text-muted);
-    background: var(--background-white);
-    padding: 2px 6px;
-    border-radius: var(--radius-sm);
-}
-
-.skill-bar {
-    height: 6px;
-    background: var(--background-white);
-    border-radius: var(--radius-full);
-    overflow: hidden;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.skill-progress {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    border-radius: var(--radius-full);
-    transition: width 0.3s ease;
-}
-
 /* Languages */
 .languages-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+}
+
+.languages-list > * + * {
+    margin-top: var(--spacing-sm);
 }
 
 .language-item {
@@ -308,9 +287,10 @@ body {
 
 /* Certifications */
 .cert-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
+}
+
+.cert-list > * + * {
+    margin-top: var(--spacing-md);
 }
 
 .cert-item {
@@ -340,13 +320,12 @@ body {
 
 /* Main Content (Right Column) */
 .content {
-    width: 65%;
+    margin-left: 35%;
     padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-xl) 40px;
 }
 
 .content-section {
     margin-bottom: var(--spacing-xl);
-    page-break-inside: avoid;
 }
 
 .section-title {
@@ -461,13 +440,19 @@ body {
 }
 
 .job-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
+    text-align: right;
     font-size: 9pt;
     color: var(--text-muted);
     flex-shrink: 0;
+}
+
+.job-meta > *,
+.edu-meta > * {
+    display: block;
+}
+
+.job-meta > * + * {
+    margin-top: 2px;
 }
 
 .duration {
@@ -547,12 +532,13 @@ body {
 }
 
 .edu-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
+    text-align: right;
     font-size: 9pt;
     flex-shrink: 0;
+}
+
+.edu-meta > * + * {
+    margin-top: 2px;
 }
 
 .grade {
@@ -614,7 +600,7 @@ body {
 .cv-footer {
     margin-top: var(--spacing-xl);
     padding: var(--spacing-lg);
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     border-radius: var(--radius-lg);
     page-break-inside: avoid;
 }
@@ -667,7 +653,6 @@ body {
     
     .header,
     .sidebar-section,
-    .content-section,
     .timeline-item,
     .education-item,
     .project-item,

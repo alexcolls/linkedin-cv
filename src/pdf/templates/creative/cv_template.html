@@ -1,12 +1,15 @@
+{% import "_partials/macros.html" as m with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ name }} - Creative CV</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+{{ theme_css }}
+    </style>
 </head>
-<body>
+<body class="theme-{{ theme }}{% if photo_shape %} photo-{{ photo_shape }}{% endif %}">
     <div class="container">
         <!-- Asymmetric Header with Bold Design -->
         <header class="header">
@@ -29,10 +32,7 @@
                     {% endif %}
                     <div class="header-badges">
                         {% if location %}
-                        <span class="badge">📍 {{ location }}</span>
-                        {% endif %}
-                        {% if stats and stats.connections %}
-                        <span class="badge">👥 {{ stats.connections }}+ connections</span>
+                        <span class="badge">{{ location }}</span>
                         {% endif %}
                     </div>
                 </div>
@@ -42,21 +42,16 @@
         <!-- Asymmetric Three-Column Layout -->
         <div class="main-grid">
             <!-- Left Sidebar (Skills & Quick Info) -->
+            <div class="side-col">
             <aside class="sidebar-left">
                 <!-- Contact -->
-                {% if contact_info and (contact_info.email or contact_info.phone or contact_info.website) %}
+                {% if contact_items %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">💬 Contact</h2>
+                    <h2 class="card-title">Contact</h2>
                     <div class="contact-list">
-                        {% if contact_info.email %}
-                        <div class="contact-line">{{ contact_info.email }}</div>
-                        {% endif %}
-                        {% if contact_info.phone %}
-                        <div class="contact-line">{{ contact_info.phone }}</div>
-                        {% endif %}
-                        {% if contact_info.website %}
-                        <div class="contact-line">{{ contact_info.website }}</div>
-                        {% endif %}
+                        {% for item in contact_items %}
+                        <div class="contact-line"><a href="{{ item.href }}">{{ item.value }}</a></div>
+                        {% endfor %}
                     </div>
                 </section>
                 {% endif %}
@@ -64,9 +59,9 @@
                 <!-- Top Skills as Badges -->
                 {% if skills and skills|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">⚡ Top Skills</h2>
+                    <h2 class="card-title">Top Skills</h2>
                     <div class="skill-badges">
-                        {% for skill in skills[:8] %}
+                        {% for skill in skills[:30] %}
                         <span class="skill-badge">{{ skill.name }}</span>
                         {% endfor %}
                     </div>
@@ -76,7 +71,7 @@
                 <!-- Languages -->
                 {% if languages and languages|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">🌐 Languages</h2>
+                    <h2 class="card-title">Languages</h2>
                     <div class="lang-list">
                         {% for language in languages %}
                         <div class="lang-item">
@@ -92,6 +87,54 @@
             </aside>
 
             <!-- Main Content (Experience & Education) -->
+            <!-- Right Sidebar (Certifications & Projects) -->
+            <aside class="sidebar-right">
+                <!-- Certifications -->
+                {% if certifications and certifications|length > 0 %}
+                <section class="sidebar-card">
+                    <h2 class="card-title">Certifications</h2>
+                    {% for cert in certifications[:4] %}
+                    <div class="cert-item">
+                        <div class="cert-name">{{ cert.name }}</div>
+                        <div class="cert-org">{{ cert.issuer }}</div>
+                        {% if cert.date %}
+                        <div class="cert-date">{{ cert.date }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+
+                <!-- Projects -->
+                {% if projects and projects|length > 0 %}
+                <section class="sidebar-card">
+                    <h2 class="card-title">Projects</h2>
+                    {% for project in projects[:3] %}
+                    <div class="project-item">
+                        <div class="project-name">{{ project.name }}</div>
+                        {% if project.description %}
+                        <div class="project-desc">{{ project.description[:100] }}{% if project.description|length > 100 %}...{% endif %}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+
+                <!-- Volunteer -->
+                {% if volunteer and volunteer|length > 0 %}
+                <section class="sidebar-card">
+                    <h2 class="card-title">Volunteer</h2>
+                    {% for vol in volunteer[:2] %}
+                    <div class="vol-item">
+                        <div class="vol-role">{{ vol.role }}</div>
+                        <div class="vol-org">{{ vol.organization }}</div>
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+            </aside>
+            </div>
+
             <main class="content-main">
                 <!-- About -->
                 {% if about %}
@@ -108,19 +151,22 @@
                 {% if experience and experience|length > 0 %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">💼 Work Experience</h2>
+                        <h2 class="section-title">Work Experience</h2>
                         <div class="title-decoration"></div>
                     </div>
                     <div class="experience-grid">
                         {% for job in experience %}
-                        <div class="exp-card">
+                        <div class="exp-card{{ ' long' if (job.description or '')|length > 300 else '' }}">
                             <div class="exp-header">
-                                <div class="exp-icon">💼</div>
+                                <div class="exp-icon">{{ (job.company or '')[:2]|upper }}</div>
                                 <div class="exp-info">
                                     <h3 class="exp-title">{{ job.title }}</h3>
-                                    <div class="exp-company">{{ job.company.split('·')[0].strip() if '·' in job.company else job.company }}</div>
+                                    <div class="exp-company">{{ job.company }}</div>
                                     {% if job.duration %}
                                     <div class="exp-duration">{{ job.duration }}</div>
+                                    {% endif %}
+                                    {% if job.location %}
+                                    <div class="exp-duration">{{ job.location }}</div>
                                     {% endif %}
                                 </div>
                             </div>
@@ -144,12 +190,12 @@
                 {% if education and education|length > 0 %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">🎓 Education</h2>
+                        <h2 class="section-title">Education</h2>
                         <div class="title-decoration"></div>
                     </div>
                     {% for edu in education %}
                     <div class="edu-card">
-                        <div class="edu-icon">🎓</div>
+                        <div class="edu-icon">{{ (edu.institution or '')[:2]|upper }}</div>
                         <div class="edu-content">
                             <h3 class="edu-institution">{{ edu.institution }}</h3>
                             {% if edu.degree %}
@@ -173,52 +219,6 @@
                 {% endif %}
             </main>
 
-            <!-- Right Sidebar (Certifications & Projects) -->
-            <aside class="sidebar-right">
-                <!-- Certifications -->
-                {% if certifications and certifications|length > 0 %}
-                <section class="sidebar-card">
-                    <h2 class="card-title">🏆 Certifications</h2>
-                    {% for cert in certifications[:4] %}
-                    <div class="cert-item">
-                        <div class="cert-name">{{ cert.name }}</div>
-                        <div class="cert-org">{{ cert.issuing_organization }}</div>
-                        {% if cert.issue_date %}
-                        <div class="cert-date">{{ cert.issue_date }}</div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
-                </section>
-                {% endif %}
-
-                <!-- Projects -->
-                {% if projects and projects|length > 0 %}
-                <section class="sidebar-card">
-                    <h2 class="card-title">🚀 Projects</h2>
-                    {% for project in projects[:3] %}
-                    <div class="project-item">
-                        <div class="project-name">{{ project.name }}</div>
-                        {% if project.description %}
-                        <div class="project-desc">{{ project.description[:100] }}{% if project.description|length > 100 %}...{% endif %}</div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
-                </section>
-                {% endif %}
-
-                <!-- Volunteer -->
-                {% if volunteer and volunteer|length > 0 %}
-                <section class="sidebar-card">
-                    <h2 class="card-title">❤️ Volunteer</h2>
-                    {% for vol in volunteer[:2] %}
-                    <div class="vol-item">
-                        <div class="vol-role">{{ vol.role }}</div>
-                        <div class="vol-org">{{ vol.organization }}</div>
-                    </div>
-                    {% endfor %}
-                </section>
-                {% endif %}
-            </aside>
         </div>
         
         <!-- Footer with QR Code -->

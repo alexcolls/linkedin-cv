@@ -1,106 +1,68 @@
-"""PDF generation using WeasyPrint and Jinja2 templates."""
+"""PDF generation using WeasyPrint and the shared theme renderer."""
+
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from jinja2 import Template
-from weasyprint import HTML, CSS
+from weasyprint import HTML
 
 from src.exceptions import PDFGenerationError
-from src.pdf.template_manager import ColorScheme, TemplateManager
+from src.pdf.template_manager import CVOptions, TemplateManager, build_context
 
 
 class PDFGenerator:
-    """Generates professional PDF CVs from profile data."""
+    """Generates PDF CVs from profile data."""
 
     def __init__(
         self,
         template_path: Optional[str] = None,
         theme: str = "modern",
-        color_scheme: Optional[ColorScheme] = None,
         custom_colors: Optional[Dict[str, str]] = None,
+        options: Optional[CVOptions] = None,
     ):
-        """Initialize the PDF generator.
-
+        """
         Args:
-            template_path: Path to custom HTML template (optional)
-            theme: Template theme to use (default: "modern")
-            color_scheme: Custom color scheme (optional)
-            custom_colors: Custom color overrides (optional)
+            template_path: Custom Jinja2 HTML template; bypasses themes when given.
+            theme: Built-in theme name.
+            custom_colors: Colour overrides (``primary``/``secondary``/``accent``).
+            options: Presentation options (photo, contact, sections, page size...).
         """
         self.template_path = template_path
         self.theme = theme
-        self.color_scheme = color_scheme
         self.custom_colors = custom_colors
-        self.templates_dir = Path(__file__).parent / "templates"
-        self.template_manager = TemplateManager(self.templates_dir)
+        self.options = options
+        self.template_manager = TemplateManager()
+
+    def render_html(self, profile_data: Dict[str, Any]) -> str:
+        """Render the CV to a standalone HTML document."""
+        if self.template_path:
+            source = Path(self.template_path).read_text(encoding="utf-8")
+            context = build_context(profile_data, self.options or CVOptions())
+            return Template(source, autoescape=True).render(**context)
+        return self.template_manager.render_template(
+            self.theme, profile_data, options=self.options, custom_colors=self.custom_colors
+        )
 
     def generate(self, profile_data: Dict[str, Any], output_path: str) -> None:
-        """Generate professional PDF CV from profile data.
-
-        Args:
-            profile_data: Dictionary containing profile information
-            output_path: Path where PDF should be saved
+        """Render and write the PDF.
 
         Raises:
-            PDFGenerationError: If PDF generation fails
+            PDFGenerationError: If rendering or writing fails.
         """
         try:
-            # Use custom template if provided
-            if self.template_path:
-                with open(self.template_path, "r", encoding="utf-8") as f:
-                    template = Template(f.read())
-                html_content = template.render(**profile_data)
-                
-                # For custom templates, use default CSS from classic theme
-                css_path = self.templates_dir / "classic" / "style.css"
-            else:
-                # Validate theme
-                if not self.template_manager.validate_theme(self.theme):
-                    raise PDFGenerationError(
-                        f"Invalid theme: '{self.theme}'. "
-                        f"Available themes: {', '.join(self.template_manager.get_available_themes())}"
-                    )
-                
-                # Render using template manager
-                html_content = self.template_manager.render_template(
-                    theme=self.theme,
-                    profile_data=profile_data,
-                    color_scheme=self.color_scheme,
-                    custom_colors=self.custom_colors,
-                )
-                
-                # Load theme-specific CSS
-                css_path = self.templates_dir / self.theme / "style.css"
-
-            # Generate PDF using WeasyPrint
-            html_doc = HTML(string=html_content)
-            
-            if css_path.exists():
-                css_doc = CSS(filename=str(css_path))
-                html_doc.write_pdf(output_path, stylesheets=[css_doc])
-            else:
-                html_doc.write_pdf(output_path)
-
-        except PDFGenerationError:
-            raise
+            html = self.render_html(profile_data)
+            base_url = str(self.template_manager.templates_dir / self.theme) + "/"
+            HTML(string=html, base_url=base_url).write_pdf(output_path)
         except Exception as e:
             raise PDFGenerationError(
-                f"Failed to generate PDF: {str(e)}",
+                f"Failed to generate PDF: {e}",
                 context={"output_path": output_path, "theme": self.theme},
-            )
+            ) from e
 
     def validate_template(self, template_path: str) -> bool:
-        """Validate if template file is valid HTML.
-
-        Args:
-            template_path: Path to template file
-
-        Returns:
-            True if template is valid, False otherwise
-        """
+        """Return True if the file parses as a Jinja2 template."""
         try:
-            with open(template_path, "r", encoding="utf-8") as f:
-                Template(f.read())
+            Template(Path(template_path).read_text(encoding="utf-8"))
             return True
-        except:
+        except Exception:
             return False

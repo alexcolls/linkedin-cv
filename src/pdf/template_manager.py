@@ -1,241 +1,303 @@
-"""Template manager for handling multiple PDF themes.
+"""Theme discovery and HTML rendering for CVs.
 
-This module provides functionality to manage and render different CV templates
-with customizable themes and color schemes.
+A theme is a folder in ``templates/`` containing ``cv_template.html``,
+``style.css`` and ``theme.json`` (``{"description": "..."}``). Folders starting
+with ``_`` hold shared partials and are not themes. Dropping a new folder in is
+all it takes to add a theme.
 """
-from dataclasses import dataclass
-from enum import Enum
+
+import json
+import re
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
+TEMPLATES_DIR = Path(__file__).parent / "templates"
 
-class TemplateTheme(str, Enum):
-    """Available template themes."""
-    
-    MODERN = "modern"
-    CREATIVE = "creative"
-    EXECUTIVE = "executive"
-    CLASSIC = "classic"  # Original LinkedIn-style template
+# Option key -> CSS custom property every theme reads.
+COLOR_VARS = {
+    "primary": "--primary-color",
+    "secondary": "--secondary-color",
+    "accent": "--accent-color",
+}
+
+# Named colour sets that work on top of any theme.
+PALETTES: Dict[str, Dict[str, str]] = {
+    "ocean": {"primary": "#0369a1", "secondary": "#38bdf8", "accent": "#f97316"},
+    "forest": {"primary": "#166534", "secondary": "#4ade80", "accent": "#ca8a04"},
+    "sunset": {"primary": "#c2410c", "secondary": "#fb923c", "accent": "#7c3aed"},
+    "royal": {"primary": "#4338ca", "secondary": "#818cf8", "accent": "#db2777"},
+    "rose": {"primary": "#be123c", "secondary": "#fb7185", "accent": "#0f766e"},
+    "graphite": {"primary": "#1f2937", "secondary": "#6b7280", "accent": "#2563eb"},
+}
+
+SECTIONS = (
+    "about",
+    "experience",
+    "education",
+    "skills",
+    "languages",
+    "certifications",
+    "projects",
+    "volunteer",
+    "publications",
+    "honors",
+    "courses",
+)
+
+PHOTO_SHAPES = ("circle", "rounded", "square")
+PAGE_SIZES = ("A4", "Letter", "Legal")
+
+# (key, label, href prefix used when the value is not already a URL)
+CONTACT_FIELDS = (
+    ("email", "Email", "mailto:"),
+    ("phone", "Phone", "tel:"),
+    ("website", "Website", "https://"),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/"),
+    ("github", "GitHub", "https://github.com/"),
+)
 
 
 @dataclass
-class ColorScheme:
-    """Color scheme configuration for templates."""
-    
-    primary: str
-    secondary: str
-    accent: str
-    text_primary: str
-    text_secondary: str
-    text_muted: str
-    background: str
-    background_light: str
-    border: str
-    
-    @classmethod
-    def default_modern(cls) -> "ColorScheme":
-        """Modern Professional color scheme - deep blues and soft grays."""
-        return cls(
-            primary="#2563eb",  # Deep blue
-            secondary="#60a5fa",  # Light blue
-            accent="#f59e0b",  # Gold
-            text_primary="#111827",  # Almost black
-            text_secondary="#4b5563",  # Dark gray
-            text_muted="#9ca3af",  # Light gray
-            background="#ffffff",  # White
-            background_light="#f9fafb",  # Off-white
-            border="#e5e7eb",  # Border gray
+class Theme:
+    """A discovered theme folder."""
+
+    name: str
+    description: str
+    path: Path
+    # WeasyPrint's SVG renderer ignores inherited CSS colour, so icons need an explicit one.
+    icon_color: str = "currentColor"
+
+
+@dataclass
+class CVOptions:
+    """Presentation options shared by the PDF and HTML outputs."""
+
+    colors: Dict[str, str] = field(default_factory=dict)
+    palette: Optional[str] = None
+    photo: Optional[str] = None  # path or URL replacing the scraped photo
+    show_photo: bool = True
+    photo_shape: Optional[str] = None  # None keeps the theme's own shape
+    profile: Dict[str, str] = field(default_factory=dict)  # name/headline/location/about
+    contact: Dict[str, str] = field(default_factory=dict)  # see CONTACT_FIELDS
+    links: List[Tuple[str, str]] = field(default_factory=list)  # extra (label, url)
+    hide_sections: Set[str] = field(default_factory=set)
+    page_size: str = "A4"
+    qr_code: bool = True
+
+    def __post_init__(self) -> None:
+        if self.palette and self.palette not in PALETTES:
+            raise ValueError(
+                f"Unknown palette '{self.palette}'. Choose from: {', '.join(PALETTES)}"
+            )
+        if self.photo_shape and self.photo_shape not in PHOTO_SHAPES:
+            raise ValueError(f"Unknown photo shape '{self.photo_shape}'")
+        if self.page_size not in PAGE_SIZES:
+            raise ValueError(f"Unknown page size '{self.page_size}'")
+        unknown = set(self.hide_sections) - set(SECTIONS)
+        if unknown:
+            raise ValueError(f"Unknown section(s): {', '.join(sorted(unknown))}")
+
+    def resolved_colors(self) -> Dict[str, str]:
+        """Palette colours, with explicit colours taking precedence."""
+        return {**PALETTES.get(self.palette or "", {}), **self.colors}
+
+
+def discover_themes(templates_dir: Path = TEMPLATES_DIR) -> Dict[str, Theme]:
+    """Return every valid theme folder, sorted by name."""
+    themes = {}
+    for path in sorted(templates_dir.iterdir()):
+        if path.name.startswith("_") or not (path / "cv_template.html").exists():
+            continue
+        meta_file = path / "theme.json"
+        meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
+        themes[path.name] = Theme(
+            path.name, meta.get("description", ""), path, meta.get("icon_color", "currentColor")
         )
-    
-    @classmethod
-    def default_creative(cls) -> "ColorScheme":
-        """Creative Bold color scheme - vibrant colors."""
-        return cls(
-            primary="#7c3aed",  # Purple
-            secondary="#ec4899",  # Pink
-            accent="#10b981",  # Green
-            text_primary="#18181b",  # Near black
-            text_secondary="#52525b",  # Zinc gray
-            text_muted="#a1a1aa",  # Light zinc
-            background="#ffffff",  # White
-            background_light="#fafafa",  # Off-white
-            border="#d4d4d8",  # Border zinc
-        )
-    
-    @classmethod
-    def default_executive(cls) -> "ColorScheme":
-        """Executive Elegant color scheme - navy and burgundy."""
-        return cls(
-            primary="#1e3a8a",  # Navy blue
-            secondary="#881337",  # Burgundy
-            accent="#b45309",  # Gold/bronze
-            text_primary="#1c1917",  # Stone black
-            text_secondary="#57534e",  # Stone gray
-            text_muted="#a8a29e",  # Light stone
-            background="#ffffff",  # White
-            background_light="#fafaf9",  # Cream
-            border="#e7e5e4",  # Stone border
-        )
-    
-    @classmethod
-    def default_classic(cls) -> "ColorScheme":
-        """Classic LinkedIn-style color scheme."""
-        return cls(
-            primary="#0a66c2",  # LinkedIn blue
-            secondary="#70b5f9",  # Light blue
-            accent="#057642",  # Green
-            text_primary="#000000",  # Black
-            text_secondary="#666666",  # Gray
-            text_muted="#999999",  # Light gray
-            background="#ffffff",  # White
-            background_light="#f8f9fa",  # Off-white
-            border="#e0e0e0",  # Border gray
-        )
-    
-    def to_css_vars(self) -> Dict[str, str]:
-        """Convert color scheme to CSS custom properties."""
-        return {
-            "--primary-color": self.primary,
-            "--secondary-color": self.secondary,
-            "--accent-color": self.accent,
-            "--text-primary": self.text_primary,
-            "--text-secondary": self.text_secondary,
-            "--text-muted": self.text_muted,
-            "--background-white": self.background,
-            "--background-light": self.background_light,
-            "--border-color": self.border,
+    return themes
+
+
+def _display_url(url: str) -> str:
+    return re.sub(r"^(https?://)?(www\.)?", "", url).rstrip("/")
+
+
+def contact_items(
+    contact: Dict[str, Any], links: List[Tuple[str, str]] = ()
+) -> List[Dict[str, str]]:
+    """Normalise contact data into ``{kind, label, value, href}`` items for templates."""
+    items = []
+    for key, label, prefix in CONTACT_FIELDS:
+        value = (contact.get(key) or "").strip()
+        if not value:
+            continue
+        if key in ("email", "phone"):
+            href = prefix + (value.replace(" ", "") if key == "phone" else value)
+            display = value
+        else:
+            href = (
+                value if value.startswith(("http://", "https://")) else prefix + value.lstrip("/")
+            )
+            display = _display_url(href)
+        items.append({"kind": key, "label": label, "value": display, "href": href})
+    for label, url in links:
+        # Only web links: a "javascript:" href would run in the exported HTML.
+        href = url if url.startswith(("http://", "https://")) else "https://" + url.split("://")[-1]
+        items.append({"kind": "link", "label": label, "value": _display_url(href), "href": href})
+    return items
+
+
+# Decorative emoji (✨ 🔥 ⚒️) are LinkedIn flair, not CV content.
+_EMOJI = re.compile("[\U0001f000-\U0001faff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d]+ ?")
+_SAME_YEAR = re.compile(r"^((?:19|20)\d{2})\s*[–-]\s*\1$")  # "2022 – 2022"
+
+
+def _tidy(text: Any) -> Any:
+    if not isinstance(text, str):
+        return text
+    text = _EMOJI.sub("", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"[ \t]*·[ \t]*$", "", text, flags=re.M)  # bullet dangling at line end
+    # LinkedIn lists are often blank-line separated; keep paragraphs apart, lists tight.
+    text = re.sub(r"\n[ \t]*\n(?=[ \t]*(?:[-•·*–]|\d+[.)])[ \t])", "\n", text)
+    return _SAME_YEAR.sub(r"\1", text.strip())
+
+
+def _tidy_content(ctx: Dict[str, Any]) -> None:
+    """Make scraped LinkedIn text read like a CV."""
+    for key in ("headline", "about"):
+        ctx[key] = _tidy(ctx.get(key))
+    if ctx.get("skills"):  # "Rust (Programming Language)" -> "Rust"
+        ctx["skills"] = [
+            {**s, "name": re.sub(r"\s*\(Programming Language\)", "", s.get("name") or "").strip()}
+            if isinstance(s, dict)
+            else s
+            for s in ctx["skills"]
+        ]
+    for section in ("experience", "education", "projects", "volunteer", "publications", "honors"):
+        items = ctx.get(section)
+        if not items:
+            continue
+        cleaned = []
+        for item in items:
+            item = {k: _tidy(v) for k, v in item.items()} if isinstance(item, dict) else item
+            if section == "experience" and isinstance(item, dict):
+                # Full-time is the default a reader assumes; keep Contract, Part-time, ...
+                kind = item.get("employment_type")
+                if kind and kind.lower() == "full-time":
+                    kind = None
+                name = (item.get("company") or "").split("·")[0].strip()
+                item["employment_type"] = kind
+                item["company"] = f"{name} · {kind}" if kind and name else name
+            cleaned.append(item)
+        ctx[section] = cleaned
+
+
+def build_context(profile_data: Dict[str, Any], options: CVOptions) -> Dict[str, Any]:
+    """Apply options to scraped profile data and derive template helpers."""
+    ctx = dict(profile_data)
+    ctx.update({k: v for k, v in options.profile.items() if v})
+
+    contact = dict(ctx.get("contact_info") or {})
+    contact.update({k: v for k, v in options.contact.items() if v})
+    if not contact.get("linkedin") and ctx.get("linkedin_url"):
+        contact["linkedin"] = ctx["linkedin_url"]
+    ctx["contact_info"] = contact
+    ctx["contact_items"] = contact_items(contact, options.links)
+
+    for section in options.hide_sections:
+        ctx[section] = None
+    if not options.show_photo:
+        ctx["profile_image_data"] = None
+    if not options.qr_code:
+        ctx["qr_code"] = None
+
+    _tidy_content(ctx)
+
+    # Templates read certifications with parser keys; accept the older aliases too.
+    ctx["certifications"] = [
+        {
+            **c,
+            "issuer": c.get("issuer") or c.get("issuing_organization"),
+            "date": c.get("date") or c.get("issue_date"),
+            "url": c.get("url") or c.get("credential_url"),
         }
+        for c in (ctx.get("certifications") or [])
+    ]
+    ctx["photo_shape"] = options.photo_shape
+    return ctx
+
+
+def override_css(options: CVOptions) -> str:
+    """CSS appended after the theme stylesheet so options win the cascade."""
+    rules = [f"@page {{ size: {options.page_size}; }}"]
+    colors = options.resolved_colors()
+    if colors:
+        decls = " ".join(f"{COLOR_VARS[k]}: {v};" for k, v in colors.items() if k in COLOR_VARS)
+        rules.append(f":root {{ {decls} }}")
+    return "\n".join(rules)
 
 
 class TemplateManager:
-    """Manager for handling CV templates."""
-    
+    """Discovers themes and renders them to standalone HTML."""
+
     def __init__(self, templates_dir: Optional[Path] = None):
-        """Initialize template manager.
-        
-        Args:
-            templates_dir: Path to templates directory (optional)
-        """
-        if templates_dir is None:
-            templates_dir = Path(__file__).parent / "templates"
-        
-        self.templates_dir = templates_dir
-        self._setup_jinja_env()
-    
-    def _setup_jinja_env(self) -> None:
-        """Setup Jinja2 environment."""
+        self.templates_dir = Path(templates_dir or TEMPLATES_DIR)
         self.env = Environment(
             loader=FileSystemLoader(str(self.templates_dir)),
             autoescape=select_autoescape(["html", "xml"]),
             trim_blocks=True,
             lstrip_blocks=True,
         )
-        
-        # Add custom filters
-        self.env.filters["css_vars"] = self._css_vars_filter
-    
-    def _css_vars_filter(self, color_scheme: ColorScheme) -> str:
-        """Convert color scheme to CSS variable declarations."""
-        vars_dict = color_scheme.to_css_vars()
-        css_lines = [f"    {key}: {value};" for key, value in vars_dict.items()]
-        return "\n".join(css_lines)
-    
+
+    @property
+    def themes(self) -> Dict[str, Theme]:
+        return discover_themes(self.templates_dir)
+
     def get_available_themes(self) -> List[str]:
-        """Get list of available template themes.
-        
-        Returns:
-            List of theme names
-        """
-        return [theme.value for theme in TemplateTheme]
-    
-    def get_theme_path(self, theme: str) -> Path:
-        """Get path to theme directory.
-        
-        Args:
-            theme: Theme name
-            
-        Returns:
-            Path to theme directory
-        """
-        return self.templates_dir / theme
-    
-    def get_default_colors(self, theme: str) -> ColorScheme:
-        """Get default color scheme for a theme.
-        
-        Args:
-            theme: Theme name
-            
-        Returns:
-            Default color scheme for the theme
-        """
-        theme_enum = TemplateTheme(theme)
-        
-        if theme_enum == TemplateTheme.MODERN:
-            return ColorScheme.default_modern()
-        elif theme_enum == TemplateTheme.CREATIVE:
-            return ColorScheme.default_creative()
-        elif theme_enum == TemplateTheme.EXECUTIVE:
-            return ColorScheme.default_executive()
-        else:  # CLASSIC
-            return ColorScheme.default_classic()
-    
+        return list(self.themes)
+
+    def validate_theme(self, theme: str) -> bool:
+        return theme in self.themes
+
+    def theme_css(self, theme: str, options: CVOptions) -> str:
+        """Shared base CSS + theme CSS + option overrides, in cascade order."""
+        parts = [
+            self.templates_dir / "_partials" / "base.css",
+            self.templates_dir / theme / "style.css",
+        ]
+        css = "\n".join(p.read_text(encoding="utf-8") for p in parts if p.exists())
+        # @import is only valid before other rules, so hoist it after concatenating.
+        imports = re.findall(r"^@import\s.*$", css, flags=re.M)
+        css = re.sub(r"^@import\s.*\n?", "", css, flags=re.M)
+        return "\n".join([*imports, css, override_css(options)])
+
     def render_template(
         self,
         theme: str,
         profile_data: Dict[str, Any],
-        color_scheme: Optional[ColorScheme] = None,
+        options: Optional[CVOptions] = None,
         custom_colors: Optional[Dict[str, str]] = None,
     ) -> str:
-        """Render CV template with profile data.
-        
-        Args:
-            theme: Theme name
-            profile_data: Profile data dictionary
-            color_scheme: Custom color scheme (optional)
-            custom_colors: Custom color overrides (optional)
-            
-        Returns:
-            Rendered HTML string
+        """Render a theme to a self-contained HTML document (CSS inlined).
+
+        Raises:
+            ValueError: If the theme does not exist.
         """
-        # Get default colors if not provided
-        if color_scheme is None:
-            color_scheme = self.get_default_colors(theme)
-        
-        # Apply custom color overrides
+        if not self.validate_theme(theme):
+            raise ValueError(
+                f"Invalid theme: '{theme}'. Available themes: {', '.join(self.get_available_themes())}"
+            )
+        options = options or CVOptions()
         if custom_colors:
-            for key, value in custom_colors.items():
-                if hasattr(color_scheme, key):
-                    setattr(color_scheme, key, value)
-        
-        # Load template
-        template_path = f"{theme}/cv_template.html"
-        template = self.env.get_template(template_path)
-        
-        # Prepare context
-        context = {
-            **profile_data,
-            "colors": color_scheme,
-            "theme": theme,
-        }
-        
-        # Render template
-        return template.render(context)
-    
-    def validate_theme(self, theme: str) -> bool:
-        """Validate if a theme exists.
-        
-        Args:
-            theme: Theme name
-            
-        Returns:
-            True if theme is valid
-        """
-        try:
-            TemplateTheme(theme)
-            theme_dir = self.get_theme_path(theme)
-            template_file = theme_dir / "cv_template.html"
-            return template_file.exists()
-        except (ValueError, FileNotFoundError):
-            return False
+            options.colors = {**options.colors, **custom_colors}
+
+        context = build_context(profile_data, options)
+        context["theme"] = theme
+        context["icon_color"] = (
+            options.resolved_colors().get("primary") or self.themes[theme].icon_color
+        )
+        context["theme_css"] = Markup(self.theme_css(theme, options))
+        return self.env.get_template(f"{theme}/cv_template.html").render(context)

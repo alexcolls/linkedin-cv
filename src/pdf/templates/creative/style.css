@@ -170,19 +170,28 @@ body {
 }
 
 /* Asymmetric Three-Column Grid */
+/* Floats paginate in WeasyPrint; flex/grid columns do not. */
 .main-grid {
-    display: grid;
-    grid-template-columns: 28% 44% 28%;
-    gap: var(--spacing-lg);
     margin-top: var(--spacing-xl);
 }
 
+.main-grid::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* One float for both sidebars: a second float pushed to page 2 drags the main column with it. */
+.side-col {
+    float: left;
+    width: 31%;
+}
+
 /* Sidebar Cards */
-.sidebar-left,
-.sidebar-right {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-lg);
+.sidebar-left > *,
+.sidebar-right > *,
+.content-main > * {
+    margin-bottom: var(--spacing-lg);
 }
 
 .sidebar-card {
@@ -206,9 +215,10 @@ body {
 
 /* Contact */
 .contact-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+}
+
+.contact-list > * + * {
+    margin-top: var(--spacing-sm);
 }
 
 .contact-line {
@@ -221,27 +231,25 @@ body {
 }
 
 /* Skill Badges */
-.skill-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-}
-
+/* inline-block, not flex-wrap: WeasyPrint mis-sizes wrapping flex rows */
 .skill-badge {
+    display: inline-block;
+    margin: 0 3px 4px 0;
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
-    padding: 6px 12px;
+    padding: 3px 9px;
     border-radius: var(--radius-full);
-    font-size: 8.5pt;
+    font-size: 7.5pt;
     font-weight: 600;
     box-shadow: var(--shadow-sm);
 }
 
 /* Languages */
 .lang-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+}
+
+.lang-list > * + * {
+    margin-top: var(--spacing-sm);
 }
 
 .lang-item {
@@ -325,9 +333,7 @@ body {
 
 /* Main Content */
 .content-main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
+    margin-left: 34%;
 }
 
 .content-card {
@@ -336,7 +342,6 @@ body {
     border-radius: var(--radius-lg);
     border: 2px solid var(--border-color);
     box-shadow: var(--shadow-md);
-    page-break-inside: avoid;
 }
 
 .card-header {
@@ -368,9 +373,10 @@ body {
 
 /* Experience Cards */
 .experience-grid {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-lg);
+}
+
+.experience-grid > * + * {
+    margin-top: var(--spacing-lg);
 }
 
 .exp-card {
@@ -396,7 +402,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18pt;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #fff;
     box-shadow: var(--shadow-sm);
 }
 
@@ -432,10 +440,10 @@ body {
     margin-bottom: var(--spacing-sm);
 }
 
-.exp-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
+/* inline-block chips: WeasyPrint mis-sizes wrapping flex rows near page breaks */
+.exp-skills .skill-tag {
+    display: inline-block;
+    margin: 0 var(--spacing-xs) var(--spacing-xs) 0;
 }
 
 .skill-tag {
@@ -472,7 +480,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18pt;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #fff;
     box-shadow: var(--shadow-sm);
 }
 
@@ -585,7 +595,6 @@ body {
     
     .header,
     .sidebar-card,
-    .content-card,
     .exp-card,
     .edu-card,
     .cv-footer {

@@ -3,6 +3,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap');
 
 :root {
+    --radius-sm: 4px;
+    --radius-md: 8px;
     /* Executive Elegant Colors - Navy, Burgundy, Gold */
     --primary-color: #1e3a8a;
     --secondary-color: #881337;
@@ -137,7 +139,6 @@ body {
 /* Sections */
 .section {
     margin-bottom: var(--spacing-xl);
-    page-break-inside: avoid;
 }
 
 .section-title {
@@ -445,7 +446,6 @@ body {
     
     .header,
     .contact-bar,
-    .section,
     .experience-item,
     .education-item,
     .info-column,
