@@ -21,21 +21,8 @@ def add_correlation_id(logger: Any, method_name: str, event_dict: Dict) -> Dict:
     return event_dict
 
 
-def configure_structured_logging(
-    level: str = "INFO",
-    json_logs: bool = False,
-    log_file: Optional[str] = None,
-) -> None:
-    """Configure structured logging with structlog.
-
-    Args:
-        level: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-        json_logs: Output logs as JSON (useful for production)
-        log_file: Optional file path for log output
-    """
-    log_level = getattr(logging, level.upper(), logging.INFO)
-
-    # Configure structlog
+def _configure_structlog(json_logs: bool = False) -> None:
+    """Route structlog events through stdlib logging, rendered as JSON or for consoles."""
     processors = [
         structlog.contextvars.merge_contextvars,
         add_correlation_id,
@@ -66,12 +53,28 @@ def configure_structured_logging(
         cache_logger_on_first_use=True,
     )
 
+
+def configure_structured_logging(
+    level: str = "INFO",
+    json_logs: bool = False,
+    log_file: Optional[str] = None,
+) -> None:
+    """Configure structured logging with structlog.
+
+    Args:
+        level: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+        json_logs: Output logs as JSON (useful for production)
+        log_file: Optional file path for log output
+    """
+    log_level = getattr(logging, level.upper(), logging.INFO)
+    _configure_structlog(json_logs)
+
     # Configure stdlib logging
     logging.basicConfig(
         format="%(message)s",
         level=log_level,
         stream=sys.stdout,
-        force=True,  # this module configures itself at import; let callers reconfigure
+        force=True,  # replace whatever was configured before (e.g. by a test)
     )
 
     # Add file handler if specified
@@ -223,5 +226,6 @@ def log_async_function_call(logger: structlog.BoundLogger):
     return decorator
 
 
-# Initialize structured logging with defaults
-configure_structured_logging()
+# Library-safe default: events go through stdlib logging, and its handlers and level stay
+# with the host application. The CLI calls configure_structured_logging() itself.
+_configure_structlog()

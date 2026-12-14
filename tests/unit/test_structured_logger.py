@@ -281,3 +281,14 @@ def test_correlation_with_structured_logging(reset_logging):
 
         # Correlation ID should be automatically added
         assert correlation_id.get() == "workflow-123"
+
+
+def test_importing_the_library_leaves_the_host_logging_alone():
+    import subprocess
+    import sys
+
+    check = (
+        "import logging; import linkedin_cv; root = logging.getLogger(); "
+        "assert not root.handlers and root.level == logging.WARNING, (root.handlers, root.level)"
+    )
+    subprocess.run([sys.executable, "-c", check], check=True)
