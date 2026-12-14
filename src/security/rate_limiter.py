@@ -1,4 +1,5 @@
 """Rate limiting for protection against abuse."""
+
 import time
 from collections import deque
 from threading import Lock
@@ -32,20 +33,17 @@ class RateLimiter:
         """
         with self.lock:
             now = time.time()
-            
+
             # Refill tokens based on time passed
             time_passed = now - self.last_update
-            self.tokens = min(
-                self.burst_size,
-                self.tokens + (time_passed * self.refill_rate)
-            )
+            self.tokens = min(self.burst_size, self.tokens + (time_passed * self.refill_rate))
             self.last_update = now
 
             # Check if we have tokens available
             if self.tokens >= 1.0:
                 self.tokens -= 1.0
                 return True
-            
+
             return False
 
     def get_wait_time(self) -> float:
@@ -57,7 +55,7 @@ class RateLimiter:
         with self.lock:
             if self.tokens >= 1.0:
                 return 0.0
-            
+
             # Calculate time needed to accumulate 1 token
             tokens_needed = 1.0 - self.tokens
             return tokens_needed / self.refill_rate
@@ -95,7 +93,7 @@ class SlidingWindowRateLimiter:
         """
         with self.lock:
             now = time.time()
-            
+
             # Remove old requests outside the window
             cutoff = now - self.window_size
             while self.requests and self.requests[0][0] < cutoff:
@@ -105,7 +103,7 @@ class SlidingWindowRateLimiter:
             if len(self.requests) < self.requests_per_minute:
                 self.requests.append((now, identifier))
                 return True
-            
+
             return False
 
     def get_request_count(self) -> int:
@@ -117,11 +115,11 @@ class SlidingWindowRateLimiter:
         with self.lock:
             now = time.time()
             cutoff = now - self.window_size
-            
+
             # Remove old requests
             while self.requests and self.requests[0][0] < cutoff:
                 self.requests.popleft()
-            
+
             return len(self.requests)
 
     def get_wait_time(self) -> float:
@@ -133,7 +131,7 @@ class SlidingWindowRateLimiter:
         with self.lock:
             if len(self.requests) < self.requests_per_minute:
                 return 0.0
-            
+
             # Wait until oldest request falls out of window
             oldest = self.requests[0][0]
             now = time.time()
@@ -173,7 +171,7 @@ class MultiKeyRateLimiter:
                 self.limiters[key] = SlidingWindowRateLimiter(
                     requests_per_minute=self.requests_per_minute
                 )
-        
+
         return self.limiters[key].allow_request(key)
 
     def get_wait_time(self, key: str) -> float:
@@ -188,7 +186,7 @@ class MultiKeyRateLimiter:
         with self.lock:
             if key not in self.limiters:
                 return 0.0
-        
+
         return self.limiters[key].get_wait_time()
 
     def get_request_count(self, key: str) -> int:
@@ -203,7 +201,7 @@ class MultiKeyRateLimiter:
         with self.lock:
             if key not in self.limiters:
                 return 0
-        
+
         return self.limiters[key].get_request_count()
 
     def reset(self, key: Optional[str] = None):
@@ -228,13 +226,12 @@ class MultiKeyRateLimiter:
         with self.lock:
             now = time.time()
             keys_to_remove = []
-            
+
             for key, limiter in self.limiters.items():
-                if limiter.get_request_count() == 0:
-                    # Check if last request was long ago
-                    if limiter.requests and (now - limiter.requests[-1][0]) > inactive_seconds:
-                        keys_to_remove.append(key)
-            
+                # An empty window enforces nothing, so dropping it is lossless.
+                if not limiter.requests or (now - limiter.requests[-1][0]) > inactive_seconds:
+                    keys_to_remove.append(key)
+
             for key in keys_to_remove:
                 del self.limiters[key]
 
