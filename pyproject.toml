@@ -44,23 +44,26 @@ Issues = "https://github.com/alexcolls/linkedin-cv/issues"
 [project.scripts]
 linkedin-cv = "src.cli:main"
 
-[tool.poetry]
-packages = [{ include = "src" }]
-
-[tool.poetry.group.dev.dependencies]
-pytest = ">=8.3"
-pytest-cov = ">=6.0"
-pytest-mock = ">=3.14"
-pytest-asyncio = ">=0.24"
-pypdf = ">=5.0"
-ruff = ">=0.8"
-mypy = ">=1.13"
-pre-commit = ">=4.0"
-types-requests = ">=2.32"
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "pytest-mock>=3.14",
+    "pytest-asyncio>=0.24",
+    "pypdf>=5.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+    "types-requests>=2.32",
+]
 
 [build-system]
-requires = ["poetry-core>=2.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "src"
+module-root = ""
 
 [tool.ruff]
 line-length = 100

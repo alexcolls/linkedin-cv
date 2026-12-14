@@ -12,7 +12,7 @@ repos:
       - id: debug-statements
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7  # keep in step with the ruff in poetry.lock
+    rev: v0.17.7  # keep in step with the ruff in uv.lock
     hooks:
       - id: ruff
         args: [--fix]
