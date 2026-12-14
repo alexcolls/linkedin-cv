@@ -100,7 +100,7 @@
                         {% for cert in certifications[:5] %}
                         <div class="cert-item">
                             <div class="cert-name">{{ cert.name }}</div>
-                            <div class="cert-issuer">{{ cert.issuer }}</div>
+                            {% if cert.issuer %}<div class="cert-issuer">{{ cert.issuer }}</div>{% endif %}
                             {% if cert.date %}
                             <div class="cert-date">{{ cert.date }}</div>
                             {% endif %}

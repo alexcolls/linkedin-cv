@@ -367,7 +367,7 @@
             <div class="section-content">
                 <ul class="courses-list">
                     {% for course in courses %}
-                    <li class="course-item">{{ course }}</li>
+                    <li class="course-item">{{ course.name if course is mapping else course }}</li>
                     {% endfor %}
                 </ul>
             </div>

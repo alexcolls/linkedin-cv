@@ -151,7 +151,7 @@
             <div class="cert-item">
                 <div class="cert-name">{{ cert.name }}</div>
                 <div class="cert-details">
-                    {{ cert.issuer }}{% if cert.date %} • {{ cert.date }}{% endif %}
+                    {{ [cert.issuer, cert.date]|select|join(" • ") }}
                 </div>
             </div>
             {% endfor %}
@@ -172,7 +172,7 @@
             <div class="info-column">
                 <h3 class="info-title">Community Engagement</h3>
                 {% for vol in volunteer[:3] %}
-                <div class="info-item">{{ vol.role }} • {{ vol.organization }}</div>
+                <div class="info-item">{{ [vol.role, vol.organization]|select|join(" • ") }}</div>
                 {% endfor %}
             </div>
             {% endif %}

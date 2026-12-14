@@ -7,7 +7,12 @@ from jinja2 import Template
 from weasyprint import HTML
 
 from linkedin_cv.exceptions import PDFGenerationError
-from linkedin_cv.pdf.template_manager import CVOptions, TemplateManager, build_context
+from linkedin_cv.pdf.template_manager import (
+    CVOptions,
+    TemplateManager,
+    blank_none,
+    build_context,
+)
 
 
 class PDFGenerator:
@@ -38,7 +43,7 @@ class PDFGenerator:
         if self.template_path:
             source = Path(self.template_path).read_text(encoding="utf-8")
             context = build_context(profile_data, self.options or CVOptions())
-            return Template(source, autoescape=True).render(**context)
+            return Template(source, autoescape=True, finalize=blank_none).render(**context)
         return self.template_manager.render_template(
             self.theme, profile_data, options=self.options, custom_colors=self.custom_colors
         )

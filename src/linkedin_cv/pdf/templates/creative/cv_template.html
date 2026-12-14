@@ -96,7 +96,7 @@
                     {% for cert in certifications[:4] %}
                     <div class="cert-item">
                         <div class="cert-name">{{ cert.name }}</div>
-                        <div class="cert-org">{{ cert.issuer }}</div>
+                        {% if cert.issuer %}<div class="cert-org">{{ cert.issuer }}</div>{% endif %}
                         {% if cert.date %}
                         <div class="cert-date">{{ cert.date }}</div>
                         {% endif %}
@@ -127,7 +127,7 @@
                     {% for vol in volunteer[:2] %}
                     <div class="vol-item">
                         <div class="vol-role">{{ vol.role }}</div>
-                        <div class="vol-org">{{ vol.organization }}</div>
+                        {% if vol.organization %}<div class="vol-org">{{ vol.organization }}</div>{% endif %}
                     </div>
                     {% endfor %}
                 </section>

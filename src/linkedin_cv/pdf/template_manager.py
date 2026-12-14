@@ -62,6 +62,11 @@ CONTACT_FIELDS = (
 )
 
 
+def blank_none(value: Any) -> Any:
+    """Print a missing value as nothing, never as "None"."""
+    return "" if value is None else value
+
+
 @dataclass
 class Theme:
     """A discovered theme folder."""
@@ -255,6 +260,7 @@ class TemplateManager:
         self.env = Environment(
             loader=FileSystemLoader(str(self.templates_dir)),
             autoescape=select_autoescape(["html", "xml"]),
+            finalize=blank_none,
             trim_blocks=True,
             lstrip_blocks=True,
         )
