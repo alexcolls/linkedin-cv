@@ -121,9 +121,9 @@ linkedin-cv/
 
 ### Key Files to Know
 
-- **`src/scraper/parser.py`** - Core extraction logic (1,260+ lines)
-- **`src/pdf/templates/cv_template.html`** - CV HTML template
-- **`src/pdf/templates/style.css`** - CV styling (800+ lines)
+- **`src/linkedin_cv/scraper/parser.py`** - Core extraction logic (1,260+ lines)
+- **`src/linkedin_cv/pdf/templates/cv_template.html`** - CV HTML template
+- **`src/linkedin_cv/pdf/templates/style.css`** - CV styling (800+ lines)
 - **`run.sh`** - Interactive menu and main workflow
 - **`pyproject.toml`** - Dependencies and tool configurations
 
@@ -172,7 +172,7 @@ uv run pytest -m integration   # real Jinja + WeasyPrint rendering
 uv run pytest -m e2e           # the CLI as a subprocess + headless Chromium
 
 # Coverage
-uv run pytest --cov=src --cov-report=term-missing
+uv run pytest --cov=linkedin_cv --cov-report=term-missing
 
 # E2E browser tests need Chromium once:
 uv run playwright install chromium
@@ -260,7 +260,7 @@ class ExampleClass:
 
 ### CSS Style Guide
 
-For template CSS (`src/pdf/templates/style.css`):
+For template CSS (`src/linkedin_cv/pdf/templates/style.css`):
 
 - Use meaningful class names
 - Group related styles together
@@ -293,7 +293,7 @@ Tests are organized in the `tests/` directory:
 
 ```python path=null start=null
 import pytest
-from src.scraper.parser import LinkedInParser
+from linkedin_cv.scraper.parser import LinkedInParser
 
 
 class TestParser:
@@ -328,7 +328,7 @@ class TestParser:
 uv run pytest
 
 # With coverage report
-uv run pytest --cov=src --cov-report=html
+uv run pytest --cov=linkedin_cv --cov-report=html
 
 # View coverage in browser
 open htmlcov/index.html  # macOS
@@ -554,10 +554,10 @@ We welcome feature suggestions! When submitting a feature request:
 
 ```bash
 # Use the debug utilities
-python src/utils/debug/scrape_and_save.py username
+python src/linkedin_cv/utils/debug/scrape_and_save.py username
 
 # Extract data to JSON for inspection
-python src/utils/debug/extract_to_json.py username
+python src/linkedin_cv/utils/debug/extract_to_json.py username
 
 # Check the output directory
 ls -la output/username/

@@ -8,7 +8,7 @@ import aiohttp
 import pytest
 from PIL import Image
 
-from src.utils.image_processor import ImageProcessor
+from linkedin_cv.utils.image_processor import ImageProcessor
 
 
 @pytest.fixture

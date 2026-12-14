@@ -4,7 +4,7 @@ import re
 from typing import Dict, Optional
 from urllib.parse import urlparse
 
-from src.exceptions import ValidationError
+from linkedin_cv.exceptions import ValidationError
 
 
 class SecurityValidator:

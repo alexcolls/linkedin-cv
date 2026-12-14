@@ -1,6 +1,6 @@
 """Tests for ProfileParser class."""
 
-from src.scraper.parser import ProfileParser
+from linkedin_cv.scraper.parser import ProfileParser
 
 
 class TestProfileParser:

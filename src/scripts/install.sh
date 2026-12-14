@@ -230,7 +230,7 @@ main() {
     echo -e "  ${BLUE}./run.sh${NC}"
     echo ""
     echo -e "${CYAN}${BOLD}Or use uv directly:${NC}"
-    echo -e "  ${BLUE}uv run python -m src.cli${NC}"
+    echo -e "  ${BLUE}uv run python -m linkedin_cv.cli${NC}"
     echo ""
     echo -e "${CYAN}${BOLD}For more options, run the interactive menu:${NC}"
     echo -e "  ${BLUE}./run.sh${NC}"

@@ -167,12 +167,12 @@ uv run ruff check . && uv run ruff format --check .
 
 | Path | What |
 | --- | --- |
-| `src/cli.py` | Command-line interface |
-| `src/scraper/` | Playwright scraper and HTML → data parser |
-| `src/pdf/template_manager.py` | Theme discovery, options, template context |
-| `src/pdf/builder.py` | The pipeline: photo, QR code, render, write |
-| `src/pdf/generator.py` | HTML/PDF rendering (Jinja2 + WeasyPrint) |
-| `src/pdf/templates/` | Themes and shared `_partials/` |
+| `src/linkedin_cv/cli.py` | Command-line interface |
+| `src/linkedin_cv/scraper/` | Playwright scraper and HTML → data parser |
+| `src/linkedin_cv/pdf/template_manager.py` | Theme discovery, options, template context |
+| `src/linkedin_cv/pdf/builder.py` | The pipeline: photo, QR code, render, write |
+| `src/linkedin_cv/pdf/generator.py` | HTML/PDF rendering (Jinja2 + WeasyPrint) |
+| `src/linkedin_cv/pdf/templates/` | Themes and shared `_partials/` |
 | `tests/{unit,integration,e2e}/` | The three test tiers |
 | `scripts/render_previews.py` | Regenerates `docs/themes/*.png` |
 

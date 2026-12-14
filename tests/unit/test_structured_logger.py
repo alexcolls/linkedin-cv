@@ -3,7 +3,7 @@
 import pytest
 import structlog
 
-from src.utils.structured_logger import (
+from linkedin_cv.utils.structured_logger import (
     CorrelationContext,
     add_correlation_id,
     clear_correlation_id,

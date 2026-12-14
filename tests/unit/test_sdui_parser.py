@@ -2,8 +2,8 @@
 
 from bs4 import BeautifulSoup
 
-from src.scraper import sdui
-from src.scraper.parser import ProfileParser
+from linkedin_cv.scraper import sdui
+from linkedin_cv.scraper.parser import ProfileParser
 
 ME = "https://www.linkedin.com/in/jdoe/"
 LOGO = "https://media.licdn.com/dms/image/v2/{}/company-logo_100_100/0/1"

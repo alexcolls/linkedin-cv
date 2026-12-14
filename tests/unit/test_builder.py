@@ -2,8 +2,8 @@
 
 import pytest
 
-from src.pdf.builder import add_logos, build_cv, resolve_username
-from src.pdf.template_manager import CVOptions
+from linkedin_cv.pdf.builder import add_logos, build_cv, resolve_username
+from linkedin_cv.pdf.template_manager import CVOptions
 
 
 @pytest.mark.parametrize(
@@ -55,7 +55,7 @@ async def test_logos_are_fetched_once_and_never_from_local_paths(monkeypatch):
             raise OSError("404")
         return f"data:image/jpeg;base64,{url[-1]}"
 
-    monkeypatch.setattr("src.pdf.builder.ImageProcessor.process", fake_process)
+    monkeypatch.setattr("linkedin_cv.pdf.builder.ImageProcessor.process", fake_process)
     acme, broken = "https://cdn.example/acme/A", "https://cdn.example/broken/B"
     profile = {
         "experience": [

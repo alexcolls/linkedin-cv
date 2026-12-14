@@ -6,8 +6,8 @@ from typing import Any, Dict, List, Optional
 
 from bs4 import BeautifulSoup
 
-from src.scraper import sdui
-from src.utils.logger import get_logger
+from linkedin_cv.scraper import sdui
+from linkedin_cv.utils.logger import get_logger
 
 logger = get_logger(__name__)
 

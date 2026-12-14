@@ -6,8 +6,8 @@ from typing import Any, Dict, Optional
 from jinja2 import Template
 from weasyprint import HTML
 
-from src.exceptions import PDFGenerationError
-from src.pdf.template_manager import CVOptions, TemplateManager, build_context
+from linkedin_cv.exceptions import PDFGenerationError
+from linkedin_cv.pdf.template_manager import CVOptions, TemplateManager, build_context
 
 
 class PDFGenerator:

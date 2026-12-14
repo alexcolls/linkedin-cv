@@ -19,8 +19,8 @@ from rich.table import Table
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from src.scraper.linkedin_scraper import LinkedInScraper
-from src.scraper.parser import ProfileParser
+from linkedin_cv.scraper.linkedin_scraper import LinkedInScraper
+from linkedin_cv.scraper.parser import ProfileParser
 
 console = Console()
 

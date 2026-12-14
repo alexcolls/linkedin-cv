@@ -7,7 +7,7 @@ from pathlib import Path
 import aiohttp
 from PIL import Image, ImageOps
 
-from src.utils.cache import get_image_cache
+from linkedin_cv.utils.cache import get_image_cache
 
 
 class ImageProcessor:

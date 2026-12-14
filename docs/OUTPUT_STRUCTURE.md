@@ -105,7 +105,7 @@ The username is automatically extracted from:
 # Output: output/alex-colls-outumuro/html/*.html (10+ files)
 
 # Via CLI
-uv run python -m src.cli alex-colls-outumuro --extract-html
+uv run python -m linkedin_cv.cli alex-colls-outumuro --extract-html
 ```
 
 ## Accessing Files

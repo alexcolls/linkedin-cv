@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from src.exceptions import SessionError
-from src.utils.encryption import (
+from linkedin_cv.exceptions import SessionError
+from linkedin_cv.utils.encryption import (
     SessionEncryption,
     generate_encryption_key,
     load_session,

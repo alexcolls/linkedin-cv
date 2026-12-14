@@ -4,7 +4,7 @@ import json
 
 from click.testing import CliRunner
 
-from src.cli import main
+from linkedin_cv.cli import main
 
 
 def _run(*args):

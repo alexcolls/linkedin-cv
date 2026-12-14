@@ -2,8 +2,8 @@
 
 import pytest
 
-from src.exceptions import ValidationError
-from src.security.validator import SecurityValidator
+from linkedin_cv.exceptions import ValidationError
+from linkedin_cv.security.validator import SecurityValidator
 
 
 class TestSecurityValidator:

@@ -42,7 +42,7 @@ Repository = "https://github.com/alexcolls/linkedin-cv"
 Issues = "https://github.com/alexcolls/linkedin-cv/issues"
 
 [project.scripts]
-linkedin-cv = "src.cli:main"
+linkedin-cv = "linkedin_cv.cli:main"
 
 [dependency-groups]
 dev = [
@@ -62,13 +62,12 @@ requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "src"
-module-root = ""
+module-name = "linkedin_cv"
 
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-extend-exclude = ["src/utils/debug", "*.md"]
+extend-exclude = ["src/linkedin_cv/utils/debug", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
@@ -109,7 +108,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["src"]
+source = ["linkedin_cv"]
 omit = ["tests/*", "**/__init__.py"]
 
 [tool.coverage.report]

@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
-from src.exceptions import ValidationError
+from linkedin_cv.exceptions import ValidationError
 
 
 class Config:

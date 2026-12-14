@@ -4,8 +4,8 @@ import time
 
 import pytest
 
-from src.utils.cache import SimpleCache
-from src.utils.image_processor import ImageProcessor
+from linkedin_cv.utils.cache import SimpleCache
+from linkedin_cv.utils.image_processor import ImageProcessor
 
 
 class TestCachePerformance:

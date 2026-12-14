@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.pdf.template_manager import (
+from linkedin_cv.pdf.template_manager import (
     PALETTES,
     CVOptions,
     TemplateManager,

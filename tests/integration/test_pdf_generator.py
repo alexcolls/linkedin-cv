@@ -1,6 +1,6 @@
 """Tests for PDFGenerator class."""
 
-from src.pdf.generator import PDFGenerator
+from linkedin_cv.pdf.generator import PDFGenerator
 
 
 class TestPDFGenerator:

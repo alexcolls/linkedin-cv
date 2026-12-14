@@ -6,11 +6,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from src.pdf.generator import PDFGenerator
-from src.pdf.template_manager import CVOptions, contact_items
-from src.utils.image_processor import ImageProcessor
-from src.utils.qr_generator import QRGenerator
-from src.utils.structured_logger import get_logger
+from linkedin_cv.pdf.generator import PDFGenerator
+from linkedin_cv.pdf.template_manager import CVOptions, contact_items
+from linkedin_cv.utils.image_processor import ImageProcessor
+from linkedin_cv.utils.qr_generator import QRGenerator
+from linkedin_cv.utils.structured_logger import get_logger
 
 logger = get_logger(__name__)
 

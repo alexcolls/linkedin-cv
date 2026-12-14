@@ -10,7 +10,7 @@ from cryptography.fernet import Fernet, InvalidToken
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-from src.exceptions import SessionError
+from linkedin_cv.exceptions import SessionError
 
 
 class SessionEncryption:

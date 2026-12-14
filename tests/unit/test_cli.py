@@ -3,7 +3,7 @@
 import pytest
 from click.testing import CliRunner
 
-from src.cli import main, normalize_profile_url
+from linkedin_cv.cli import main, normalize_profile_url
 
 
 class TestCLI:
@@ -50,7 +50,7 @@ class TestCLI:
 
     def test_cli_version_exists(self):
         """Test that CLI module can be imported."""
-        from src import cli
+        from linkedin_cv import cli
 
         assert cli is not None
 
@@ -119,9 +119,9 @@ class TestCLIIntegration:
 
 import click  # noqa: E402
 
-from src.cli import _parse_links, build_options  # noqa: E402
-from src.exceptions import ValidationError  # noqa: E402
-from src.security import SecurityValidator  # noqa: E402
+from linkedin_cv.cli import _parse_links, build_options  # noqa: E402
+from linkedin_cv.exceptions import ValidationError  # noqa: E402
+from linkedin_cv.security import SecurityValidator  # noqa: E402
 
 
 def _flags(**overrides):
@@ -196,7 +196,7 @@ class TestCommandSurface:
 class TestProfileUrlFromEnv:
     @pytest.mark.parametrize("key", ["PROFILE_URL", "LINKEDIN_PROFILE_URL"])
     def test_reads_either_key_from_dotenv(self, key, tmp_path, monkeypatch):
-        from src.cli import _profile_url_from_env_or_prompt
+        from linkedin_cv.cli import _profile_url_from_env_or_prompt
 
         monkeypatch.chdir(tmp_path)
         monkeypatch.delenv("PROFILE_URL", raising=False)
@@ -205,7 +205,7 @@ class TestProfileUrlFromEnv:
         assert _profile_url_from_env_or_prompt().rstrip("/").endswith("/in/from-file")
 
     def test_environment_beats_dotenv(self, tmp_path, monkeypatch):
-        from src.cli import _profile_url_from_env_or_prompt
+        from linkedin_cv.cli import _profile_url_from_env_or_prompt
 
         monkeypatch.chdir(tmp_path)
         (tmp_path / ".env").write_text("PROFILE_URL=from-file\n")

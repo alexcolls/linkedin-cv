@@ -82,7 +82,7 @@ print_step "STEP 2: Generating Professional PDF CV..."
 echo ""
 
 # Generate PDF
-uv run python -m src.cli --html-file linkedin-profile.html -o output
+uv run python -m linkedin_cv.cli --html-file linkedin-profile.html -o output
 
 echo ""
 echo -e "${DIM}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"

@@ -8,7 +8,7 @@ from typing import Optional
 
 from playwright.async_api import Browser, Page, TimeoutError, async_playwright
 
-from src.exceptions import LinkedInAuthError, ScrapingError
+from linkedin_cv.exceptions import LinkedInAuthError, ScrapingError
 
 # Match the Chromium Playwright ships; headless Chromium otherwise announces "HeadlessChrome".
 USER_AGENT = (

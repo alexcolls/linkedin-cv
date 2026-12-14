@@ -16,9 +16,9 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from src.exceptions import LinkedInCVError
-from src.pdf.builder import build_cv, resolve_username
-from src.pdf.template_manager import (
+from linkedin_cv.exceptions import LinkedInCVError
+from linkedin_cv.pdf.builder import build_cv, resolve_username
+from linkedin_cv.pdf.template_manager import (
     PAGE_SIZES,
     PALETTES,
     PHOTO_SHAPES,
@@ -26,10 +26,14 @@ from src.pdf.template_manager import (
     CVOptions,
     discover_themes,
 )
-from src.scraper.linkedin_scraper import LinkedInScraper
-from src.scraper.parser import ProfileParser
-from src.security import SecurityValidator
-from src.utils.structured_logger import CorrelationContext, configure_structured_logging, get_logger
+from linkedin_cv.scraper.linkedin_scraper import LinkedInScraper
+from linkedin_cv.scraper.parser import ProfileParser
+from linkedin_cv.security import SecurityValidator
+from linkedin_cv.utils.structured_logger import (
+    CorrelationContext,
+    configure_structured_logging,
+    get_logger,
+)
 
 console = Console()
 logger = get_logger(__name__)
@@ -316,7 +320,7 @@ def _run(o: SimpleNamespace) -> None:
         print_themes()
         return
     if o.generate_key:
-        from src.utils.encryption import generate_encryption_key
+        from linkedin_cv.utils.encryption import generate_encryption_key
 
         key = generate_encryption_key()
         console.print(f"\n[bold green]✅ Encryption key:[/bold green] [cyan]{key}[/cyan]")
@@ -326,12 +330,12 @@ def _run(o: SimpleNamespace) -> None:
         display_banner()
 
     if o.create_sample_csv:
-        from src.batch.processor import BatchProcessor
+        from linkedin_cv.batch.processor import BatchProcessor
 
         BatchProcessor.create_sample_csv("profiles.csv")
         return
     if o.batch_file:
-        from src.batch.processor import BatchProcessor
+        from linkedin_cv.batch.processor import BatchProcessor
 
         profiles = BatchProcessor.load_from_csv(o.batch_file)
         console.print(f"[cyan]📄 Loaded {len(profiles)} profiles from {o.batch_file}[/cyan]")

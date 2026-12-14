@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.pdf.template_manager import discover_themes
+from linkedin_cv.pdf.template_manager import discover_themes
 
 
 @pytest.fixture(scope="module")
@@ -21,7 +21,7 @@ def exported(tmp_path_factory):
             [
                 sys.executable,
                 "-m",
-                "src.cli",
+                "linkedin_cv.cli",
                 "--no-banner",
                 "--from-json",
                 root / "examples" / "sample_profile.json",

@@ -7,9 +7,9 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
-from src.pdf.generator import PDFGenerator
-from src.pdf.template_manager import CVOptions, discover_themes
-from src.utils.qr_generator import QRGenerator
+from linkedin_cv.pdf.generator import PDFGenerator
+from linkedin_cv.pdf.template_manager import CVOptions, discover_themes
+from linkedin_cv.utils.qr_generator import QRGenerator
 
 THEMES = sorted(discover_themes())
 

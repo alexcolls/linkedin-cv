@@ -40,11 +40,11 @@ Colours map to the CSS custom properties every theme uses: `--primary-color`,
 
 ## Writing a theme
 
-A theme is a folder in `src/pdf/templates/`. Add one and it is picked up
+A theme is a folder in `src/linkedin_cv/pdf/templates/`. Add one and it is picked up
 automatically (CLI choices, `--list-themes`, the test suite):
 
 ```
-src/pdf/templates/my-theme/
+src/linkedin_cv/pdf/templates/my-theme/
 ├── theme.json        {"description": "...", "icon_color": "#2563eb"}
 ├── cv_template.html  layout
 └── style.css         look

@@ -80,7 +80,7 @@ generate_cv_pdf() {
     echo ""
     
     # Run the CLI (it will handle .env and interactive prompts)
-    uv run python -m src.cli --no-banner
+    uv run python -m linkedin_cv.cli --no-banner
     
     press_any_key
 }
@@ -115,7 +115,7 @@ extract_json() {
     echo -e "${YELLOW}⏳ Extracting profile data...${NC}"
     
     # Run the CLI with JSON export flag
-    uv run python -m src.cli "$profile_input" --json --no-banner
+    uv run python -m linkedin_cv.cli "$profile_input" --json --no-banner
     
     # Try to find the generated JSON file
     # Extract username from input
@@ -184,7 +184,7 @@ extract_html() {
     echo -e "${YELLOW}⏳ Extracting HTML from all sections...${NC}"
     
     # Run the scraper with HTML extraction
-    uv run python -m src.cli "$profile_input" --extract-html --no-banner
+    uv run python -m linkedin_cv.cli "$profile_input" --extract-html --no-banner
     
     press_any_key
 }
@@ -209,7 +209,7 @@ login_to_linkedin() {
     echo ""
     read -p "$(echo -e ${CYAN}Press Enter to continue...${NC})"
     
-    uv run python -m src.cli --login --no-banner
+    uv run python -m linkedin_cv.cli --login --no-banner
     
     press_any_key
 }
@@ -233,7 +233,7 @@ extract_cookies() {
     echo ""
     read -p "$(echo -e ${CYAN}Press Enter to continue...${NC})"
     
-    uv run python src/utils/extract_cookies.py
+    uv run python src/linkedin_cv/utils/extract_cookies.py
     
     press_any_key
 }
@@ -278,7 +278,7 @@ view_coverage() {
     fi
     
     echo -e "${CYAN}Generating coverage report...${NC}"
-    uv run pytest tests/ --cov=src --cov-report=term --cov-report=html -q
+    uv run pytest tests/ --cov=linkedin_cv --cov-report=term --cov-report=html -q
     
     echo ""
     echo -e "${GREEN}✓ Coverage report generated!${NC}"
@@ -398,7 +398,7 @@ main() {
         fi
         
         # Run CLI with provided arguments
-        uv run python -m src.cli "$@"
+        uv run python -m linkedin_cv.cli "$@"
         exit 0
     fi
     

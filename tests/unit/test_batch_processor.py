@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from src.batch.processor import BatchProcessor
+from linkedin_cv.batch.processor import BatchProcessor
 
 
 @pytest.fixture
@@ -159,9 +159,9 @@ def _patch_pipeline(parsed, output_file):
     parser.parse_sections.return_value = parsed
     build = AsyncMock(return_value=output_file)
     return (
-        patch("src.batch.processor.LinkedInScraper", return_value=scraper),
-        patch("src.batch.processor.ProfileParser", return_value=parser),
-        patch("src.batch.processor.build_cv", build),
+        patch("linkedin_cv.batch.processor.LinkedInScraper", return_value=scraper),
+        patch("linkedin_cv.batch.processor.ProfileParser", return_value=parser),
+        patch("linkedin_cv.batch.processor.build_cv", build),
         build,
     )
 
@@ -197,7 +197,7 @@ async def test_process_single_profile_scraping_error(processor):
     """Test handling scraping error in single profile processing."""
     profile_data = {"url": "https://linkedin.com/in/testuser", "name": "Test User"}
 
-    with patch("src.batch.processor.LinkedInScraper") as mock_scraper_cls:
+    with patch("linkedin_cv.batch.processor.LinkedInScraper") as mock_scraper_cls:
         mock_scraper = AsyncMock()
         mock_scraper.scrape_all_sections = AsyncMock(side_effect=Exception("Scraping failed"))
         mock_scraper_cls.return_value = mock_scraper

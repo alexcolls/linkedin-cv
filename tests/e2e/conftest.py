@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _command():
     script = shutil.which("linkedin-cv", path=str(Path(sys.executable).parent))
-    return [script] if script else [sys.executable, "-m", "src.cli"]
+    return [script] if script else [sys.executable, "-m", "linkedin_cv.cli"]
 
 
 @pytest.fixture
@@ -21,7 +21,7 @@ def cli(tmp_path):
     """Run ``linkedin-cv`` in a subprocess from an empty working directory."""
 
     def run(*args, timeout=180):
-        env = {**os.environ, "PYTHONPATH": str(ROOT), "NO_COLOR": "1", "COLUMNS": "200"}
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "NO_COLOR": "1", "COLUMNS": "200"}
         return subprocess.run(
             [*_command(), "--no-banner", *map(str, args)],
             cwd=tmp_path,

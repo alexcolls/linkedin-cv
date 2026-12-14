@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from src.config import Config, get_config, reset_config
-from src.exceptions import ValidationError
+from linkedin_cv.config import Config, get_config, reset_config
+from linkedin_cv.exceptions import ValidationError
 
 
 class TestConfig:

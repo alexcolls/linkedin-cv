@@ -10,7 +10,7 @@ The LinkedIn CV Generator has been hardened with comprehensive security features
 
 ## Security Components
 
-### 1. Input Validation (`src/security/validator.py`)
+### 1. Input Validation (`src/linkedin_cv/security/validator.py`)
 
 The `SecurityValidator` class provides comprehensive input validation and sanitization for all user inputs:
 
@@ -87,7 +87,7 @@ results = validator.validate_all_inputs(
 # Returns dict with all validated values or raises ValidationError with all errors
 ```
 
-### 2. Rate Limiting (`src/security/rate_limiter.py`)
+### 2. Rate Limiting (`src/linkedin_cv/security/rate_limiter.py`)
 
 Three rate limiting strategies to prevent abuse:
 
@@ -98,7 +98,7 @@ Three rate limiting strategies to prevent abuse:
 - **Configurable**: Requests per minute and burst size
 
 ```python
-from src.security.rate_limiter import RateLimiter
+from linkedin_cv.security.rate_limiter import RateLimiter
 
 limiter = RateLimiter(requests_per_minute=10, burst_size=15)
 if limiter.allow_request():
@@ -116,7 +116,7 @@ else:
 - **Per-identifier**: Can track by user ID, IP address, etc.
 
 ```python
-from src.security.rate_limiter import SlidingWindowRateLimiter
+from linkedin_cv.security.rate_limiter import SlidingWindowRateLimiter
 
 limiter = SlidingWindowRateLimiter(requests_per_minute=10, window_size_seconds=60)
 if limiter.allow_request("user123"):
@@ -131,7 +131,7 @@ if limiter.allow_request("user123"):
 - **Scalable**: Handles many concurrent users
 
 ```python
-from src.security.rate_limiter import MultiKeyRateLimiter
+from linkedin_cv.security.rate_limiter import MultiKeyRateLimiter
 
 limiter = MultiKeyRateLimiter(requests_per_minute=10)
 if limiter.allow_request(client_ip):
@@ -143,7 +143,7 @@ if limiter.allow_request(client_ip):
 Convenience functions for quick integration:
 
 ```python
-from src.security import check_rate_limit, get_wait_time, reset_rate_limit
+from linkedin_cv.security import check_rate_limit, get_wait_time, reset_rate_limit
 
 # Simple global rate limiting
 if check_rate_limit():
@@ -164,7 +164,7 @@ reset_rate_limit(key="user123")
 
 ### 3. Integration Points
 
-#### CLI Integration (`src/cli.py`)
+#### CLI Integration (`src/linkedin_cv/cli.py`)
 All user inputs are validated early in the CLI main function:
 
 ```python
@@ -190,7 +190,7 @@ except ValidationError as e:
     sys.exit(1)
 ```
 
-#### Batch Processor Integration (`src/batch/processor.py`)
+#### Batch Processor Integration (`src/linkedin_cv/batch/processor.py`)
 Validates each profile in batch processing:
 
 ```python
@@ -267,7 +267,7 @@ class BatchProcessor:
 ### Command Line
 ```bash
 # CLI automatically validates all inputs
-uv run python -m src.cli \
+uv run python -m linkedin_cv.cli \
     --theme modern \
     --color-primary "#2563eb" \
     --color-accent "#f59e0b" \
@@ -281,7 +281,7 @@ uv run python -m src.cli \
 
 ### Programmatic Use
 ```python
-from src.security import SecurityValidator
+from linkedin_cv.security import SecurityValidator
 
 validator = SecurityValidator()
 
@@ -304,7 +304,7 @@ except ValidationError as e:
 
 ### Rate Limiting
 ```python
-from src.security import check_rate_limit
+from linkedin_cv.security import check_rate_limit
 
 def process_request(client_ip):
     if not check_rate_limit(key=client_ip):

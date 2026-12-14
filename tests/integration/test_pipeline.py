@@ -7,10 +7,10 @@ import re
 import pytest
 from PIL import Image
 
-from src.pdf.builder import build_cv
-from src.pdf.template_manager import CVOptions
-from src.scraper.parser import ProfileParser
-from src.utils.image_processor import ImageProcessor
+from linkedin_cv.pdf.builder import build_cv
+from linkedin_cv.pdf.template_manager import CVOptions
+from linkedin_cv.scraper.parser import ProfileParser
+from linkedin_cv.utils.image_processor import ImageProcessor
 
 
 def _embedded_photo(html: str) -> Image.Image:

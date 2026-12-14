@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.scraper import linkedin_scraper
-from src.scraper.linkedin_scraper import LinkedInScraper
+from linkedin_cv.scraper import linkedin_scraper
+from linkedin_cv.scraper.linkedin_scraper import LinkedInScraper
 
 ENTRY = '[componentkey^="entity-collection-item"]'
 

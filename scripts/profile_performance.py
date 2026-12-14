@@ -14,11 +14,11 @@ from typing import Any, Dict
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from src.pdf.generator import PDFGenerator
-from src.scraper.linkedin_scraper import LinkedInScraper
-from src.scraper.parser import ProfileParser
-from src.utils.image_processor import ImageProcessor
-from src.utils.qr_generator import QRGenerator
+from linkedin_cv.pdf.generator import PDFGenerator
+from linkedin_cv.scraper.linkedin_scraper import LinkedInScraper
+from linkedin_cv.scraper.parser import ProfileParser
+from linkedin_cv.utils.image_processor import ImageProcessor
+from linkedin_cv.utils.qr_generator import QRGenerator
 
 
 class PerformanceProfiler:

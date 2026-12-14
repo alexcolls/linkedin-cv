@@ -1,6 +1,6 @@
 """Security utilities."""
 
-from src.security.rate_limiter import (
+from linkedin_cv.security.rate_limiter import (
     MultiKeyRateLimiter,
     RateLimiter,
     SlidingWindowRateLimiter,
@@ -8,7 +8,7 @@ from src.security.rate_limiter import (
     get_wait_time,
     reset_rate_limit,
 )
-from src.security.validator import SecurityValidator
+from linkedin_cv.security.validator import SecurityValidator
 
 __all__ = [
     "SecurityValidator",

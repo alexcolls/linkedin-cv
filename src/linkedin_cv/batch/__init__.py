@@ -1,5 +1,5 @@
 """Batch processing functionality."""
 
-from src.batch.processor import BatchProcessor
+from linkedin_cv.batch.processor import BatchProcessor
 
 __all__ = ["BatchProcessor"]

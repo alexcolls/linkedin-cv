@@ -2,7 +2,7 @@
 
 import time
 
-from src.security.rate_limiter import (
+from linkedin_cv.security.rate_limiter import (
     MultiKeyRateLimiter,
     RateLimiter,
     SlidingWindowRateLimiter,
@@ -205,7 +205,7 @@ class TestMultiKeyRateLimiter:
     def test_cleanup_old_limiters(self, monkeypatch):
         """Idle keys are dropped, recently used ones are kept."""
         clock = [1000.0]
-        monkeypatch.setattr("src.security.rate_limiter.time.time", lambda: clock[0])
+        monkeypatch.setattr("linkedin_cv.security.rate_limiter.time.time", lambda: clock[0])
         limiter = MultiKeyRateLimiter(requests_per_minute=60)
 
         limiter.allow_request("idle")

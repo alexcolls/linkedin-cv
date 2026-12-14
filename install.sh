@@ -296,7 +296,7 @@ cd "$PROJECT_DIR"
 
 # If arguments provided, run CLI directly
 if [ $# -gt 0 ]; then
-    exec uv run python -m src.cli "$@"
+    exec uv run python -m linkedin_cv.cli "$@"
 fi
 
 # Otherwise, show interactive menu (reuse run.sh)
@@ -304,7 +304,7 @@ if [ -f "$PROJECT_DIR/run.sh" ]; then
     exec bash "$PROJECT_DIR/run.sh"
 else
     # Fallback: run CLI with no args (will prompt for input)
-    exec uv run python -m src.cli
+    exec uv run python -m linkedin_cv.cli
 fi
 EOF
     

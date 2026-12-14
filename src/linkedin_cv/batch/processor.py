@@ -10,11 +10,11 @@ from rich.console import Console
 from rich.progress import BarColumn, Progress, SpinnerColumn, TaskProgressColumn, TextColumn
 from rich.table import Table
 
-from src.pdf.builder import build_cv
-from src.pdf.template_manager import CVOptions
-from src.scraper.linkedin_scraper import LinkedInScraper
-from src.scraper.parser import ProfileParser
-from src.security import SecurityValidator
+from linkedin_cv.pdf.builder import build_cv
+from linkedin_cv.pdf.template_manager import CVOptions
+from linkedin_cv.scraper.linkedin_scraper import LinkedInScraper
+from linkedin_cv.scraper.parser import ProfileParser
+from linkedin_cv.security import SecurityValidator
 
 console = Console()
 
