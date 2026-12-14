@@ -361,24 +361,43 @@ class LinkedInScraper:
             if self.debug:
                 print(f"[DEBUG] Error during scrolling: {str(e)}")
 
-    async def _show_all(self, page: Page, max_clicks: int = 20):
-        """Click "Show more" until a list is complete (e.g. skills beyond the first 10)."""
+    async def _scroll_to_end(self, page: Page, max_steps: int = 60):
+        """Scroll until the bottom is reached and no more entries render.
+
+        LinkedIn renders list entries only as they scroll into view, including the ones
+        revealed by "Show more", so a list is complete only once scrolling adds nothing.
+        """
         items = page.locator('[componentkey^="entity-collection-item"]')
+        last, stable = -1, 0
+        for _ in range(max_steps):
+            await page.mouse.wheel(0, 3000)
+            await asyncio.sleep(0.8)
+            count = await items.count()
+            at_bottom = await page.evaluate(
+                "window.innerHeight + window.scrollY >= document.body.scrollHeight - 4"
+            )
+            stable = stable + 1 if count == last and at_bottom else 0
+            if stable >= 2:
+                return
+            last = count
+
+    async def _show_all(self, page: Page, max_clicks: int = 20):
+        """Load a whole list: scroll it in, then click "Show more" until nothing is added
+        (experience beyond 10 roles, skills beyond 10, ...)."""
+        items = page.locator('[componentkey^="entity-collection-item"]')
+        await self._scroll_to_end(page)
         for _ in range(max_clicks):
-            button = page.get_by_role("button", name="Show more", exact=True)
+            button = page.locator("main").get_by_role("button", name="Show more", exact=True)
             if not await button.count():
                 return
             before = await items.count()
             try:
                 await button.first.click(timeout=5000)
-                await page.wait_for_function(
-                    "n => document.querySelectorAll("
-                    "'[componentkey^=\"entity-collection-item\"]').length > n",
-                    arg=before,
-                    timeout=5000,
-                )
             except Exception:
-                return  # nothing more loaded
+                return
+            await self._scroll_to_end(page)
+            if await items.count() <= before:
+                return  # the button revealed nothing new
 
     async def _open_context(self, p):
         """Chrome if installed (bundled Chromium otherwise), carrying the saved session."""
