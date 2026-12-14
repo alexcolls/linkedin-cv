@@ -37,7 +37,7 @@ By participating in this project, you agree to maintain a respectful and collabo
 
 Before you begin, ensure you have the following installed:
 
-- **Python 3.9+** ([Download](https://www.python.org/downloads/))
+- **Python 3.10+** ([Download](https://www.python.org/downloads/))
 - **Poetry** for dependency management ([Install Guide](https://python-poetry.org/docs/#installation))
 - **Git** for version control
 
@@ -163,33 +163,32 @@ git checkout -b feature/your-feature-name
 ### 3. Test Your Changes
 
 ```bash
-# Run all tests
+# Run everything (unit → integration → e2e)
 poetry run pytest
 
-# Run tests with coverage
+# One tier at a time
+poetry run pytest -m unit          # fast, isolated
+poetry run pytest -m integration   # real Jinja + WeasyPrint rendering
+poetry run pytest -m e2e           # the CLI as a subprocess + headless Chromium
+
+# Coverage
 poetry run pytest --cov=src --cov-report=term-missing
 
-# Run specific test file
-poetry run pytest tests/test_parser.py
-
-# Run tests in verbose mode
-poetry run pytest -v
+# E2E browser tests need Chromium once:
+poetry run playwright install chromium
 ```
 
 ### 4. Lint and Format
 
 ```bash
-# Format code with black
-poetry run black src/ tests/
+# Lint (pyflakes, pycodestyle, bugbear, import order, pyupgrade)
+poetry run ruff check . --fix
 
-# Sort imports with isort
-poetry run isort src/ tests/
+# Format
+poetry run ruff format .
 
-# Run linting with flake8
-poetry run flake8 src/ tests/
-
-# Type checking with mypy
-poetry run mypy src/
+# Or let pre-commit run both on every commit
+poetry run pre-commit install
 ```
 
 ### 5. Commit Your Changes
@@ -210,8 +209,7 @@ git commit -m "✨ Add your feature description"
 We follow **PEP 8** with some modifications:
 
 - **Line length**: 100 characters (configured in `pyproject.toml`)
-- **Formatting**: Use `black` for automatic formatting
-- **Import sorting**: Use `isort` with black profile
+- **Formatting & imports**: `ruff format` and `ruff check` (configured in `pyproject.toml`)
 - **Type hints**: Use type hints for function signatures
 - **Docstrings**: Use Google-style docstrings
 
@@ -410,9 +408,8 @@ git commit -m "WIP"
 
 2. **Run code quality checks**:
    ```bash
-   poetry run black src/ tests/
-   poetry run flake8 src/ tests/
-   poetry run mypy src/
+   poetry run ruff check .
+   poetry run ruff format --check .
    ```
 
 3. **Update documentation** if needed

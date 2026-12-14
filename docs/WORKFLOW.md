@@ -44,7 +44,7 @@ poetry run python -m src.cli "profile-url"
 ```
 output/
 └── <username>/
-    └── username_20250112_143000.pdf
+    └── username_modern_20250112_143000.pdf
 ```
 
 **Best for:**
