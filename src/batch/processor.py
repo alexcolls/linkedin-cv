@@ -1,22 +1,20 @@
 """Batch processing for generating multiple LinkedIn CVs."""
+
 import asyncio
 import csv
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
-from datetime import datetime
 
 from rich.console import Console
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
+from rich.progress import BarColumn, Progress, SpinnerColumn, TaskProgressColumn, TextColumn
 from rich.table import Table
 
-from src.exceptions import LinkedInCVError, ValidationError
-from src.pdf.generator import PDFGenerator
-from src.exporters.html_exporter import HTMLExporter
+from src.pdf.builder import build_cv
+from src.pdf.template_manager import CVOptions
 from src.scraper.linkedin_scraper import LinkedInScraper
 from src.scraper.parser import ProfileParser
 from src.security import SecurityValidator
-from src.utils.image_processor import ImageProcessor
-from src.utils.qr_generator import QRGenerator
 
 console = Console()
 
@@ -33,6 +31,7 @@ class BatchProcessor:
         add_qr_code: bool = True,
         custom_colors: Optional[Dict[str, str]] = None,
         max_concurrent: int = 3,
+        options: Optional[CVOptions] = None,
     ):
         """Initialize batch processor.
 
@@ -44,6 +43,7 @@ class BatchProcessor:
             add_qr_code: Include QR codes in CVs
             custom_colors: Custom color overrides
             max_concurrent: Maximum concurrent processing tasks
+            options: Presentation options applied to every CV (palette, page size...)
         """
         self.output_dir = Path(output_dir)
         self.theme = theme
@@ -52,6 +52,10 @@ class BatchProcessor:
         self.add_qr_code = add_qr_code
         self.custom_colors = custom_colors
         self.max_concurrent = max_concurrent
+        self.options = options or CVOptions()
+        self.options.qr_code = add_qr_code
+        if custom_colors:
+            self.options.colors = {**self.options.colors, **custom_colors}
         self.results = []
         self.validator = SecurityValidator()
 
@@ -64,7 +68,9 @@ class BatchProcessor:
         Returns:
             Dictionary with processing results
         """
-        console.print(f"\n[bold cyan]🚀 Starting batch processing of {len(profiles)} profiles...[/bold cyan]\n")
+        console.print(
+            f"\n[bold cyan]🚀 Starting batch processing of {len(profiles)} profiles...[/bold cyan]\n"
+        )
 
         # Create output directory
         self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -86,8 +92,7 @@ class BatchProcessor:
             console=console,
         ) as progress:
             task = progress.add_task(
-                f"Processing profiles ({self.max_concurrent} concurrent)...",
-                total=len(profiles)
+                f"Processing profiles ({self.max_concurrent} concurrent)...", total=len(profiles)
             )
 
             # Create tasks for all profiles
@@ -105,31 +110,27 @@ class BatchProcessor:
             for i, result in enumerate(results):
                 profile = profiles[i]
                 if isinstance(result, Exception):
-                    failed.append({
-                        'profile': profile,
-                        'error': str(result)
-                    })
-                elif result.get('success'):
+                    failed.append({"profile": profile, "error": str(result)})
+                elif result.get("success"):
                     successful.append(result)
                 else:
-                    failed.append({
-                        'profile': profile,
-                        'error': result.get('error', 'Unknown error')
-                    })
+                    failed.append(
+                        {"profile": profile, "error": result.get("error", "Unknown error")}
+                    )
 
         # Calculate statistics
         duration = (datetime.now() - start_time).total_seconds()
-        
+
         # Display summary
         self._display_summary(successful, failed, duration)
 
         return {
-            'total': len(profiles),
-            'successful': len(successful),
-            'failed': len(failed),
-            'duration': duration,
-            'results': successful,
-            'errors': failed
+            "total": len(profiles),
+            "successful": len(successful),
+            "failed": len(failed),
+            "duration": duration,
+            "results": successful,
+            "errors": failed,
         }
 
     async def _process_single_profile(self, profile_data: Dict[str, str]) -> Dict[str, any]:
@@ -141,96 +142,44 @@ class BatchProcessor:
         Returns:
             Result dictionary
         """
-        profile_url = profile_data.get('url', '').strip()
-        profile_name = profile_data.get('name', '')
+        profile_url = profile_data.get("url", "").strip()
+        profile_name = profile_data.get("name", "")
 
         try:
             # Validate profile URL
             profile_url = self.validator.validate_linkedin_url(profile_url)
-            
+
             # Validate profile name if provided
             if profile_name:
                 profile_name = self.validator.validate_username(profile_name)
             # Step 1: Scrape profile
             scraper = LinkedInScraper(headless=self.headless, debug=False)
-            html_content = await scraper.scrape_profile(profile_url)
+            html_sections = await scraper.scrape_all_sections(profile_url)
 
             # Step 2: Parse profile
-            parser = ProfileParser(debug=False)
-            parsed_data = parser.parse(html_content)
+            parsed_data = ProfileParser(debug=False).parse_sections(html_sections)
 
-            # Step 3: Process profile picture
-            profile_image_data = None
-            if parsed_data.get("profile_picture_url"):
-                try:
-                    image_processor = ImageProcessor()
-                    profile_image_data = await image_processor.process(
-                        parsed_data["profile_picture_url"]
-                    )
-                except Exception:
-                    pass  # Ignore image processing errors
-
-            parsed_data["profile_image_data"] = profile_image_data
-
-            # Step 4: Generate QR code if enabled
-            if self.add_qr_code and profile_url:
-                try:
-                    qr_gen = QRGenerator(box_size=10, border=1)
-                    qr_data = qr_gen.generate(profile_url)
-                    parsed_data["qr_code"] = qr_data
-                    parsed_data["profile_url"] = profile_url
-                    parsed_data["linkedin_url"] = profile_url
-                except Exception:
-                    parsed_data["qr_code"] = None
-
-            # Step 5: Generate CV
-            username = parsed_data.get("username", "profile")
-            if not username or username == "profile":
-                # Extract from URL
-                import re
-                match = re.search(r'linkedin\.com/in/([^/]+)', profile_url)
-                if match:
-                    username = match.group(1)
-                elif profile_name:
-                    username = profile_name.replace(' ', '_').lower()
-
-            # Create user directory
-            user_dir = self.output_dir / username
-            user_dir.mkdir(parents=True, exist_ok=True)
-
-            # Generate filename
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            extension = "html" if self.output_format.lower() == "html" else "pdf"
-            output_file = user_dir / f"{username}_{timestamp}.{extension}"
-
-            # Generate CV
-            if self.output_format.lower() == "html":
-                exporter = HTMLExporter(
-                    theme=self.theme,
-                    custom_colors=self.custom_colors,
-                )
-                exporter.export(parsed_data, str(output_file))
-            else:
-                generator = PDFGenerator(
-                    theme=self.theme,
-                    custom_colors=self.custom_colors,
-                )
-                generator.generate(parsed_data, str(output_file))
+            # Step 3: Photo, QR code, render and write
+            output_file = await build_cv(
+                parsed_data,
+                self.output_dir,
+                theme=self.theme,
+                output_format=self.output_format,
+                options=self.options,
+                profile_url=profile_url,
+            )
+            username = output_file.parent.name
 
             return {
-                'success': True,
-                'profile_url': profile_url,
-                'username': username,
-                'output_file': str(output_file),
-                'name': parsed_data.get('name', 'Unknown')
+                "success": True,
+                "profile_url": profile_url,
+                "username": username,
+                "output_file": str(output_file),
+                "name": parsed_data.get("name", "Unknown"),
             }
 
         except Exception as e:
-            return {
-                'success': False,
-                'profile_url': profile_url,
-                'error': str(e)
-            }
+            return {"success": False, "profile_url": profile_url, "error": str(e)}
 
     def _display_summary(self, successful: List[Dict], failed: List[Dict], duration: float):
         """Display batch processing summary.
@@ -257,7 +206,7 @@ class BatchProcessor:
         table.add_row("Failed", f"[red]{len(failed)}[/red]")
         table.add_row("Success Rate", f"{success_rate:.1f}%")
         table.add_row("Duration", f"{duration:.2f}s")
-        table.add_row("Avg Time/Profile", f"{duration/total:.2f}s" if total > 0 else "N/A")
+        table.add_row("Avg Time/Profile", f"{duration / total:.2f}s" if total > 0 else "N/A")
         table.add_row("Output Format", self.output_format.upper())
         table.add_row("Theme", self.theme)
 
@@ -305,20 +254,17 @@ class BatchProcessor:
             raise FileNotFoundError(f"CSV file not found: {csv_file}")
 
         profiles = []
-        with open(csv_path, 'r', encoding='utf-8') as f:
+        with open(csv_path, encoding="utf-8") as f:
             reader = csv.DictReader(f)
-            
+
             # Validate headers
-            if 'url' not in reader.fieldnames:
+            if "url" not in reader.fieldnames:
                 raise ValueError("CSV must have 'url' column")
 
             for row in reader:
-                url = row.get('url', '').strip()
+                url = row.get("url", "").strip()
                 if url:
-                    profiles.append({
-                        'url': url,
-                        'name': row.get('name', '').strip()
-                    })
+                    profiles.append({"url": url, "name": row.get("name", "").strip()})
 
         if not profiles:
             raise ValueError("No valid profiles found in CSV")
@@ -333,13 +279,13 @@ class BatchProcessor:
             output_file: Path to output CSV file
         """
         sample_data = [
-            {'url': 'https://linkedin.com/in/username1', 'name': 'John Doe'},
-            {'url': 'https://linkedin.com/in/username2', 'name': 'Jane Smith'},
-            {'url': 'https://linkedin.com/in/username3', 'name': ''},
+            {"url": "https://linkedin.com/in/username1", "name": "John Doe"},
+            {"url": "https://linkedin.com/in/username2", "name": "Jane Smith"},
+            {"url": "https://linkedin.com/in/username3", "name": ""},
         ]
 
-        with open(output_file, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=['url', 'name'])
+        with open(output_file, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=["url", "name"])
             writer.writeheader()
             writer.writerows(sample_data)
 
