@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+### Changed
+- Python 3.11 and Pillow 13 or newer are required. Python 3.10 reached end of life in
+  October 2026, and the security fixes in Pillow 13 and filelock 4.3 no longer support
+  it, so every install now gets the patched versions.
+- The author's example CVs show the name "Alex Colls" and the corrected profile text.
+
+### Fixed
+- `install.sh` notices failed installs: missing packages and a failed `uv sync`.
+- The `run.sh` menu runs the test suite again.
+
 ## [1.0.5] - 2026-12-14
 
 ### Added
@@ -561,7 +573,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.0
 [1.0.5]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.5
 [1.0.4]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.4
 [0.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.1.0

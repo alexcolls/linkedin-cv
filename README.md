@@ -168,8 +168,8 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 Install a release into another project (Python 3.11+):
 
 ```bash
-uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v1.0.5/linkedin_cv-1.0.5-py3-none-any.whl"
-# or: pip install https://github.com/alexcolls/linkedin-cv/releases/download/v1.0.5/linkedin_cv-1.0.5-py3-none-any.whl
+uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v1.1.0/linkedin_cv-1.1.0-py3-none-any.whl"
+# or: pip install https://github.com/alexcolls/linkedin-cv/releases/download/v1.1.0/linkedin_cv-1.1.0-py3-none-any.whl
 ```
 
 Then build CVs from any profile dict in the [Profile JSON](#profile-json) format:
