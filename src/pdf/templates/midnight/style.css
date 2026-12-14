@@ -1,0 +1,137 @@
+/* Midnight — dark-mode CV */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --primary-color: #22d3ee;
+    --secondary-color: #a78bfa;
+    --accent-color: #f472b6;
+    --bg: #0b1120;
+    --panel: #111a2e;
+    --line: #1e2a44;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+}
+
+@page { size: A4; margin: 12mm; background: #0b1120; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', 'Liberation Sans', Arial, sans-serif;
+    font-size: 9pt;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background: var(--bg);
+}
+
+@media screen {
+    body { padding: 32px 0; background: #050810; }
+    .page { max-width: 210mm; margin: 0 auto; padding: 12mm; background: var(--bg); border-radius: 12px; box-shadow: 0 0 60px rgba(34, 211, 238, .08); }
+}
+
+
+/* Floats paginate in WeasyPrint; flex columns do not. */
+.sidebar {
+    float: left;
+    width: 62mm;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 16px;
+}
+.content { margin-left: 70mm; }
+.page::after { content: ""; display: block; clear: both; }
+
+.profile-photo {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--panel); display: block; }
+
+.name {
+    font-family: 'Space Grotesk', 'Liberation Sans', sans-serif;
+    font-size: 19pt;
+    line-height: 1.1;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+}
+.headline { text-align: center; color: var(--primary-color); font-size: 8.5pt; margin: 6px 0 14px; }
+
+.contact-list { list-style: none; font-size: 8pt; color: var(--text-secondary); border-top: 1px solid var(--line); padding-top: 12px; }
+.contact-item { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; }
+.contact-item .icon { color: var(--primary-color); }
+
+
+.section { margin-top: 16px; }
+.content .section:first-child { margin-top: 0; }
+
+.section-title {
+    font-family: 'Space Grotesk', 'Liberation Sans', sans-serif;
+    font-size: 10pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.section-title::before {
+    content: "";
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+.sidebar .section-title { font-size: 8.5pt; }
+
+.about { color: var(--text-secondary); }
+
+.timeline { border-left: 2px solid var(--line); padding-left: 14px; }
+.timeline .entry { position: relative; }
+.timeline .entry::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--primary-color);
+}
+
+.entry { margin-bottom: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.entry-head { display: flex; justify-content: space-between; gap: 10px; }
+.entry-title { font-size: 10pt; font-weight: 600; color: #fff; }
+.entry-sub { color: var(--secondary-color); font-size: 8.5pt; }
+.entry-meta { text-align: right; font-size: 7.5pt; color: var(--text-secondary); white-space: nowrap; }
+.entry-meta span { display: block; }
+.entry-desc { color: var(--text-secondary); margin-top: 5px; font-size: 8.5pt; }
+
+.badge { font-size: 7pt; color: var(--accent-color); border: 1px solid var(--accent-color); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+
+.tags { margin-top: 7px; }
+.tag { display: inline-block; margin: 0 5px 5px 0; }
+.tag { font-size: 7.5pt; color: var(--primary-color); background: rgba(34, 211, 238, .08); border: 1px solid rgba(34, 211, 238, .25); border-radius: 999px; padding: 1px 8px; }
+
+.sidebar .entry { background: transparent; border: none; padding: 0; margin-bottom: 8px; }
+.sidebar .entry-head { display: block; }
+.sidebar .entry-title { font-size: 8.5pt; }
+.sidebar .entry-meta { text-align: left; }
+.sidebar .entry-meta span { display: inline; margin-right: 6px; }
+
+.languages, .courses { list-style: none; font-size: 8.5pt; }
+.language { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.language-level { color: var(--text-secondary); font-size: 7.5pt; }
+.courses li { padding: 2px 0; color: var(--text-secondary); }
+.courses li::before { content: "▹ "; color: var(--primary-color); }
+
+.qr-block { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 7pt; color: var(--text-secondary); }
+.qr-code { background: #fff; padding: 4px; border-radius: 6px; }

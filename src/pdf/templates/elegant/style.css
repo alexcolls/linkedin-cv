@@ -1,0 +1,104 @@
+/* Elegant — classic serif CV */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #a07c3b;
+    --secondary-color: #6b5a3e;
+    --accent-color: #a07c3b;
+    --text-primary: #1f1b16;
+    --text-secondary: #5f574c;
+    --rule: #d9cbb0;
+    --paper: #fffdf8;
+}
+
+@page { size: A4; margin: 16mm 18mm; background: #fffdf8; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Lato', 'Liberation Sans', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 9.3pt;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--paper);
+}
+
+@media screen {
+    body { background: #ece6da; padding: 32px 0; }
+    .page { max-width: 210mm; margin: 0 auto; padding: 16mm 18mm; background: var(--paper); box-shadow: 0 8px 30px rgba(60, 40, 10, .12); }
+}
+
+.header { text-align: center; margin-bottom: 6px; }
+
+.profile-photo {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 1px solid var(--primary-color);
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+
+.name {
+    font-family: 'Cormorant Garamond', 'DejaVu Serif', Georgia, serif;
+    font-size: 30pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+.headline { font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-secondary); margin-top: 6px; }
+
+.ornament { display: flex; align-items: center; gap: 10px; margin: 10px auto; width: 60%; color: var(--primary-color); font-size: 6pt; }
+.ornament::before, .ornament::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+.contact-list { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 18px; font-size: 8.3pt; color: var(--text-secondary); }
+.contact-item { display: flex; align-items: center; gap: 5px; }
+
+.section { margin-top: 16px; }
+.section-title {
+    font-family: 'Cormorant Garamond', 'DejaVu Serif', Georgia, serif;
+    font-size: 14pt;
+    font-weight: 600;
+    text-align: center;
+    color: var(--primary-color);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.section-title::before, .section-title::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+.about { text-align: center; font-style: italic; color: var(--text-secondary); padding: 0 8%; }
+
+.entry { margin-bottom: 12px; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.entry-title { font-family: 'Cormorant Garamond', 'DejaVu Serif', Georgia, serif; font-size: 13pt; font-weight: 700; line-height: 1.2; }
+.entry-sub { font-style: italic; color: var(--secondary-color); }
+.entry-meta { text-align: right; font-size: 8pt; color: var(--text-secondary); white-space: nowrap; letter-spacing: .04em; }
+.entry-meta span { display: block; }
+.entry-desc { margin-top: 3px; color: #3b352d; }
+
+.badge { font-style: normal; font-size: 7.5pt; color: var(--primary-color); letter-spacing: .1em; text-transform: uppercase; }
+
+.tags { margin-top: 4px; font-size: 8pt; color: var(--text-secondary); }
+.tag + .tag::before { content: " · "; color: var(--primary-color); }
+.skills { text-align: center; line-height: 1.9; }
+.skills .tag { font-size: 9pt; color: var(--text-primary); }
+
+.columns { display: flex; gap: 10mm; }
+.col { flex: 1; }
+
+.languages, .courses { list-style: none; }
+.language { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: 2px 0; }
+.language-level { font-style: italic; color: var(--text-secondary); }
+.courses li { text-align: center; }
+.col .entry-head { display: block; }
+.col .entry-title { font-size: 11pt; }
+.col .entry-meta { text-align: left; }
+.col .entry-meta span { display: inline; margin-right: 8px; }
+
+.qr-block { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 7.5pt; color: var(--text-secondary); letter-spacing: .1em; text-transform: uppercase; }
+.qr-code { width: 58px; height: 58px; }

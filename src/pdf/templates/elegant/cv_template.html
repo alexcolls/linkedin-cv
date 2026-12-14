@@ -1,0 +1,25 @@
+{% extends "_partials/layout.html" %}
+{% import "_partials/macros.html" as m with context %}
+{% block body %}
+<div class="page">
+    <header class="header">
+        {{ m.photo() }}
+        <h1 class="name">{{ name }}</h1>
+        {% if headline %}<p class="headline">{{ headline }}</p>{% endif %}
+        <div class="ornament"><span>◆</span></div>
+        {{ m.contact_list() }}
+    </header>
+    {{ m.about_section("Profile") }}
+    {{ m.experience_section("Professional Experience") }}
+    {{ m.education_section() }}
+    <div class="columns">
+        <div class="col">{{ m.skills_section("Expertise") }}{{ m.courses_section() }}</div>
+        <div class="col">{{ m.languages_section() }}{{ m.certifications_section() }}</div>
+    </div>
+    {{ m.projects_section() }}
+    {{ m.publications_section() }}
+    {{ m.honors_section() }}
+    {{ m.volunteer_section() }}
+    {{ m.qr_block() }}
+</div>
+{% endblock %}
