@@ -7,12 +7,13 @@ FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    POETRY_VIRTUALENVS_CREATE=false \
-    POETRY_NO_INTERACTION=1 \
+    UV_NO_CACHE=1 \
+    PATH="/app/.venv/bin:$PATH" \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
 WORKDIR /app
+
+COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /usr/local/bin/uv
 
 # WeasyPrint renders through Pango/HarfBuzz; fonts give sane offline fallbacks.
 RUN apt-get update \
@@ -21,15 +22,13 @@ RUN apt-get update \
         fonts-dejavu-core fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml poetry.lock README.md ./
+COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 COPY examples ./examples
 
 # Chromium (+ its system libraries) is only needed for scraping, but keeps the image self-contained.
-RUN pip install "poetry>=2.0" \
-    && poetry install --only main \
+RUN uv sync --locked --no-dev \
     && playwright install --with-deps chromium \
-    && pip uninstall -y poetry \
     && rm -rf /var/lib/apt/lists/* /root/.cache
 
 RUN useradd --create-home --uid 1000 cv \
