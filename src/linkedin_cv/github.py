@@ -89,10 +89,14 @@ def parse_projects(markdown: str) -> List[Dict[str, Any]]:
 async def fetch_readme(github: str) -> str:
     """The Markdown of the profile README of a GitHub username or profile URL."""
     user = github_username(github)
-    # The API finds the README whatever its file name; ".raw" returns the Markdown itself.
-    url = f"https://api.github.com/repos/{user}/{user}/readme"
-    headers = {"Accept": "application/vnd.github.raw"}
-    async with aiohttp.ClientSession() as session:
-        async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as r:
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
+        # raw.githubusercontent.com has no 60-requests-an-hour cap, unlike the API.
+        raw = f"https://raw.githubusercontent.com/{user}/{user}/HEAD/README.md"
+        async with session.get(raw) as r:
+            if r.status == 200:
+                return await r.text()
+        # The API finds the README whatever its file name (readme.md, README.rst...).
+        api = f"https://api.github.com/repos/{user}/{user}/readme"
+        async with session.get(api, headers={"Accept": "application/vnd.github.raw"}) as r:
             r.raise_for_status()
             return await r.text()
