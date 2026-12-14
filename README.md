@@ -1,7 +1,7 @@
 # LinkedIn CV Generator
 
 [![CI](https://github.com/alexcolls/linkedin-cv/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcolls/linkedin-cv/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)
+![Python](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 Turn a LinkedIn profile into a polished, print-ready CV, as a PDF or a single
@@ -165,7 +165,7 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 
 ## Use it from Python
 
-Install a release into another project (Python 3.10+):
+Install a release into another project (Python 3.11+):
 
 ```bash
 uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v1.0.5/linkedin_cv-1.0.5-py3-none-any.whl"

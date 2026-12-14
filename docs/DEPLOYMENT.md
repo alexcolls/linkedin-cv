@@ -45,7 +45,7 @@ docker compose run --rm linkedin-cv your-username --theme aurora -o /data/output
 
 ## Bare metal
 
-Requirements: Python 3.10+, [uv](https://docs.astral.sh/uv/), and Pango ≥ 1.44 for WeasyPrint.
+Requirements: Python 3.11+, [uv](https://docs.astral.sh/uv/), and Pango ≥ 1.44 for WeasyPrint.
 
 ```bash
 # Debian / Ubuntu

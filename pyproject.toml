@@ -5,14 +5,13 @@ description = "Generate beautiful, themeable PDF and HTML CVs from LinkedIn prof
 authors = [{ name = "Alex Colls" }]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 keywords = ["linkedin", "cv", "resume", "pdf", "scraper", "playwright", "weasyprint"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: End Users/Desktop",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -66,7 +65,7 @@ module-name = "linkedin_cv"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 extend-exclude = ["src/linkedin_cv/utils/debug", "*.md"]
 
 [tool.ruff.lint]
@@ -78,7 +77,7 @@ ignore = ["E501", "B904", "UP006", "UP007", "UP035", "UP045"]
 "scripts/**" = ["E402"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false

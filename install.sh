@@ -152,11 +152,11 @@ check_python() {
         
         print_success "Python found: $PYTHON_VERSION"
         
-        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 10 ]]; then
-            print_success "Python version is compatible (>= 3.10)"
+        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 11 ]]; then
+            print_success "Python version is compatible (>= 3.11)"
             return 0
         else
-            print_error "Python version must be >= 3.10"
+            print_error "Python version must be >= 3.11"
             print_info "Current version: $PYTHON_VERSION"
             return 1
         fi
