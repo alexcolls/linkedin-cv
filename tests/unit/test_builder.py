@@ -71,3 +71,21 @@ async def test_logos_are_fetched_once_and_never_from_local_paths(monkeypatch):
     assert [j["logo"] for j in data["experience"]] == ["data:image/jpeg;base64,A"] * 2
     assert [e["logo"] for e in data["education"]] == [None, None]  # falls back to initials
     assert "logo" not in profile["experience"][0]  # caller's entries untouched
+
+
+async def test_library_api_writes_to_the_exact_path_given(tmp_path):
+    import linkedin_cv as package
+
+    assert {"minimal", "classic"} <= set(package.discover_themes())
+    assert package.__version__
+    target = tmp_path / "jobs" / "acme.html"
+    path = await package.build_cv(
+        {"name": "Jo Doe"}, theme="minimal", output_format="html", output_file=target
+    )
+    assert path == target
+    assert "Jo Doe" in target.read_text()
+
+
+async def test_build_cv_needs_somewhere_to_write():
+    with pytest.raises(ValueError, match="output_dir or output_file"):
+        await build_cv({"name": "Jo Doe"})

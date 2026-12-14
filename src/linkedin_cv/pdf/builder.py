@@ -59,23 +59,32 @@ async def add_logos(data: Dict[str, Any]) -> None:
 
 async def build_cv(
     profile_data: Dict[str, Any],
-    output_dir: Path,
+    output_dir: Optional[Path] = None,
     *,
     theme: str = "modern",
     output_format: str = "pdf",
     options: Optional[CVOptions] = None,
     template_path: Optional[str] = None,
     profile_url: Optional[str] = None,
+    output_file: Optional[Path] = None,
 ) -> Path:
     """Fetch the photo and logos, add the QR codes, render and write the CV.
 
+    Args:
+        output_dir: Folder for ``<username>/<username>_<theme>_<timestamp>.<ext>``.
+        output_file: Exact path to write instead (its folder is created); the
+            format still comes from ``output_format``.
+
     Returns:
-        Path of the written file (``<output_dir>/<username>/<username>_<timestamp>.<ext>``).
+        Path of the written file.
 
     Raises:
-        ValueError: If a photo passed explicitly with ``options.photo`` cannot be loaded.
+        ValueError: If neither output_dir nor output_file is given, or a photo passed
+            explicitly with ``options.photo`` cannot be loaded.
         PDFGenerationError: If rendering fails.
     """
+    if output_dir is None and output_file is None:
+        raise ValueError("build_cv needs output_dir or output_file")
     options = options or CVOptions()
     data = dict(profile_data)
 
@@ -111,11 +120,14 @@ async def build_cv(
         if url and not data.get("qr_code"):
             data["qr_code"] = data["qr_codes"][0]["image"]
 
-    username = resolve_username(data, url)
-    user_dir = Path(output_dir) / username
-    user_dir.mkdir(parents=True, exist_ok=True)
     ext = "html" if output_format.lower() == "html" else "pdf"
-    output_file = user_dir / f"{username}_{theme}_{datetime.now():%Y%m%d_%H%M%S}.{ext}"
+    if output_file is not None:
+        output_file = Path(output_file)
+    else:
+        username = resolve_username(data, url)
+        stamp = f"{datetime.now():%Y%m%d_%H%M%S}"
+        output_file = Path(output_dir) / username / f"{username}_{theme}_{stamp}.{ext}"
+    output_file.parent.mkdir(parents=True, exist_ok=True)
 
     generator = PDFGenerator(template_path=template_path, theme=theme, options=options)
     if ext == "html":
