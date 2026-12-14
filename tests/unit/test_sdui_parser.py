@@ -6,6 +6,7 @@ from src.scraper import sdui
 from src.scraper.parser import ProfileParser
 
 ME = "https://www.linkedin.com/in/jdoe/"
+LOGO = "https://media.licdn.com/dms/image/v2/{}/company-logo_100_100/0/1"
 PHOTO = "https://media.licdn.com/dms/image/v2/ABC123/profile-displayphoto-{}/0/1?e=1&amp;t=x"
 
 PROFILE = f"""<html><body><main class="x1 x2">
@@ -24,13 +25,14 @@ PROFILE = f"""<html><body><main class="x1 x2">
 
 EXPERIENCE = f"""<html><body><main>
 <div componentkey="entity-collection-item-1">
-  <a href="https://www.linkedin.com/company/1/"><img src="logo.png"></a>
+  <a href="https://www.linkedin.com/company/1/"><img alt="Acme logo" src="{LOGO.format("ACME")}"></a>
   <a href="{ME}"><p>CTO</p><p>Acme · Full-time</p><p>Jan 2024 - Present · 2 yrs</p><p>Lisbon · Hybrid</p></a>
   <span data-testid="expandable-text-box">Leads platform.</span>
   <a href="{ME}"><img src="deck.png"><p>Pitch deck</p></a>
   <a href="https://acme.example"><svg></svg><p>acme.example | Home</p></a>
 </div>
 <div componentkey="entity-collection-item-2">
+  <a href="https://www.linkedin.com/company/2/"><img src="{LOGO.format("GLOBEX")}"></a>
   <a href="https://www.linkedin.com/company/2/"><p>Globex</p><p>Contract · 1 yr 5 mos</p><p>Madrid · Remote</p></a>
   <ul>
     <li><a href="{ME}"><p>Architect</p><p>Oct 2022 - Dec 2023 · 1 yr 3 mos</p></a>
@@ -45,8 +47,8 @@ SKILLS = """<html><body><main>
 <div componentkey="entity-collection-item-b"><span>Go</span><span>Used at 2 companies</span></div>
 </main></body></html>"""
 
-EDUCATION = """<html><body><main>
-<div componentkey="entity-collection-item-e"><p>Uni Lisboa</p><p>MSc, Computer Science</p><p>2015 – 2017</p><p>Grade: 18/20</p></div>
+EDUCATION = f"""<html><body><main>
+<div componentkey="entity-collection-item-e"><img src="{LOGO.format("UNI")}"><p>Uni Lisboa</p><p>MSc, Computer Science</p><p>2015 – 2017</p><p>Grade: 18/20</p></div>
 </main></body></html>"""
 
 LANGUAGES = """<html><body><main>
@@ -90,6 +92,7 @@ def test_experience_single_and_grouped_roles():
     assert cto["duration"] == "Jan 2024 - Present · 2 yrs"
     assert cto["location"] == "Lisbon · Hybrid"
     assert cto["description"] == "Leads platform."  # attachments are not the description
+    assert cto["logo_url"] == LOGO.format("ACME")  # not the pitch-deck thumbnail
 
     architect, engineer = jobs[1], jobs[2]
     assert architect["company"] == "Globex · Contract"  # type inherited from the group
@@ -98,6 +101,7 @@ def test_experience_single_and_grouped_roles():
     assert engineer["company"] == "Globex · Part-time"  # own type wins
     assert engineer["location"] == "Porto"
     assert engineer["description"] is None
+    assert architect["logo_url"] == engineer["logo_url"] == LOGO.format("GLOBEX")
 
 
 def test_skills_education_languages_certifications():
@@ -112,6 +116,7 @@ def test_skills_education_languages_certifications():
         "Computer Science",
     )
     assert (edu["duration"], edu["grade"]) == ("2015 – 2017", "18/20")
+    assert edu["logo_url"] == LOGO.format("UNI")
     assert sdui.parse_languages(soup(LANGUAGES)) == [
         {"name": "Portuguese", "proficiency": "Native or bilingual proficiency"}
     ]

@@ -82,6 +82,12 @@ def _entries(soup: BeautifulSoup) -> List[Tag]:
     return soup.select(ENTRY)
 
 
+def _logo(entry: Tag) -> Optional[str]:
+    """The company or school logo; LinkedIn serves both as ``company-logo_*`` images."""
+    img = entry.find("img", src=lambda src: src and "company-logo" in src)
+    return img["src"] if img else None
+
+
 def _split_type(line: str) -> tuple:
     """'Aurea · Full-time' -> ('Aurea', 'Full-time'); 'Full-time' -> ('', 'Full-time')."""
     parts = [p.strip() for p in line.split("·")]
@@ -128,11 +134,12 @@ def parse_experience(soup: BeautifulSoup) -> List[Dict[str, Any]]:
                     if kind and not job["employment_type"]:
                         job.update(employment_type=kind, company=f"{company} · {kind}")
                     job["location"] = job["location"] or place
+                    job["logo_url"] = _logo(entry)
                     jobs.append(job)
         else:
             lines = _lines(entry)
             if lines:
-                jobs.append(_role(lines, _text_box(entry)))
+                jobs.append({**_role(lines, _text_box(entry)), "logo_url": _logo(entry)})
     return jobs
 
 
@@ -154,6 +161,7 @@ def parse_education(soup: BeautifulSoup) -> List[Dict[str, Any]]:
                 "duration": dates,
                 "grade": grade.split(":", 1)[-1].strip() if grade else None,
                 "description": _text_box(entry),
+                "logo_url": _logo(entry),
             }
         )
     return out
