@@ -68,13 +68,21 @@ The smallest useful template reuses the shared layout and section macros:
 Every macro accepts a custom title, e.g. `m.experience_section("Work")`. The
 macros emit stable class names (`.section`, `.section-title`, `.entry`,
 `.entry-title`, `.entry-sub`, `.entry-meta`, `.tags`, `.tag`, `.contact-item`,
-`.profile-photo`) for the stylesheet to target.
+`.profile-photo`) for the stylesheet to target. Entries with a logo get an
+`img.entry-logo` before `.entry-main`.
+
+`m.qr_block(caption)` renders one block per QR code; `%s` in the caption is
+replaced by the profile name, e.g. `m.qr_block("$ open %s")` gives
+`$ open LinkedIn` and `$ open GitHub`.
 
 Template context, beyond the raw profile fields:
 
 | Variable        | Meaning                                                         |
 | --------------- | --------------------------------------------------------------- |
 | `contact_items` | `[{kind, label, value, href}]`: email, phone, website, LinkedIn, GitHub, custom links |
+| `tech_stack`    | `[{category, skills}]` from the profile JSON or `--github-stack`; `m.tech_stack_section(title)` renders it |
+| `qr_codes`      | `[{label, url, image}]`: LinkedIn, plus GitHub when given; empty with `--no-qr-code` |
+| `job.logo`, `edu.logo` | Company / school logo as a data URI, or `None` (show initials instead) |
 | `photo_shape`   | `circle` / `rounded` / `square`, or `None` for the theme default |
 | `icon_color`    | Colour for inline SVG icons (see below)                        |
 | `theme_css`     | Shared + theme + override CSS, inlined by the layout            |

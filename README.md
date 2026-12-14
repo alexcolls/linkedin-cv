@@ -7,9 +7,11 @@
 Turn a LinkedIn profile into a polished, print-ready CV, as a PDF or a single
 self-contained HTML file. Pick one of nine themes, recolour it, and add your
 own photo and contact details. You can also skip scraping entirely and render
-from a JSON file you control.
+from a JSON file you control, or [call it from Python](#use-it-from-python).
 
 ## Themes
+
+The gallery shows the author's own CV; open any theme as a PDF in [Examples](#examples).
 
 | | | |
 |:-:|:-:|:-:|
@@ -24,7 +26,10 @@ to write a theme.
 ## Features
 
 - **Complete extraction**: experience, education, skills, languages,
-  certifications, projects, volunteering, publications, honours and courses.
+  certifications, projects, volunteering, publications, honours and courses,
+  including every entry LinkedIn hides behind "Show more".
+- **Company and school logos** next to each role and degree, downloaded once and
+  embedded (initials when a company has no logo).
 - **9 themes × 6 palettes**, custom primary/secondary/accent colours.
 - **Your photo, your details**: replace or remove the profile picture (local
   file or URL, auto-rotated and square-cropped), choose its shape, and override
@@ -32,7 +37,15 @@ to write a theme.
   plus any number of extra links.
 - **PDF or HTML** from the same renderer: one standalone file with inlined CSS
   and embedded images.
-- **Hide sections**, choose **A4 / Letter / Legal**, QR code to your profile.
+- **Hide sections**, choose **A4 / Letter / Legal**.
+- **QR codes** to your LinkedIn profile, plus your GitHub profile when you pass
+  `--github` (so CVs outside tech keep a single code).
+- **Tech stack from GitHub** for developer CVs: `--github-stack` reads the badges of
+  the "Tech Stack" (or Skills/Tools) section of your GitHub profile README and adds
+  one line per group: *Languages: Python · Go · Rust*. LinkedIn skills are often
+  out of date; your README usually isn't.
+- **Professional by default**: connection and endorsement counts, emoji and
+  "Full-time" labels from LinkedIn are left out.
 - **Scrape or not**: log in once and scrape, parse a saved LinkedIn page, or
   render straight from JSON.
 - **Batch mode** for many profiles from a CSV.
@@ -86,6 +99,9 @@ linkedin-cv you --json                    # → output/you/profile_data.json
 $EDITOR output/you/profile_data.json
 linkedin-cv --from-json output/you/profile_data.json --theme elegant
 
+# Developer CV: GitHub QR code and the tech stack from your GitHub profile README
+linkedin-cv you --github you --github-stack --theme terminal
+
 # Brand colours
 linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 ```
@@ -102,14 +118,15 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 | | `--palette NAME` | `ocean` `forest` `sunset` `royal` `rose` `graphite` |
 | | `--color-primary/secondary/accent HEX` | Explicit colours (override the palette) |
 | | `--page-size` | `A4` (default), `Letter`, `Legal` |
-| | `--hide SECTION` | Repeatable: `about` `experience` `education` `skills` `languages` `certifications` `projects` `volunteer` `publications` `honors` `courses` |
-| | `--no-qr-code` | Leave out the QR code |
+| | `--hide SECTION` | Repeatable: `about` `experience` `education` `skills` `tech_stack` `languages` `certifications` `projects` `volunteer` `publications` `honors` `courses` |
+| | `--no-qr-code` | Leave out the QR codes (LinkedIn, and GitHub when given) |
 | | `-t, --template FILE` | Your own Jinja2 template |
 | Photo | `--photo PATH\|URL` | Replace the profile picture |
 | | `--no-photo` | No picture |
 | | `--photo-shape` | `circle`, `rounded` or `square` |
 | Identity | `--name` `--headline` `--location` `--summary` | Override profile text |
-| Contact | `--email` `--phone` `--website` `--github` `--linkedin` | Contact details (GitHub/LinkedIn accept a username or URL) |
+| Contact | `--email` `--phone` `--website` `--github` `--linkedin` | Contact details (GitHub/LinkedIn accept a username or URL; `--github` also adds a GitHub QR code) |
+| | `--github-stack` | Add a Tech Stack section from the GitHub profile README (needs `--github`) |
 | | `--link LABEL=URL` | Extra links, repeatable |
 | Output | `-o, --output-dir` | Default `./output`; files go to `<dir>/<username>/` |
 | | `--format` | `pdf` (default) or `html` |
@@ -132,14 +149,79 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
   "location": "Barcelona, Spain",
   "about": "Multi-line\nsummary",
   "contact_info": { "email": "…", "phone": "…", "website": "…" },
-  "experience": [{ "title": "…", "company": "…", "duration": "…", "location": "…", "description": "…", "skills": ["Go"] }],
-  "education": [{ "institution": "…", "degree": "…", "field": "…", "duration": "…" }],
+  "experience": [{ "title": "…", "company": "…", "duration": "…", "location": "…", "description": "…", "skills": ["Go"], "logo_url": "https://…" }],
+  "education": [{ "institution": "…", "degree": "…", "field": "…", "duration": "…", "logo_url": "https://…" }],
   "skills": [{ "name": "Go", "endorsements": 12 }],
+  "tech_stack": [{ "category": "Languages", "skills": ["Go", "Rust"] }],
   "languages": [{ "name": "Spanish", "proficiency": "Native" }]
 }
 ```
 
 [examples/sample_profile.json](examples/sample_profile.json) shows every section.
+
+## Use it from Python
+
+Install a release into another project (Python 3.10+):
+
+```bash
+uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v0.8.0/linkedin_cv-0.8.0-py3-none-any.whl"
+# or: pip install https://github.com/alexcolls/linkedin-cv/releases/download/v0.8.0/linkedin_cv-0.8.0-py3-none-any.whl
+```
+
+Then build CVs from any profile dict in the [Profile JSON](#profile-json) format:
+
+```python
+import asyncio
+from linkedin_cv import CVOptions, build_cv, discover_themes
+
+profile = {"name": "Avery Quinn", "headline": "Staff Engineer", "experience": [...]}
+
+path = asyncio.run(
+    build_cv(
+        profile,
+        theme="minimal",                    # any of sorted(discover_themes())
+        output_file="cvs/acme-backend.pdf", # or output_dir=... for <dir>/<user>/<user>_<theme>_<time>.pdf
+        options=CVOptions(
+            contact={"email": "avery@example.com", "github": "averyq"},
+            palette="ocean",
+            hide_sections={"volunteer"},
+            photo="me.jpg",                 # path or URL; show_photo=False for none
+            github_stack=True,              # Tech Stack from the GitHub profile README
+        ),
+    )
+)
+```
+
+`build_cv` downloads the photo and logos, adds the QR codes and writes the PDF
+(or HTML with `output_format="html"`). It is async; call it with `asyncio.run`
+from synchronous code. `CVOptions` mirrors the [command-line options](#options).
+
+## Examples
+
+The author's CV, built from [profile_data.json](examples/alex-colls-outumuro/profile_data.json):
+
+| Theme | With photo | Without photo |
+| --- | --- | --- |
+| `aurora` | [PDF](examples/alex-colls-outumuro/with-photo/cv_aurora.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_aurora_no-photo.pdf) |
+| `classic` | [PDF](examples/alex-colls-outumuro/with-photo/cv_classic.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_classic_no-photo.pdf) |
+| `creative` | [PDF](examples/alex-colls-outumuro/with-photo/cv_creative.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_creative_no-photo.pdf) |
+| `elegant` | [PDF](examples/alex-colls-outumuro/with-photo/cv_elegant.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_elegant_no-photo.pdf) |
+| `executive` | [PDF](examples/alex-colls-outumuro/with-photo/cv_executive.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_executive_no-photo.pdf) |
+| `midnight` | [PDF](examples/alex-colls-outumuro/with-photo/cv_midnight.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_midnight_no-photo.pdf) |
+| `minimal` | [PDF](examples/alex-colls-outumuro/with-photo/cv_minimal.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_minimal_no-photo.pdf) |
+| `modern` | [PDF](examples/alex-colls-outumuro/with-photo/cv_modern.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_modern_no-photo.pdf) |
+| `terminal` | [PDF](examples/alex-colls-outumuro/with-photo/cv_terminal.pdf) | [PDF](examples/alex-colls-outumuro/no-photo/cv_terminal_no-photo.pdf) |
+
+Rebuild them after changing a theme, then refresh the README gallery:
+
+```bash
+uv run linkedin-cv --from-json examples/alex-colls-outumuro/profile_data.json \
+    --theme minimal --github alexcolls --email alexcollsoutumuro@gmail.com
+uv run python scripts/render_previews.py
+```
+
+[examples/sample_profile.json](examples/sample_profile.json) is a fictional profile
+used by the tests.
 
 ## Docker
 
@@ -170,11 +252,13 @@ uv run ruff check . && uv run ruff format --check .
 | `src/linkedin_cv/cli.py` | Command-line interface |
 | `src/linkedin_cv/scraper/` | Playwright scraper and HTML → data parser |
 | `src/linkedin_cv/pdf/template_manager.py` | Theme discovery, options, template context |
-| `src/linkedin_cv/pdf/builder.py` | The pipeline: photo, QR code, render, write |
+| `src/linkedin_cv/__init__.py` | Public API: `build_cv`, `CVOptions`, `discover_themes` |
+| `src/linkedin_cv/pdf/builder.py` | The pipeline: photo, logos, QR codes, render, write |
 | `src/linkedin_cv/pdf/generator.py` | HTML/PDF rendering (Jinja2 + WeasyPrint) |
 | `src/linkedin_cv/pdf/templates/` | Themes and shared `_partials/` |
 | `tests/{unit,integration,e2e}/` | The three test tiers |
-| `scripts/render_previews.py` | Regenerates `docs/themes/*.png` |
+| `examples/alex-colls-outumuro/` | The author's CV in every theme |
+| `scripts/render_previews.py` | Regenerates `docs/themes/*.png` from the example CVs |
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -98,32 +98,33 @@ Understanding the project structure will help you navigate the codebase:
 
 ```
 linkedin-cv/
-├── src/                        # Source code
-│   ├── cli.py                  # CLI interface
-│   ├── scraper/                # Web scraping modules
-│   │   ├── linkedin_scraper.py # Browser automation
-│   │   └── parser.py           # HTML parsing (core extraction logic)
-│   ├── pdf/                    # PDF generation
-│   │   ├── generator.py        # PDF generator
-│   │   └── templates/          # HTML/CSS templates
-│   └── utils/                  # Utility modules
-│       ├── image_processor.py  # Image handling
-│       └── extract_cookies.py  # Cookie extraction
-├── tests/                      # Test suite
-│   ├── test_parser.py          # Parser tests
-│   └── test_pdf_generator.py   # PDF generation tests
-├── docs/                       # Documentation
-├── output/                     # Generated files (gitignored)
-├── .session/                   # Session data (gitignored)
-├── run.sh                      # Main entry point
-└── pyproject.toml             # Project configuration
+├── src/
+│   ├── linkedin_cv/              # The package (import linkedin_cv)
+│   │   ├── __init__.py           # Public API: build_cv, CVOptions, discover_themes
+│   │   ├── cli.py                # Command-line interface
+│   │   ├── scraper/              # Playwright scraper, SDUI + legacy HTML parsers
+│   │   ├── pdf/
+│   │   │   ├── builder.py        # Pipeline: photo, logos, QR codes, render, write
+│   │   │   ├── template_manager.py  # Themes, options, template context
+│   │   │   ├── generator.py      # Jinja2 + WeasyPrint rendering
+│   │   │   └── templates/        # One folder per theme, shared _partials/
+│   │   ├── batch/ security/ utils/
+│   ├── scripts/                  # Shell helpers used by run.sh
+│   └── assets/                   # Banner shown by run.sh
+├── tests/{unit,integration,e2e}/ # The three test tiers
+├── examples/                     # Sample profile, avatar, the author's CVs
+├── docs/                         # Documentation and theme previews
+├── output/                       # Generated files (gitignored)
+├── .session/                     # Session data (gitignored)
+├── run.sh                        # Interactive menu
+└── pyproject.toml                # Project configuration (uv)
 ```
 
 ### Key Files to Know
 
-- **`src/linkedin_cv/scraper/parser.py`** - Core extraction logic (1,260+ lines)
-- **`src/linkedin_cv/pdf/templates/cv_template.html`** - CV HTML template
-- **`src/linkedin_cv/pdf/templates/style.css`** - CV styling (800+ lines)
+- **`src/linkedin_cv/scraper/sdui.py`** - Parser for LinkedIn's current profile markup
+- **`src/linkedin_cv/pdf/template_manager.py`** - Theme discovery and CV options
+- **`src/linkedin_cv/pdf/templates/<theme>/`** - A theme's `cv_template.html` and `style.css`
 - **`run.sh`** - Interactive menu and main workflow
 - **`pyproject.toml`** - Dependencies and tool configurations
 
@@ -260,7 +261,7 @@ class ExampleClass:
 
 ### CSS Style Guide
 
-For template CSS (`src/linkedin_cv/pdf/templates/style.css`):
+For theme CSS (`src/linkedin_cv/pdf/templates/<theme>/style.css`):
 
 - Use meaningful class names
 - Group related styles together
