@@ -156,13 +156,14 @@
 {% endcall %}{% endif %}
 {%- endmacro %}
 
-{% macro qr_block(caption="Scan for my LinkedIn profile") -%}
-{% if qr_code %}
+{# caption takes the profile name, e.g. "LinkedIn" or "GitHub", through %s #}
+{% macro qr_block(caption="Scan for my %s profile") -%}
+{% for qr in qr_codes or [] %}
 <div class="qr-block">
-    <img class="qr-code" src="{{ qr_code }}" alt="QR code linking to the LinkedIn profile">
-    <span class="qr-caption">{{ caption }}</span>
+    <img class="qr-code" src="{{ qr.image }}" alt="QR code linking to the {{ qr.label }} profile">
+    <span class="qr-caption">{{ caption|format(qr.label) }}</span>
 </div>
-{% endif %}
+{% endfor %}
 {%- endmacro %}
 
 {# Everything that is not sidebar material, in reading order. #}

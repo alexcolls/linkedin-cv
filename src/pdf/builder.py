@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from src.pdf.generator import PDFGenerator
-from src.pdf.template_manager import CVOptions
+from src.pdf.template_manager import CVOptions, contact_items
 from src.utils.image_processor import ImageProcessor
 from src.utils.qr_generator import QRGenerator
 from src.utils.structured_logger import get_logger
@@ -67,7 +67,7 @@ async def build_cv(
     template_path: Optional[str] = None,
     profile_url: Optional[str] = None,
 ) -> Path:
-    """Fetch the photo and logos, add the QR code, render and write the CV.
+    """Fetch the photo and logos, add the QR codes, render and write the CV.
 
     Returns:
         Path of the written file (``<output_dir>/<username>/<username>_<timestamp>.<ext>``).
@@ -100,8 +100,16 @@ async def build_cv(
 
     await add_logos(data)
 
-    if options.qr_code and url and not data.get("qr_code"):
-        data["qr_code"] = QRGenerator(box_size=10, border=1).generate(url)
+    if options.qr_code:
+        github = {**(data.get("contact_info") or {}), **options.contact}.get("github") or ""
+        targets = [("LinkedIn", url)] if url else []
+        targets += [(i["label"], i["href"]) for i in contact_items({"github": github})]
+        qr = QRGenerator(box_size=10, border=1)
+        data["qr_codes"] = [
+            {"label": lb, "url": href, "image": qr.generate(href)} for lb, href in targets
+        ]
+        if url and not data.get("qr_code"):
+            data["qr_code"] = data["qr_codes"][0]["image"]
 
     username = resolve_username(data, url)
     user_dir = Path(output_dir) / username

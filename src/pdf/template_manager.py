@@ -211,8 +211,12 @@ def build_context(profile_data: Dict[str, Any], options: CVOptions) -> Dict[str,
         ctx[section] = None
     if not options.show_photo:
         ctx["profile_image_data"] = None
+    if not ctx.get("qr_codes") and ctx.get("qr_code"):
+        url = ctx.get("linkedin_url") or ctx.get("profile_url")
+        ctx["qr_codes"] = [{"label": "LinkedIn", "url": url, "image": ctx["qr_code"]}]
     if not options.qr_code:
         ctx["qr_code"] = None
+        ctx["qr_codes"] = []
 
     _tidy_content(ctx)
 

@@ -222,18 +222,20 @@
         </div>
         
         <!-- Footer with QR Code -->
-        {% if qr_code %}
+        {% if qr_codes %}
         <footer class="cv-footer">
             <div class="footer-gradient"></div>
+            {% for qr in qr_codes %}
             <div class="footer-content">
                 <div class="footer-text">
-                    <p class="footer-title">Connect on LinkedIn</p>
-                    <p class="footer-url">{{ linkedin_url or profile_url }}</p>
+                    <p class="footer-title">Connect on {{ qr.label }}</p>
+                    <p class="footer-url">{{ qr.url }}</p>
                 </div>
                 <div class="qr-code-wrapper">
-                    <img src="{{ qr_code }}" alt="LinkedIn QR" class="qr-code" />
+                    <img src="{{ qr.image }}" alt="{{ qr.label }} QR code" class="qr-code" />
                 </div>
             </div>
+            {% endfor %}
         </footer>
         {% endif %}
     </div>

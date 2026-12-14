@@ -1,8 +1,9 @@
-"""Builder behaviour: safe usernames and embedded logos."""
+"""Builder behaviour: safe usernames, embedded logos and QR codes."""
 
 import pytest
 
-from src.pdf.builder import add_logos, resolve_username
+from src.pdf.builder import add_logos, build_cv, resolve_username
+from src.pdf.template_manager import CVOptions
 
 
 @pytest.mark.parametrize(
@@ -24,6 +25,25 @@ def test_resolve_username(data, url, expected):
 def test_resolved_username_never_escapes_output_dir(tmp_path):
     name = resolve_username({"username": "../../../outside"})
     assert (tmp_path / name).resolve().parent == tmp_path.resolve()
+
+
+async def test_github_qr_code_only_when_a_github_profile_is_given(tmp_path):
+    data = {"name": "Jo Doe", "username": "jo", "linkedin_url": "https://www.linkedin.com/in/jo/"}
+
+    async def render(**opts):
+        path = await build_cv(data, tmp_path, theme="minimal", output_format="html", **opts)
+        return path.read_text()
+
+    plain = await render()
+    assert "QR code linking to the LinkedIn profile" in plain
+    assert "GitHub" not in plain
+
+    dev = await render(options=CVOptions(contact={"github": "jo-dev"}))
+    assert "QR code linking to the GitHub profile" in dev
+    assert "Scan for my GitHub profile" in dev
+
+    off = await render(options=CVOptions(contact={"github": "jo-dev"}, qr_code=False))
+    assert '<img class="qr-code"' not in off
 
 
 async def test_logos_are_fetched_once_and_never_from_local_paths(monkeypatch):

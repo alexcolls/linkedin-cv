@@ -90,3 +90,4 @@ body {
 
 .qr-block { margin-top: 16px; display: flex; align-items: center; gap: 12px; color: var(--primary-color); }
 .qr-code { background: #fff; padding: 3px; border-radius: 4px; width: 60px; height: 60px; }
+.qr-caption { text-transform: lowercase; }
