@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-14
+
+### Added
+- `--github-projects` (`CVOptions(github_projects=True)`): the projects listed in the
+  GitHub profile README's tables, grouped by the heading above each table, one line
+  per project. A project already on LinkedIn, or listed twice, appears once.
+
+### Fixed
+- Scraping finds the saved session again, and `.env` and the CLI banner load again:
+  since the package moved to `src/linkedin_cv` they were looked up one folder too deep.
+  `.session/` and `.env` are read from the working directory, like `./output`.
+- The cookie extraction script saves the session owner-only (0600).
+- The GitHub profile README is fetched from raw.githubusercontent.com first, so
+  `--github-stack` keeps working past the GitHub API's 60 requests an hour.
+
+### Changed
+- The author's example CVs are rebuilt from the updated LinkedIn profile.
+
 ## [1.0.4] - 2026-12-14
 
 ### Added
@@ -543,6 +561,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.5
 [1.0.4]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.4
 [0.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.1.0

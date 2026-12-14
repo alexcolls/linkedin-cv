@@ -1,6 +1,6 @@
 [project]
 name = "linkedin-cv"
-version = "1.0.4"
+version = "1.0.5"
 description = "Generate beautiful, themeable PDF and HTML CVs from LinkedIn profiles"
 authors = [{ name = "Alex Colls" }]
 license = "MIT"
