@@ -10,6 +10,8 @@
 #
 
 # Note: We don't use 'set -e' to allow graceful error handling
+# pipefail makes `cmd | tee log` report cmd's failure, not tee's success
+set -o pipefail
 
 # Colors for output
 RED='\033[0;31m'
@@ -238,7 +240,7 @@ if command -v apt-get &> /dev/null; then
     
     FAILED_PACKAGES=()
     for pkg in "${PACKAGES[@]}"; do
-        if dpkg -l | grep -q "^ii  $pkg"; then
+        if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null)" == "install ok installed" ]]; then
             print_info "$pkg already installed"
         else
             if sudo apt-get install -y -qq "$pkg" 2>/dev/null; then
@@ -267,7 +269,7 @@ if [[ "$INSTALL_MODE" == "system" ]] || [[ "$INSTALL_MODE" == "both" ]]; then
     
     # Install dependencies
     print_info "Installing Python dependencies..."
-    if uv sync --quiet 2>&1 | tee /tmp/uv-sync.log | grep -q "error\|Error\|ERROR"; then
+    if ! uv sync --quiet 2>&1 | tee /tmp/uv-sync.log; then
         print_error "Failed to install Python dependencies"
         print_info "Check /tmp/uv-sync.log for details"
         exit 1
