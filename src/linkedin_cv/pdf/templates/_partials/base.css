@@ -29,6 +29,11 @@ body.photo-square .profile-photo img { border-radius: 0; }
 .tech-row { margin: 0 0 4px; line-height: 1.45; break-inside: avoid; }
 .tech-cat { font-weight: 700; color: var(--primary-color, inherit); margin-right: 4px; }
 
+/* README projects: a group label, then "name — what it is" per line */
+.gh-group { font-weight: 700; color: var(--primary-color, inherit); margin: 6px 0 2px; break-after: avoid; }
+.gh-project { margin: 0 0 2px; line-height: 1.4; break-inside: avoid; }
+.gh-project a { font-weight: 600; }
+
 /* Keep entries whole across PDF page breaks */
 .entry, .experience-item, .education-item, .project-item, .cert-item { break-inside: avoid; }
 h2, h3 { break-after: avoid; }

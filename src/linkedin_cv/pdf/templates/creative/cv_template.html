@@ -196,6 +196,16 @@
                 </section>
                 {% endif %}
 
+                {% if github_projects %}
+                <section class="content-card">
+                    <div class="card-header">
+                        <h2 class="section-title">Projects</h2>
+                        <div class="title-decoration"></div>
+                    </div>
+                    {{ m.github_project_rows() }}
+                </section>
+                {% endif %}
+
                 <!-- Education -->
                 {% if education and education|length > 0 %}
                 <section class="content-card">

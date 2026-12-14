@@ -124,6 +124,7 @@ def build_options(o: SimpleNamespace, validator: SecurityValidator) -> CVOptions
         page_size=o.page_size,
         qr_code=o.add_qr_code,
         github_stack=o.github_stack,
+        github_projects=o.github_projects,
     )
 
 
@@ -237,6 +238,11 @@ THEMES = list(discover_themes())
     "--github-stack",
     is_flag=True,
     help="Add a Tech Stack section read from the GitHub profile README (needs --github).",
+)
+@click.option(
+    "--github-projects",
+    is_flag=True,
+    help="Add the projects listed in the GitHub profile README's tables (needs --github).",
 )
 @click.option(
     "--linkedin", help="LinkedIn URL or username shown in contacts (defaults to the profile URL)."

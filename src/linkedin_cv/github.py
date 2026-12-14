@@ -1,7 +1,7 @@
-"""Read a developer's tech stack from their GitHub profile README (github.com/<user>/<user>)."""
+"""Read a developer's tech stack and projects from their GitHub profile README (github.com/<user>/<user>)."""
 
 import re
-from typing import Dict, List, Union
+from typing import Any, Dict, List, Union
 
 import aiohttp
 
@@ -14,6 +14,8 @@ _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 _STACK_TITLE = re.compile(r"tech|stack|skills|tools|languages", re.I)
 _BOLD_LINE = re.compile(r"^\*\*(.+?)\*\*:?\s*$")
 _BADGE = re.compile(r'!\[([^\]]+)\]\(|<img\b[^>]*?\balt="([^"]+)"', re.I)
+# | [**name**](https://...) | what it is |
+_PROJECT_ROW = re.compile(r"^\|\s*\[([^\]]+)\]\((https?://[^)\s]+)\)\s*\|\s*([^|]*?)\s*\|")
 
 
 def github_username(value: str) -> str:
@@ -62,8 +64,30 @@ def parse_tech_stack(markdown: str) -> TechStack:
     return [{"category": c, "skills": names} for c, names in groups.items() if names]
 
 
-async def fetch_tech_stack(github: str) -> TechStack:
-    """Download and parse the profile README of a GitHub username or profile URL."""
+def parse_projects(markdown: str) -> List[Dict[str, Any]]:
+    """Table rows whose first cell is a link, grouped by the heading or bold line above them.
+
+    Returns ``[{"category": str, "projects": [{"name", "url", "description"}]}]``.
+    """
+    groups: Dict[str, List[Dict[str, str]]] = {}
+    category = ""
+    for line in markdown.splitlines():
+        line = line.strip()
+        heading = _HEADING.match(line) or _BOLD_LINE.match(line)
+        if heading:
+            category = _label(heading.groups()[-1])
+            continue
+        row = _PROJECT_ROW.match(line)
+        if row:
+            name, url, description = (g.replace("*", "").strip() for g in row.groups())
+            groups.setdefault(category, []).append(
+                {"name": name, "url": url, "description": description}
+            )
+    return [{"category": c, "projects": ps} for c, ps in groups.items()]
+
+
+async def fetch_readme(github: str) -> str:
+    """The Markdown of the profile README of a GitHub username or profile URL."""
     user = github_username(github)
     # The API finds the README whatever its file name; ".raw" returns the Markdown itself.
     url = f"https://api.github.com/repos/{user}/{user}/readme"
@@ -71,4 +95,4 @@ async def fetch_tech_stack(github: str) -> TechStack:
     async with aiohttp.ClientSession() as session:
         async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as r:
             r.raise_for_status()
-            return parse_tech_stack(await r.text())
+            return await r.text()

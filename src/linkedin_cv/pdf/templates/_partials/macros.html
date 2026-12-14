@@ -100,6 +100,16 @@
 {% if tech_stack %}{% call section("tech_stack", title) %}{{ tech_stack_rows() }}{% endcall %}{% endif %}
 {%- endmacro %}
 
+{% macro github_project_rows() -%}
+{% for group in github_projects %}{% if group.category %}<p class="gh-group">{{ group.category }}</p>{% endif %}
+{% for p in group.projects %}<p class="gh-project"><a class="cv-link" href="{{ p.url }}">{{ p.name }}</a>{% if p.description %} — {{ p.description }}{% endif %}</p>{% endfor %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro github_projects_section(title="Projects") -%}
+{% if github_projects %}{% call section("github_projects", title) %}{{ github_project_rows() }}{% endcall %}{% endif %}
+{%- endmacro %}
+
 {% macro skills_section(title="Skills", limit=30) -%}
 {% if skills %}{% call section("skills", title) %}
 <div class="tags skills">{% for s in skills[:limit] %}<span class="tag skill">{{ s.name if s is mapping else s }}</span>{% endfor %}</div>
@@ -179,6 +189,7 @@
 {{ about_section() }}
 {{ experience_section() }}
 {{ tech_stack_section() }}
+{{ github_projects_section() }}
 {{ education_section() }}
 {{ projects_section() }}
 {{ volunteer_section() }}

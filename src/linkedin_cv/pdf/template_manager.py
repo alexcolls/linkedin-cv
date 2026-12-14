@@ -89,6 +89,7 @@ class CVOptions:
     page_size: str = "A4"
     qr_code: bool = True
     github_stack: bool = False  # tech stack from the GitHub profile README
+    github_projects: bool = False  # projects from the GitHub profile README's tables
 
     def __post_init__(self) -> None:
         if self.palette and self.palette not in PALETTES:

@@ -2,7 +2,7 @@
 
 import pytest
 
-from linkedin_cv.github import github_username, parse_tech_stack
+from linkedin_cv.github import github_username, parse_projects, parse_tech_stack
 
 README = """
 <img src="https://img.shields.io/badge/Based_in-Barcelona-00cc00" alt="Based in Barcelona" />
@@ -52,3 +52,41 @@ def test_github_username(value):
 def test_github_username_rejects_anything_else(value):
     with pytest.raises(ValueError):
         github_username(value)
+
+
+def test_projects_are_table_rows_that_start_with_a_link():
+    readme = """
+## 🚀 Apps
+**My apps**
+
+| App | What it is |
+| :-- | :-- |
+| [**X by Nexow**](https://x.nexow.ai) | Builds **live** widgets |
+| [local](file:///etc/passwd) | not a web link |
+| plain text | no link |
+
+## ✨ Open Source
+| [nexow](https://github.com/me/nexow) | Trading engine in Rust |
+"""
+    assert parse_projects(readme) == [
+        {
+            "category": "My apps",
+            "projects": [
+                {
+                    "name": "X by Nexow",
+                    "url": "https://x.nexow.ai",
+                    "description": "Builds live widgets",
+                }
+            ],
+        },
+        {
+            "category": "Open Source",
+            "projects": [
+                {
+                    "name": "nexow",
+                    "url": "https://github.com/me/nexow",
+                    "description": "Trading engine in Rust",
+                }
+            ],
+        },
+    ]

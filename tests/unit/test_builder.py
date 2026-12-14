@@ -46,28 +46,51 @@ async def test_github_qr_code_only_when_a_github_profile_is_given(tmp_path):
     assert '<img class="qr-code"' not in off
 
 
-async def test_github_stack_is_fetched_only_when_asked(monkeypatch, tmp_path):
+async def test_github_readme_extras_are_fetched_only_when_asked(monkeypatch, tmp_path):
     asked = []
+    readme = """
+## Tech Stack
+![Rust](https://img.shields.io/badge/Rust-000) ![Go](https://img.shields.io/badge/Go-00ADD8)
+
+## Open Source
+**Trading**
+| Project | What it is |
+| :-- | :-- |
+| [**nexow**](https://github.com/jo/nexow) | Low-latency trading engine |
+| [**Mine**](https://github.com/jo/mine) | Same name as a LinkedIn project |
+
+**Apps**
+| [**Nexow**](https://nexow.example) | The same project again |
+"""
 
     async def fake_fetch(github):
         asked.append(github)
         if github == "no-readme":
             raise OSError("404")
-        return [{"category": "Languages", "skills": ["Rust", "Go"]}]
+        return readme
 
-    monkeypatch.setattr("linkedin_cv.pdf.builder.fetch_tech_stack", fake_fetch)
-    data = {"name": "Jo Doe", "username": "jo"}
+    monkeypatch.setattr("linkedin_cv.pdf.builder.fetch_readme", fake_fetch)
+    data = {"name": "Jo Doe", "username": "jo", "projects": [{"name": "mine"}]}
 
-    async def render(github, stack):
-        opts = CVOptions(contact={"github": github}, github_stack=stack)
+    async def render(github, **flags):
+        opts = CVOptions(contact={"github": github}, **flags)
         path = await build_cv(data, tmp_path, theme="minimal", output_format="html", options=opts)
         return path.read_text()
 
-    assert "Rust · Go" not in await render("jo-dev", stack=False)
+    plain = await render("jo-dev")
     assert asked == []
-    assert "Rust · Go" in await render("jo-dev", stack=True)
-    assert "Tech Stack" not in await render("no-readme", stack=True)  # CV still written
-    assert asked == ["jo-dev", "no-readme"]
+    assert "Rust · Go" not in plain and "nexow" not in plain
+
+    both = await render("jo-dev", github_stack=True, github_projects=True)
+    assert asked == ["jo-dev"]  # one README fetch for both
+    assert "Rust · Go" in both
+    assert "Low-latency trading engine" in both and "Trading" in both
+    assert "Same name as a LinkedIn project" not in both  # LinkedIn's own entry wins
+    assert "The same project again" not in both and "Apps" not in both  # first mention wins
+
+    assert "nexow" not in await render("jo-dev", github_stack=True)
+    missing = await render("no-readme", github_stack=True, github_projects=True)
+    assert "Tech Stack" not in missing and "nexow" not in missing  # CV still written
 
 
 async def test_logos_are_fetched_once_and_never_from_local_paths(monkeypatch):

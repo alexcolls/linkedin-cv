@@ -64,6 +64,22 @@ def test_theme_renders_full_profile(theme, full_profile, tmp_path):
 
 
 @pytest.mark.parametrize("theme", THEMES)
+def test_github_projects_render_in_every_theme(theme, tmp_path):
+    project = {
+        "name": "tracekit",
+        "url": "https://github.com/example/tracekit",
+        "description": "Go tracing",
+    }
+    data = {
+        "name": "Jo Doe",
+        "github_projects": [{"category": "Open source", "projects": [project]}],
+    }
+    _, text = _pdf(theme, data, tmp_path)
+    for expected in ("tracekit", "go tracing", "open source"):
+        assert expected in text, f"{theme}: missing {expected!r}"
+
+
+@pytest.mark.parametrize("theme", THEMES)
 def test_experience_starts_on_first_two_pages(theme, full_profile, tmp_path):
     reader, _ = _pdf(theme, full_profile, tmp_path)
     first_pages = " ".join(p.extract_text() for p in reader.pages[:2])

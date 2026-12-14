@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from linkedin_cv.github import fetch_tech_stack
+from linkedin_cv.github import fetch_readme, parse_projects, parse_tech_stack
 from linkedin_cv.pdf.generator import PDFGenerator
 from linkedin_cv.pdf.template_manager import CVOptions, contact_items
 from linkedin_cv.utils.image_processor import ImageProcessor
@@ -69,7 +69,7 @@ async def build_cv(
     profile_url: Optional[str] = None,
     output_file: Optional[Path] = None,
 ) -> Path:
-    """Fetch the photo, logos and GitHub tech stack, add the QR codes, render and write the CV.
+    """Fetch the photo, logos and GitHub README extras, add the QR codes, render and write the CV.
 
     Args:
         output_dir: Folder for ``<username>/<username>_<theme>_<timestamp>.<ext>``.
@@ -111,11 +111,31 @@ async def build_cv(
     await add_logos(data)
 
     github = {**(data.get("contact_info") or {}), **options.contact}.get("github") or ""
-    if options.github_stack:
+    if options.github_stack or options.github_projects:
         try:
-            data["tech_stack"] = await fetch_tech_stack(github)
+            readme = await fetch_readme(github)
         except Exception as e:  # a missing README must not cost the user their CV
-            logger.warning("github_stack_unavailable", github=github, error=str(e))
+            logger.warning("github_readme_unavailable", github=github, error=str(e))
+            readme = ""
+        if options.github_stack:
+            data["tech_stack"] = parse_tech_stack(readme)
+        if options.github_projects:
+            # One entry per project: LinkedIn's own first, then the README's first mention
+            # ("Kalipso" the app and "kalipso" the repo are the same project).
+            def key(name):
+                return re.sub(r"\W", "", (name or "").casefold())
+
+            known = {key(p.get("name")) for p in data.get("projects") or [] if isinstance(p, dict)}
+            groups = []
+            for group in parse_projects(readme):
+                fresh = []
+                for p in group["projects"]:
+                    if key(p["name"]) not in known:
+                        known.add(key(p["name"]))
+                        fresh.append(p)
+                if fresh:
+                    groups.append({**group, "projects": fresh})
+            data["github_projects"] = groups
 
     if options.qr_code:
         targets = [("LinkedIn", url)] if url else []
