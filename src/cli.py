@@ -861,6 +861,10 @@ async def parse_html_to_json(username: str, output_dir: str, debug: bool):
         "profile_url": metadata.get("profile_url"),
         "username": username,
     }
+    # Same fields as a normal JSON export, so --from-json names files after the profile.
+    profile_data["username"] = username
+    if metadata.get("profile_url"):
+        profile_data["linkedin_url"] = metadata["profile_url"]
 
     # Save JSON
     json_file = user_output_dir / "profile_data.json"
