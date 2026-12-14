@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.8.0] - 2026-12-14
+## [1.0.4] - 2026-12-14
 
 ### Added
 - Nine themes (aurora, classic, creative, elegant, executive, midnight, minimal, modern,
@@ -543,6 +543,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v0.8.0...HEAD
-[0.8.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.8.0
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.4
 [0.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v0.1.0
