@@ -267,7 +267,7 @@ class BatchProcessor:
 ### Command Line
 ```bash
 # CLI automatically validates all inputs
-poetry run python -m src.cli \
+uv run python -m src.cli \
     --theme modern \
     --color-primary "#2563eb" \
     --color-accent "#f59e0b" \

@@ -42,11 +42,11 @@ to write a theme.
 ```bash
 git clone https://github.com/alexcolls/linkedin-cv.git
 cd linkedin-cv
-poetry install
-poetry run playwright install chromium   # only needed for scraping
+uv sync
+uv run playwright install chromium   # only needed for scraping
 
 # Try it without LinkedIn: the bundled sample profile
-poetry run linkedin-cv --from-json examples/sample_profile.json \
+uv run linkedin-cv --from-json examples/sample_profile.json \
     --photo examples/avatar.jpg --theme midnight
 # → output/avery-quinn/avery-quinn_midnight_<timestamp>.pdf
 ```
@@ -154,15 +154,15 @@ or `docker compose run --rm linkedin-cv …`. Details: [docs/DEPLOYMENT.md](docs
 ## Development
 
 ```bash
-poetry install
-poetry run playwright install chromium
+uv sync
+uv run playwright install chromium
 
-poetry run pytest                  # everything: unit → integration → e2e
-poetry run pytest -m unit          # fast, isolated (~10 s)
-poetry run pytest -m integration   # real Jinja + WeasyPrint rendering of every theme
-poetry run pytest -m e2e           # the CLI as a subprocess + headless Chromium
+uv run pytest                  # everything: unit → integration → e2e
+uv run pytest -m unit          # fast, isolated (~10 s)
+uv run pytest -m integration   # real Jinja + WeasyPrint rendering of every theme
+uv run pytest -m e2e           # the CLI as a subprocess + headless Chromium
 
-poetry run ruff check . && poetry run ruff format --check .
+uv run ruff check . && uv run ruff format --check .
 ```
 
 | Path | What |

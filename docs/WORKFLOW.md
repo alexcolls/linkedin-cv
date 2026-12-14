@@ -30,7 +30,7 @@ The simplest workflow - generates a professional PDF CV directly from your Linke
 ./run.sh  # Select option 1
 # or
 ./run.sh username
-poetry run python -m src.cli "profile-url"
+uv run python -m src.cli "profile-url"
 ```
 
 **What it does:**
@@ -63,7 +63,7 @@ Exports structured JSON data for analysis, integration, or custom processing.
 ```bash
 ./run.sh  # Select option 2
 # or
-poetry run python -m src.cli "profile-url" --json
+uv run python -m src.cli "profile-url" --json
 ```
 
 **What it does:**
@@ -131,7 +131,7 @@ Scrapes all LinkedIn profile sections and saves raw HTML for debugging or advanc
 ```bash
 ./run.sh  # Select option 3
 # or
-poetry run python -m src.cli "profile-url" --extract-html
+uv run python -m src.cli "profile-url" --extract-html
 ```
 
 **What it does:**
@@ -256,7 +256,7 @@ If you want to improve parsing logic or fix a bug:
 
 ```bash
 # No need to re-run step 1!
-poetry run python -m src.cli --parse-html "username" --debug
+uv run python -m src.cli --parse-html "username" --debug
 ```
 
 ### Generate Multiple PDF Versions
@@ -264,9 +264,9 @@ poetry run python -m src.cli --parse-html "username" --debug
 Try different templates or formats:
 
 ```bash
-poetry run python -m src.cli --generate-pdf "username"
+uv run python -m src.cli --generate-pdf "username"
 # Modify template or JSON
-poetry run python -m src.cli --generate-pdf "username" --template custom.html
+uv run python -m src.cli --generate-pdf "username" --template custom.html
 ```
 
 ### Batch Processing
@@ -275,7 +275,7 @@ Extract data for multiple profiles:
 
 ```bash
 for profile in user1 user2 user3; do
-  poetry run python -m src.cli "https://linkedin.com/in/$profile" --extract-html
+  uv run python -m src.cli "https://linkedin.com/in/$profile" --extract-html
 done
 ```
 

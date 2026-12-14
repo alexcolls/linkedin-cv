@@ -32,10 +32,10 @@ Then select option **2) 🔐 Login to LinkedIn**
 python -m src.cli --login
 ```
 
-Or with Poetry:
+Or with uv:
 
 ```bash
-poetry run python -m src.cli --login
+uv run python -m src.cli --login
 ```
 
 ## Step-by-Step Login Process
@@ -130,7 +130,7 @@ python -m src.cli --login
 
 **Solution:**
 ```bash
-poetry run playwright install chromium
+uv run playwright install chromium
 ```
 
 ### Problem: "Failed to load session"
@@ -255,21 +255,21 @@ python -m src.cli username --debug
 
 ```bash
 # 1. First time setup
-poetry install
-poetry run playwright install chromium
+uv sync
+uv run playwright install chromium
 
 # 2. Authenticate (once)
 ./run.sh  # Select option 2
-# Or: poetry run python -m src.cli --login
+# Or: uv run python -m src.cli --login
 
 # 3. Generate your CV
-poetry run python -m src.cli alex-colls-outumuro
+uv run python -m src.cli alex-colls-outumuro
 
 # 4. Generate for different profile
-poetry run python -m src.cli another-username
+uv run python -m src.cli another-username
 
 # 5. Session expired? Re-authenticate
-poetry run python -m src.cli --login
+uv run python -m src.cli --login
 ```
 
 ## Summary

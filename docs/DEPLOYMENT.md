@@ -45,7 +45,7 @@ docker compose run --rm linkedin-cv your-username --theme aurora -o /data/output
 
 ## Bare metal
 
-Requirements: Python 3.10+, Poetry 2, and Pango ≥ 1.44 for WeasyPrint.
+Requirements: Python 3.10+, [uv](https://docs.astral.sh/uv/), and Pango ≥ 1.44 for WeasyPrint.
 
 ```bash
 # Debian / Ubuntu
@@ -53,9 +53,9 @@ sudo apt install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
 # macOS
 brew install pango
 
-poetry install --only main
-poetry run playwright install --with-deps chromium   # scraping only
-poetry run linkedin-cv --help
+uv sync --no-dev
+uv run playwright install --with-deps chromium   # scraping only
+uv run linkedin-cv --help
 ```
 
 `./install.sh` automates this and installs a global `linkedin-cv` wrapper.

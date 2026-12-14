@@ -38,7 +38,7 @@ By participating in this project, you agree to maintain a respectful and collabo
 Before you begin, ensure you have the following installed:
 
 - **Python 3.10+** ([Download](https://www.python.org/downloads/))
-- **Poetry** for dependency management ([Install Guide](https://python-poetry.org/docs/#installation))
+- **uv** for dependency management ([Install Guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **Git** for version control
 
 ### Fork and Clone
@@ -61,11 +61,11 @@ Before you begin, ensure you have the following installed:
 ### 1. Install Dependencies
 
 ```bash
-# Install all dependencies (including dev dependencies)
-poetry install
+# Install all dependencies (including dev dependencies) into .venv
+uv sync
 
-# Activate virtual environment
-poetry shell
+# Activate virtual environment (optional: `uv run` works without it)
+source .venv/bin/activate
 
 # Install Playwright browsers (if needed)
 playwright install chromium
@@ -87,7 +87,7 @@ cp .env.sample .env
 ./run.sh
 
 # Or run tests
-poetry run pytest
+uv run pytest
 ```
 
 ---
@@ -164,31 +164,31 @@ git checkout -b feature/your-feature-name
 
 ```bash
 # Run everything (unit → integration → e2e)
-poetry run pytest
+uv run pytest
 
 # One tier at a time
-poetry run pytest -m unit          # fast, isolated
-poetry run pytest -m integration   # real Jinja + WeasyPrint rendering
-poetry run pytest -m e2e           # the CLI as a subprocess + headless Chromium
+uv run pytest -m unit          # fast, isolated
+uv run pytest -m integration   # real Jinja + WeasyPrint rendering
+uv run pytest -m e2e           # the CLI as a subprocess + headless Chromium
 
 # Coverage
-poetry run pytest --cov=src --cov-report=term-missing
+uv run pytest --cov=src --cov-report=term-missing
 
 # E2E browser tests need Chromium once:
-poetry run playwright install chromium
+uv run playwright install chromium
 ```
 
 ### 4. Lint and Format
 
 ```bash
 # Lint (pyflakes, pycodestyle, bugbear, import order, pyupgrade)
-poetry run ruff check . --fix
+uv run ruff check . --fix
 
 # Format
-poetry run ruff format .
+uv run ruff format .
 
 # Or let pre-commit run both on every commit
-poetry run pre-commit install
+uv run pre-commit install
 ```
 
 ### 5. Commit Your Changes
@@ -324,11 +324,11 @@ class TestParser:
 # Run all tests
 ./run.sh  # Select option 7: Run tests
 
-# Or directly with poetry
-poetry run pytest
+# Or directly with uv
+uv run pytest
 
 # With coverage report
-poetry run pytest --cov=src --cov-report=html
+uv run pytest --cov=src --cov-report=html
 
 # View coverage in browser
 open htmlcov/index.html  # macOS
@@ -403,13 +403,13 @@ git commit -m "WIP"
 
 1. **Ensure all tests pass**:
    ```bash
-   poetry run pytest
+   uv run pytest
    ```
 
 2. **Run code quality checks**:
    ```bash
-   poetry run ruff check .
-   poetry run ruff format --check .
+   uv run ruff check .
+   uv run ruff format --check .
    ```
 
 3. **Update documentation** if needed
@@ -503,7 +503,7 @@ What actually happened.
 ## Environment
 - OS: [e.g., Ubuntu 22.04, macOS 14.0]
 - Python version: [e.g., 3.11.5]
-- Poetry version: [e.g., 1.7.0]
+- uv version: [e.g., 0.12.10]
 - Project version: [e.g., 0.4.1]
 
 ## Additional Context
@@ -540,7 +540,7 @@ We welcome feature suggestions! When submitting a feature request:
 
 ### Tools and Libraries
 
-- [Poetry Documentation](https://python-poetry.org/docs/)
+- [uv Documentation](https://docs.astral.sh/uv/)
 - [Playwright Documentation](https://playwright.dev/python/)
 - [BeautifulSoup Documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 - [WeasyPrint Documentation](https://doc.courtbouillon.org/weasyprint/)
@@ -575,7 +575,7 @@ ls -la output/username/
 
 ### Common Pitfalls
 
-- **Import errors**: Ensure you're in the Poetry shell (`poetry shell`)
+- **Import errors**: Run commands through `uv run` (or activate `.venv`)
 - **Test failures**: Check if Playwright browsers are installed (`playwright install`)
 - **Cookie issues**: Clear `.session/` directory and re-authenticate
 - **Empty data**: Review `docs/TROUBLESHOOTING_EMPTY_DATA.md`
