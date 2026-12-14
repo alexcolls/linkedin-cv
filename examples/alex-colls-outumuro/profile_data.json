@@ -1,0 +1,558 @@
+{
+  "username": "alex-colls-outumuro",
+  "contact_info": {},
+  "name": "Alex Colls Outumuro",
+  "headline": "CTO @ Nexow Inc.",
+  "location": "Barcelona, Catalonia, Spain",
+  "profile_picture_url": "https://media.licdn.com/dms/image/v2/D4D03AQH0er6KpVH_xA/profile-displayphoto-crop_800_800/B4DZwLyD5eGYAM-/0/1769724201671?e=1798675200&v=beta&t=OMfUBdW5xZj7uBLE3_aL6eUecXkTzjjZ4-M2P0Q_4jo",
+  "about": "Software engineer, systems architect, and CTO. After a decade in quantitative finance, I now lead engineering at the intersection of high-performance systems, AI, and Web3. Obsessed with correctness, latency, and shipping things that hold up under real load, from trading engines to distributed AI infrastructure.",
+  "stats": {
+    "connections": "500+"
+  },
+  "experience": [
+    {
+      "title": "CTO",
+      "company": "Aurea · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Aug 2026 - Present · 5 mos",
+      "location": "Barcelona, Catalonia, Spain · Hybrid",
+      "description": "Strava for gamers.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQG1ycd_K462ig/company-logo_100_100/B4EaFd.nE_JQAQ-/0/1792578056739?e=1798675200&v=beta&t=q693mX2paOr9rRPgY3xcf0Il-dcar_sdcD3zOSvFY7k"
+    },
+    {
+      "title": "CTO",
+      "company": "nexow.ai · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Jan 2026 - Present · 1 yr",
+      "location": "United States · Remote",
+      "description": "✨ Build anything. Watch everything. In seconds, not weeks.\n\nhttps://nexow.ai",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQG1fIIENIJ9vQ/company-logo_100_100/B4EZ.d8gWTJIAI-/0/1785061312303/nexow_ai_logo?e=1798675200&v=beta&t=f0dQVBDrf_9p8JV-sxTHb2GaWIACMl1_E8DzdHKfJlE"
+    },
+    {
+      "title": "CTO",
+      "company": "kwami · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Oct 2025 - Present · 1 yr 3 mos",
+      "location": "United States · Remote",
+      "description": "OS 3D AI companion platform: real-time avatars, low-latency voice, and on-chain identity.\n· Framework-agnostic TypeScript library for audio-reactive   3D avatars (Three.js/WebGL)\n· Rust/Axum backend with Qdrant vector memory and   PostgreSQL persistence ·\nLiveKit voice pipeline with interruptible turn-taking\n· Solana minting, DAO governance, and NFT marketplace",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQEIcgaut4xAXg/company-logo_100_100/B4DZnKRAq7JIAQ-/0/1760035081596/quami_ai_logo?e=1798675200&v=beta&t=7dZucj6hLUYJ3NdzatkoAYfabsgpMvQg7M9mJTUoDRs"
+    },
+    {
+      "title": "CTO",
+      "company": "Oriane · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Mar 2025 - Feb 2026 · 1 yr",
+      "location": "United States · Remote",
+      "description": "✨ At Oriane, we’re solving a challenge: brands and creators invest heavily in content, yet have zero visibility into how far it actually spreads. Using AI, Oriane tracks content reuse and engagement across platforms, starting with Instagram Reels and expanding to TikTok, YouTube Shorts, and beyond, helping creators and brands unlock their true reach and hidden virality.\n\n🔥 AWS, GCP and NVIDIA official partners.\n\n⚒️ I have designed and built (in record time) a large-scale AI video search and processing ecosystem:\n\n1. Distributed video ETL pipeline on Kubernetes for frame extraction by scene, embedding generation, and storage in Qdrant.\n\n2. Rotative IP acquisition pipeline service for collecting and ingesting social media videos at scale.\n\n3. Back-office admin panel (admin.oriane.xyz) for dataset and system management.\n\n4. Nuxt full-stack app (app.oriane.xyz) enabling multimodal vector search using text, image, audio, or video inputs.\n\n5. Scalable infrastructure optimized to handle millions of videos per day with cost efficiency.\n\n6. Deep vision AI model for fine video re-clipping across platforms like Instagram, TikTok, and more.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQHXlUBxZz6ARQ/company-logo_100_100/B4EZk39AZXGYAQ-/0/1757580363729/orianexyz_logo?e=1798675200&v=beta&t=76diuP08F1P9BxNYidZawP-FMtHzy1IX1ds3lEB52Hs"
+    },
+    {
+      "title": "Architect & DevOps",
+      "company": "Oriane · Contract",
+      "employment_type": "Contract",
+      "duration": "Oct 2024 - Mar 2025 · 6 mos",
+      "location": "United States · Remote",
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQHXlUBxZz6ARQ/company-logo_100_100/B4EZk39AZXGYAQ-/0/1757580363729/orianexyz_logo?e=1798675200&v=beta&t=76diuP08F1P9BxNYidZawP-FMtHzy1IX1ds3lEB52Hs"
+    },
+    {
+      "title": "Software Architect",
+      "company": "INNOCV Solutions · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Jun 2024 - Mar 2025 · 10 mos",
+      "location": "Greater Madrid Metropolitan Area · Remote",
+      "description": "⚒️ Software Architect with experience leading and delivering end-to-end solutions across diverse industries. Projects include:\n\n- ERP System (Spanish Government) – front and back end development with .NET.\n\n- Formulary Builder – built with Nuxt for dynamic data collection.\n\n- Video Streaming Platform – scalable architecture for media delivery.\n\n- AI Document Solutions – image recognition and classification for enterprise workflows.\n\n- Energy Enterprise Dashboard – real-time analytics and visualization for business operations.\n\n- LLM Analysis Web App – leveraging large language models for data insights.\n\n- Movie Catalog (ICAA Spain) – digital catalog and search system for spanish cinema.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZQyoKjtr0EQ/company-logo_100_100/B4DZyud2ErG8AQ-/0/1772453585866/innocv_solutions_logo?e=1798675200&v=beta&t=CW21cHHT78GpzXTFHjvMOJ6ZcXkqJqd4RfbgWdM9UAc"
+    },
+    {
+      "title": "Senior Dev",
+      "company": "INNOCV Solutions · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Oct 2023 - Jun 2024 · 9 mos",
+      "location": "Greater Madrid Metropolitan Area · Remote",
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZQyoKjtr0EQ/company-logo_100_100/B4DZyud2ErG8AQ-/0/1772453585866/innocv_solutions_logo?e=1798675200&v=beta&t=CW21cHHT78GpzXTFHjvMOJ6ZcXkqJqd4RfbgWdM9UAc"
+    },
+    {
+      "title": "Web3 Dev Lead",
+      "company": "Games for a living (GFAL) · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Apr 2023 - Oct 2023 · 7 mos",
+      "location": "Barcelona, Catalonia, Spain · Hybrid",
+      "description": "Games for a living (G4AL) is revolutionizing the web3 gaming industry with an innovative approach that resolves the current business model issues related with onboarding web2 users into web3 easily.\n\n⚒️ Led a team of 4 developers at GFAL to design and build an NFT marketplace on BNB Chain, enabling mobile and web games to trade in-game NFT assets and integrate token-based rewards. Oversaw architecture, smart contracts, and frontend/backend delivery.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQEXfN2F7QFYgg/company-logo_100_100/B4EZ84FukdIwAM-/0/1783352453625/gamesforaliving_logo?e=1798675200&v=beta&t=Yc_7IxlBm1Czy-emn22UvjwosnkisUBUMLb3C3eTVcU"
+    },
+    {
+      "title": "Solana & Mobile Dev",
+      "company": "Beenzer dApp · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Jan 2023 - Apr 2023 · 4 mos",
+      "location": "Geneva, Switzerland · Remote",
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQGaY0aCH1X3cw/company-logo_100_100/company-logo_100_100/0/1676053525329?e=1798675200&v=beta&t=O4UpxmPapcKbuUK0sK5QDm8BVab59fMtBBEXuc2WL6E"
+    },
+    {
+      "title": "Backend Dev",
+      "company": "Beenzer dApp · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Jul 2022 - Jan 2023 · 7 mos",
+      "location": "Geneva, Switzerland · Remote",
+      "description": "Beenzer dApp is the first mobile application for iOS & Android built in the Solana blockchain. It combines the features of social media platforms like Instagram and TikTok with the benefits of non-fungible tokens (NFTs). By minting each post, users have the ownership of their content and can choose to print, burn, transfer, sell, or hold.\n\nWith Beenzer, users can take photos or videos with their phone and turn them into one-of-a-kind NFTs that they can keep, share, or even sell to their fans. This gives users complete control over their own content and allows them to monetize their creations in ways that were previously impossible.\n\nUnlike traditional social media platforms, Beenzer puts the power back in the hands of the users, rather than big centralized tech companies.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQGaY0aCH1X3cw/company-logo_100_100/company-logo_100_100/0/1676053525329?e=1798675200&v=beta&t=O4UpxmPapcKbuUK0sK5QDm8BVab59fMtBBEXuc2WL6E"
+    },
+    {
+      "title": "Open Source Contributor · Solana Ecosystem",
+      "company": "Solana Labs · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Jun 2021 - Nov 2022 · 1 yr 6 mos",
+      "location": "Remote",
+      "description": "Contributed to Solana open-source projects: SPL token tooling, wallet adapters, and on-chain programs (Rust/Anchor).",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQEgKiWv2IQ4DA/company-logo_100_100/company-logo_100_100/0/1641233776284/solanalabs_logo?e=1798675200&v=beta&t=uK152AUyJUmLoXWTgGQnQSypSBJ8Lt9aVQkzMr3xI7w"
+    },
+    {
+      "title": "Blockchain Consultant",
+      "company": "Sion Foundation · Contract",
+      "employment_type": "Contract",
+      "duration": "Jan 2021 - Jun 2021 · 6 mos",
+      "location": "Central African Republic · Remote",
+      "description": "Consulted for the Central African Republic government on a national digital-economy strategy: blockchain-based financial accounting, governance, and a multi-platform citizen application. Project was not deployed due to\ninfrastructure constraints.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQFOJHt4cBZqUg/company-logo_100_100/company-logo_100_100/0/1682186783329?e=1798675200&v=beta&t=rJbIITCqNoM06R8bpqGCIfwryFKp9ZJxgd08huEx8yk"
+    },
+    {
+      "title": "CEO",
+      "company": "Nexow Systems · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Sep 2016 - Sep 2020 · 4 yrs 1 mo",
+      "location": "Barcelona, Catalonia, Spain",
+      "description": "Nexow Systems is a data-driven private investment fintech, specialized in multi-asset class quantitative trading, HFT (low-latency) and market making algorithms.\n\nOver 5 years, I managed a team formed by docens of traders and quants, including mathematicians, physicists, data scientists and software engineers.\n\nWe traded, from 2015 to 2020, most volatiles financial markets: FX, Commodities, Equity, Bonds and Digital Assets, with Futures, Options, CFDs, Swaps, and Spot contracts through over 40 liquidity venues.\n\nAs a Propetary Trading Firm we did not manage clients. Our goal was to maintain firm's independence by developing neutral-market strategies with avant-garde technology applied to most liquid electronic markets worldwide, 24/7.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQFWAdJVEGjpiA/company-logo_100_100/company-logo_100_100/0/1675153274293?e=1798675200&v=beta&t=hhHCEk1N62yBAqzL6BMIu8rWTums55T6fcXtnVKyFTQ"
+    },
+    {
+      "title": "Quant Lead",
+      "company": "Nexow Systems · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Mar 2015 - Sep 2016 · 1 yr 7 mos",
+      "location": "On-site",
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQFWAdJVEGjpiA/company-logo_100_100/company-logo_100_100/0/1675153274293?e=1798675200&v=beta&t=hhHCEk1N62yBAqzL6BMIu8rWTums55T6fcXtnVKyFTQ"
+    },
+    {
+      "title": "Multi-Asset Quant",
+      "company": "Quantium Rock · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Oct 2014 - Jun 2020 · 5 yrs 9 mos",
+      "location": "Barcelona, Catalonia, Spain · Hybrid",
+      "description": "Quantium Rock was a private hedge fund that leveraged quantitative research, machine learning, and applied mathematics to deliver outstanding performance across multi-market and multi-strategy portfolios.\n\nWith a strong emphasis on automation, risk management and optimal asset allocation, using cutting-edge technology and deep market learning models to build, train, validate and deploy non-lineal trading systems that outpermonce traditional management benchmarks.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C560BAQGyLwBkCIAEgA/company-logo_100_100/company-logo_100_100/0/1630603260068/quantium_rock_sl_logo?e=1798675200&v=beta&t=wFmxE9dNjqSKXxx2taYHyymSLEc02xmGHxHvMGrg8wI"
+    },
+    {
+      "title": "FX Quant",
+      "company": "Ethika Global Consulting · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Oct 2014 - Jun 2015 · 9 mos",
+      "location": "Barcelona, Catalonia, Spain · On-site",
+      "description": "Ethika Global Group was a money manager firm that traded FX on professional client’s accounts (MAMs & PAMs). I was a quantitative researcher & trading systems developer.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQH1H_HjR9vrGQ/company-logo_100_100/company-logo_100_100/0/1675153636325?e=1798675200&v=beta&t=Dg0tF7ngGq2KSEkOMPQeKmByV0rJ2WAj_cZ524yI88w"
+    },
+    {
+      "title": "Junior Quant",
+      "company": "RBL Asesores · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Sep 2013 - Sep 2014 · 1 yr 1 mo",
+      "location": "Barcelona, Catalonia, Spain · On-site",
+      "description": "RBL is a multi-family office (EAFI) advicing professional and corporate client’s portfolios, with an investment policy based on wealth diversification and quantitative asset management.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C560BAQFp_acgGDJg6Q/company-logo_100_100/company-logo_100_100/0/1630652239013/rbl_asesores_multi_family_office_logo?e=1798675200&v=beta&t=SiuIg5bpA0kVBrdh0pZ-oMw5b-zZBkMoBEru4Nd29uA"
+    },
+    {
+      "title": "Financial Advisor",
+      "company": "GVC Gaesco · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Mar 2013 - Aug 2013 · 6 mos",
+      "location": "Barcelona, Catalonia, Spain · Hybrid",
+      "description": "GVC Gaesco is an Asset Management firm. I managed my own client’s portfolio.\n\nhttps://gvcgaesco.es/",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C560BAQEwX-CKd42C1A/company-logo_100_100/company-logo_100_100/0/1631347504461?e=1798675200&v=beta&t=UZwPp8s1TjleUaCdM4oZDQcBwPi-Hr7w0hii0h8Ara4"
+    },
+    {
+      "title": "Futures & FX Broker",
+      "company": "TeleTrade Russia · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Sep 2012 - Apr 2013 · 8 mos",
+      "location": "Barcelona, Catalonia, Spain · On-site",
+      "description": "Teletrade is an International FX and Derivatives Brokerage firm. I was a broker ccquiring new clients, educating and helping to trade their trading accounts.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/C560BAQGC_-ndFy4HoQ/company-logo_100_100/company-logo_100_100/0/1631362001009?e=1798675200&v=beta&t=aDHZaAbsP-_GKhYVOZyglJhrbbnjbCVHdeLWyHerxA8"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitat Politècnica de Catalunya",
+      "degree": "Master of Engineering - MEng",
+      "field": "Cybersecurity",
+      "duration": "2023 – 2025",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQEtJ44CBVOFuA/company-logo_100_100/B4EZ1njDtTGoAY-/0/1775558737121/universitat_politecnica_de_catalunya_logo?e=1798675200&v=beta&t=56C0t9aRzRiMnIeQkXzs6KWAFc2hYLmAXZwSGYjAR8U"
+    },
+    {
+      "institution": "Codeworks",
+      "degree": "Software Engineer",
+      "field": "Computer Science",
+      "duration": "2022 – 2022",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQEeqwOfBzgWmg/company-logo_100_100/company-logo_100_100/0/1707845371229/codeworks_logo?e=1798675200&v=beta&t=j5Kjufowdu7xlwaUf7e4k-cK89mQKI71LqJ7nQV2C7o"
+    },
+    {
+      "institution": "Le Wagon",
+      "degree": "Data Science",
+      "field": "Artificial Intelligence",
+      "duration": "2021 – 2021",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4E0BAQEMcw7g_5Et_A/company-logo_100_100/company-logo_100_100/0/1654683279384/le_wagon_logo?e=1798675200&v=beta&t=iO6xtP_9iQ23WTDtkHkRj1EA1YWMaU3einIS2ADlgZQ"
+    },
+    {
+      "institution": "IEF - Institut d'Estudis Financers",
+      "degree": "Macroeconomics",
+      "field": null,
+      "duration": "2013 – 2013",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQE13QTnI4CYPA/company-logo_100_100/company-logo_100_100/0/1696840847239/ief_institut_estudis_financers_logo?e=1798675200&v=beta&t=-cbbuG8QYtCElGniSSLYss0Dbk45dTW58fFa70m3RK0"
+    },
+    {
+      "institution": "CFTE - Centre for Finance, Technology and Entrepreneurship",
+      "degree": "Financial Techical Analyst",
+      "field": null,
+      "duration": "2012 – 2012",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/C510BAQE-Dm82sOlK3Q/company-logo_100_100/company-logo_100_100/0/1630610151637/cfte_edu_logo?e=1798675200&v=beta&t=Y-Cp_6q4vCpbircnmgspPIsArvm2hoWA5Tdq9Q-tA1s"
+    },
+    {
+      "institution": "SAE Institute",
+      "degree": "Audio Engineer",
+      "field": "Audio Engineering",
+      "duration": "2010 – 2011",
+      "grade": null,
+      "description": null,
+      "logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQHG09K1bHjz3A/company-logo_100_100/company-logo_100_100/0/1672934224361/sae_institute_logo?e=1798675200&v=beta&t=wx4UbvmYYVCO5dGuOFk2jZphWILl3gvbCSjqF8LJszs"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Financial Markets",
+      "endorsements": 0
+    },
+    {
+      "name": "Rust (Programming Language)",
+      "endorsements": 17
+    },
+    {
+      "name": "Cloud Computing",
+      "endorsements": 0
+    },
+    {
+      "name": "Kubernetes",
+      "endorsements": 0
+    },
+    {
+      "name": "Docker",
+      "endorsements": 0
+    },
+    {
+      "name": "Qdrant",
+      "endorsements": 0
+    },
+    {
+      "name": "Software Development (Server & Client side)",
+      "endorsements": 12
+    },
+    {
+      "name": "ONNX Runtime",
+      "endorsements": 0
+    },
+    {
+      "name": "Bun Runtime",
+      "endorsements": 0
+    },
+    {
+      "name": "C (Programming Language)",
+      "endorsements": 11
+    },
+    {
+      "name": "C++ (Programming Language)",
+      "endorsements": 9
+    },
+    {
+      "name": "Go (Programming Language)",
+      "endorsements": 0
+    },
+    {
+      "name": "TypeScript (Programming Language)",
+      "endorsements": 16
+    },
+    {
+      "name": "Graphics Processing Unit (GPU)",
+      "endorsements": 0
+    },
+    {
+      "name": "Python (Programming Language)",
+      "endorsements": 0
+    },
+    {
+      "name": "Julia (Programming Language)",
+      "endorsements": 6
+    },
+    {
+      "name": "R (Programming Language)",
+      "endorsements": 8
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "endorsements": 11
+    },
+    {
+      "name": "IT Consulting",
+      "endorsements": 0
+    },
+    {
+      "name": "NodeJs (node-ts)",
+      "endorsements": 12
+    },
+    {
+      "name": "Google Cloud Platform (GCP)",
+      "endorsements": 0
+    },
+    {
+      "name": "Microsoft Azure",
+      "endorsements": 0
+    },
+    {
+      "name": "React Native",
+      "endorsements": 0
+    },
+    {
+      "name": "Nuxt & NextJs",
+      "endorsements": 0
+    },
+    {
+      "name": "Vue & React",
+      "endorsements": 0
+    },
+    {
+      "name": "Data Science",
+      "endorsements": 0
+    },
+    {
+      "name": "Deep Learning",
+      "endorsements": 11
+    },
+    {
+      "name": "Machine Learning",
+      "endorsements": 0
+    },
+    {
+      "name": "PostgreSQL",
+      "endorsements": 0
+    },
+    {
+      "name": "MySQL",
+      "endorsements": 9
+    },
+    {
+      "name": "MongoDB",
+      "endorsements": 7
+    },
+    {
+      "name": "Software Architecture",
+      "endorsements": 0
+    },
+    {
+      "name": "Platform Architecture",
+      "endorsements": 0
+    },
+    {
+      "name": "WebSocket",
+      "endorsements": 0
+    },
+    {
+      "name": "J2EE Web Services",
+      "endorsements": 0
+    },
+    {
+      "name": "Web3",
+      "endorsements": 9
+    },
+    {
+      "name": "Decentralized Applications (DApps)",
+      "endorsements": 8
+    },
+    {
+      "name": "Decentralized Finance (DeFi)",
+      "endorsements": 7
+    },
+    {
+      "name": "Decentralized Autonomous Organizations (DAO)",
+      "endorsements": 6
+    },
+    {
+      "name": "Non-Fungible Tokens (NFTs)",
+      "endorsements": 4
+    },
+    {
+      "name": "Smart Contracts",
+      "endorsements": 4
+    },
+    {
+      "name": "Solana Blockchain (Rust)",
+      "endorsements": 4
+    },
+    {
+      "name": "EOSio Blockchain (C++)",
+      "endorsements": 2
+    },
+    {
+      "name": "Ethereum Blockchain (Solidity)",
+      "endorsements": 3
+    },
+    {
+      "name": "Polygon Blockchain (Solidity)",
+      "endorsements": 2
+    },
+    {
+      "name": "Fixed Income",
+      "endorsements": 2
+    },
+    {
+      "name": "Derivatives",
+      "endorsements": 1
+    },
+    {
+      "name": "Hedge Funds",
+      "endorsements": 1
+    },
+    {
+      "name": "Quantitative Analysis",
+      "endorsements": 2
+    },
+    {
+      "name": "Technical Analysis",
+      "endorsements": 2
+    },
+    {
+      "name": "Fundamental Analysis",
+      "endorsements": 1
+    },
+    {
+      "name": "Macroeconomic Analysis",
+      "endorsements": 1
+    },
+    {
+      "name": "Inter-Markets Analysis",
+      "endorsements": 1
+    },
+    {
+      "name": "Foreign Exchange (FX) Trading",
+      "endorsements": 1
+    },
+    {
+      "name": "Equity Trading",
+      "endorsements": 0
+    },
+    {
+      "name": "Options Trading",
+      "endorsements": 0
+    },
+    {
+      "name": "Algorithmic Trading",
+      "endorsements": 1
+    },
+    {
+      "name": "High-Frequency Trading",
+      "endorsements": 1
+    },
+    {
+      "name": "Market Making",
+      "endorsements": 1
+    },
+    {
+      "name": "Bloomberg Terminal",
+      "endorsements": 1
+    },
+    {
+      "name": "Stocks & ETFs",
+      "endorsements": 1
+    },
+    {
+      "name": "Spot FX, Swaps & Forwards",
+      "endorsements": 1
+    },
+    {
+      "name": "Options, Futurs & CFDs",
+      "endorsements": 1
+    },
+    {
+      "name": "Bitcoin",
+      "endorsements": 2
+    },
+    {
+      "name": "Blockchain",
+      "endorsements": 2
+    },
+    {
+      "name": "Cryptocurrency",
+      "endorsements": 3
+    },
+    {
+      "name": "Metaverse",
+      "endorsements": 3
+    }
+  ],
+  "languages": [
+    {
+      "name": "Catalan",
+      "proficiency": "Native or bilingual proficiency"
+    },
+    {
+      "name": "English",
+      "proficiency": "Full professional proficiency"
+    },
+    {
+      "name": "Galician",
+      "proficiency": "Native or bilingual proficiency"
+    },
+    {
+      "name": "Portuguese",
+      "proficiency": "Limited working proficiency"
+    },
+    {
+      "name": "Spanish",
+      "proficiency": "Native or bilingual proficiency"
+    }
+  ],
+  "certifications": [],
+  "projects": [],
+  "volunteer": [],
+  "publications": [],
+  "honors": [],
+  "courses": [],
+  "sections": [
+    "name",
+    "headline",
+    "location",
+    "profile_picture_url",
+    "about",
+    "stats",
+    "experience",
+    "education",
+    "skills",
+    "languages"
+  ],
+  "_metadata": {
+    "extracted_at": "2026-12-14T11:58:12.980702",
+    "parsed_at": "2026-12-14T11:59:10.404675",
+    "profile_url": "https://www.linkedin.com/in/alex-colls-outumuro",
+    "username": "alex-colls-outumuro"
+  },
+  "linkedin_url": "https://www.linkedin.com/in/alex-colls-outumuro"
+}
