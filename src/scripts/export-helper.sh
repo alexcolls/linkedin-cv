@@ -50,7 +50,7 @@ echo -e "     ${BLUE}$PROJECT_ROOT/linkedin-profile.html${NC}"
 echo ""
 echo -e "${DIM}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
-read -p "$(echo -e ${CYAN}Press ENTER when you've saved the HTML file \(or Ctrl+C to cancel\)...${NC})" 
+read -p "$(echo -e "${CYAN}Press ENTER when you've saved the HTML file (or Ctrl+C to cancel)...${NC}")" 
 echo ""
 
 # Check if file exists
