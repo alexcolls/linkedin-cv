@@ -61,6 +61,23 @@ CONTACT_FIELDS = (
     ("github", "GitHub", "https://github.com/"),
 )
 
+# The words themes print, each replaceable through a profile's "labels" to write a
+# CV in another language (its "lang" goes on <html>). Every theme keeps its own
+# English wording, e.g. "Professional Experience", for the labels left out.
+LABEL_KEYS = (
+    *SECTIONS,
+    "github_projects",
+    "contact",
+    *(key for key, _, _ in CONTACT_FIELDS),  # the contact labels, e.g. "Email"
+    "job_skills",  # before a role's skills
+    "grade",
+    "activities",
+    "credential_id",
+    "verification",
+    "qr",  # caption under a QR code; %s becomes the site, e.g. "LinkedIn"
+    "cv",  # in the document title
+)
+
 
 def blank_none(value: Any) -> Any:
     """Print a missing value as nothing, never as "None"."""
@@ -208,12 +225,24 @@ def build_context(profile_data: Dict[str, Any], options: CVOptions) -> Dict[str,
     ctx = dict(profile_data)
     ctx.update({k: v for k, v in options.profile.items() if v})
 
+    labels = {k: v for k, v in (ctx.get("labels") or {}).items() if v}
+    unknown = set(labels) - set(LABEL_KEYS)
+    if unknown:
+        raise ValueError(
+            f"Unknown label(s): {', '.join(sorted(unknown))}. Choose from: {', '.join(LABEL_KEYS)}"
+        )
+    ctx["labels"] = labels
+    ctx["label"] = labels.get  # label(key, the theme's own wording)
+
     contact = dict(ctx.get("contact_info") or {})
     contact.update({k: v for k, v in options.contact.items() if v})
     if not contact.get("linkedin") and ctx.get("linkedin_url"):
         contact["linkedin"] = ctx["linkedin_url"]
     ctx["contact_info"] = contact
-    ctx["contact_items"] = contact_items(contact, options.links)
+    ctx["contact_items"] = [
+        {**item, "label": labels.get(item["kind"], item["label"])}
+        for item in contact_items(contact, options.links)
+    ]
 
     for section in options.hide_sections:
         ctx[section] = None

@@ -1,10 +1,10 @@
 {% import "_partials/macros.html" as m with context %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name }} - Professional CV</title>
+    <title>{{ name }} - {{ label("cv", "Professional CV") }}</title>
     <style>
 {{ theme_css }}
     </style>
@@ -50,7 +50,7 @@
                 <!-- Contact Info -->
                 {% if contact_items %}
                 <section class="sidebar-section">
-                    <h2 class="sidebar-title">Contact</h2>
+                    <h2 class="sidebar-title">{{ label("contact", "Contact") }}</h2>
                     <div class="contact-items">
                         {% for item in contact_items %}
                         <div class="contact-item">{{ m.icon(item.kind) }}<a href="{{ item.href }}">{{ item.value }}</a></div>
@@ -62,7 +62,7 @@
                 <!-- Skills with Progress Bars -->
                 {% if skills and skills|length > 0 %}
                 <section class="sidebar-section">
-                    <h2 class="sidebar-title">Top Skills</h2>
+                    <h2 class="sidebar-title">{{ label("skills", "Top Skills") }}</h2>
                     <div class="skills-list">
                         {% for skill in skills[:30] %}
                         <div class="skill-item">
@@ -78,7 +78,7 @@
                 <!-- Languages -->
                 {% if languages and languages|length > 0 %}
                 <section class="sidebar-section">
-                    <h2 class="sidebar-title">Languages</h2>
+                    <h2 class="sidebar-title">{{ label("languages", "Languages") }}</h2>
                     <div class="languages-list">
                         {% for language in languages %}
                         <div class="language-item">
@@ -95,7 +95,7 @@
                 <!-- Certifications -->
                 {% if certifications and certifications|length > 0 %}
                 <section class="sidebar-section">
-                    <h2 class="sidebar-title">Certifications</h2>
+                    <h2 class="sidebar-title">{{ label("certifications", "Certifications") }}</h2>
                     <div class="cert-list">
                         {% for cert in certifications[:5] %}
                         <div class="cert-item">
@@ -116,7 +116,7 @@
                 <!-- About/Summary -->
                 {% if about %}
                 <section class="content-section">
-                    <h2 class="section-title">Professional Summary</h2>
+                    <h2 class="section-title">{{ label("about", "Professional Summary") }}</h2>
                     <p class="about-text">{{ about }}</p>
                 </section>
                 {% endif %}
@@ -124,7 +124,7 @@
                 <!-- Experience with Timeline -->
                 {% if experience and experience|length > 0 %}
                 <section class="content-section">
-                    <h2 class="section-title">Experience</h2>
+                    <h2 class="section-title">{{ label("experience", "Experience") }}</h2>
                     <div class="timeline">
                         {% for job in experience %}
                         <div class="timeline-item{{ ' long' if (job.description or '')|length > 300 else '' }}">
@@ -169,14 +169,14 @@
 
                 {% if tech_stack %}
                 <section class="content-section">
-                    <h2 class="section-title">Tech Stack</h2>
+                    <h2 class="section-title">{{ label("tech_stack", "Tech Stack") }}</h2>
                     {{ m.tech_stack_rows() }}
                 </section>
                 {% endif %}
 
                 {% if github_projects %}
                 <section class="content-section">
-                    <h2 class="section-title">Projects</h2>
+                    <h2 class="section-title">{{ label("github_projects", "Projects") }}</h2>
                     {{ m.github_project_rows() }}
                 </section>
                 {% endif %}
@@ -184,7 +184,7 @@
                 <!-- Education -->
                 {% if education and education|length > 0 %}
                 <section class="content-section">
-                    <h2 class="section-title">Education</h2>
+                    <h2 class="section-title">{{ label("education", "Education") }}</h2>
                     {% for edu in education %}
                     <div class="education-item">
                         <div class="edu-header">
@@ -218,7 +218,7 @@
                 <!-- Projects -->
                 {% if projects and projects|length > 0 %}
                 <section class="content-section">
-                    <h2 class="section-title">Projects</h2>
+                    <h2 class="section-title">{{ label("projects", "Projects") }}</h2>
                     {% for project in projects %}
                     <div class="project-item">
                         <h3 class="project-name">{{ project.name }}</h3>
@@ -241,11 +241,12 @@
             {% for qr in qr_codes %}
             <div class="footer-content">
                 <div class="footer-text">
-                    <p class="footer-title">Scan to view my {{ qr.label }} profile</p>
+                    {% set caption = label("qr", "Scan to view my %s profile").replace("%s", qr.label) %}
+                    <p class="footer-title">{{ caption }}</p>
                     <p class="footer-url">{{ qr.url }}</p>
                 </div>
                 <div class="qr-code-container">
-                    <img src="{{ qr.image }}" alt="{{ qr.label }} QR code" class="qr-code" />
+                    <img src="{{ qr.image }}" alt="{{ caption }}" class="qr-code" />
                 </div>
             </div>
             {% endfor %}

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name or "Curriculum Vitae" }} – CV</title>
+    <title>{{ name ~ " – " if name }}{{ label("cv", "CV") }}</title>
     <style>
 {{ theme_css }}
     </style>

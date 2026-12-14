@@ -1,10 +1,10 @@
 {% import "_partials/macros.html" as m with context %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name }} - Creative CV</title>
+    <title>{{ name }} - {{ label("cv", "Creative CV") }}</title>
     <style>
 {{ theme_css }}
     </style>
@@ -47,7 +47,7 @@
                 <!-- Contact -->
                 {% if contact_items %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Contact</h2>
+                    <h2 class="card-title">{{ label("contact", "Contact") }}</h2>
                     <div class="contact-list">
                         {% for item in contact_items %}
                         <div class="contact-line"><a href="{{ item.href }}">{{ item.value }}</a></div>
@@ -59,7 +59,7 @@
                 <!-- Top Skills as Badges -->
                 {% if skills and skills|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Top Skills</h2>
+                    <h2 class="card-title">{{ label("skills", "Top Skills") }}</h2>
                     <div class="skill-badges">
                         {% for skill in skills[:30] %}
                         <span class="skill-badge">{{ skill.name }}</span>
@@ -71,7 +71,7 @@
                 <!-- Languages -->
                 {% if languages and languages|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Languages</h2>
+                    <h2 class="card-title">{{ label("languages", "Languages") }}</h2>
                     <div class="lang-list">
                         {% for language in languages %}
                         <div class="lang-item">
@@ -92,7 +92,7 @@
                 <!-- Certifications -->
                 {% if certifications and certifications|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Certifications</h2>
+                    <h2 class="card-title">{{ label("certifications", "Certifications") }}</h2>
                     {% for cert in certifications[:4] %}
                     <div class="cert-item">
                         <div class="cert-name">{{ cert.name }}</div>
@@ -108,7 +108,7 @@
                 <!-- Projects -->
                 {% if projects and projects|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Projects</h2>
+                    <h2 class="card-title">{{ label("projects", "Projects") }}</h2>
                     {% for project in projects[:3] %}
                     <div class="project-item">
                         <div class="project-name">{{ project.name }}</div>
@@ -123,7 +123,7 @@
                 <!-- Volunteer -->
                 {% if volunteer and volunteer|length > 0 %}
                 <section class="sidebar-card">
-                    <h2 class="card-title">Volunteer</h2>
+                    <h2 class="card-title">{{ label("volunteer", "Volunteer") }}</h2>
                     {% for vol in volunteer[:2] %}
                     <div class="vol-item">
                         <div class="vol-role">{{ vol.role }}</div>
@@ -140,7 +140,7 @@
                 {% if about %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">About Me</h2>
+                        <h2 class="section-title">{{ label("about", "About Me") }}</h2>
                         <div class="title-decoration"></div>
                     </div>
                     <p class="about-text">{{ about }}</p>
@@ -151,7 +151,7 @@
                 {% if experience and experience|length > 0 %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">Work Experience</h2>
+                        <h2 class="section-title">{{ label("experience", "Work Experience") }}</h2>
                         <div class="title-decoration"></div>
                     </div>
                     <div class="experience-grid">
@@ -189,7 +189,7 @@
                 {% if tech_stack %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">Tech Stack</h2>
+                        <h2 class="section-title">{{ label("tech_stack", "Tech Stack") }}</h2>
                         <div class="title-decoration"></div>
                     </div>
                     {{ m.tech_stack_rows() }}
@@ -199,7 +199,7 @@
                 {% if github_projects %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">Projects</h2>
+                        <h2 class="section-title">{{ label("github_projects", "Projects") }}</h2>
                         <div class="title-decoration"></div>
                     </div>
                     {{ m.github_project_rows() }}
@@ -210,7 +210,7 @@
                 {% if education and education|length > 0 %}
                 <section class="content-card">
                     <div class="card-header">
-                        <h2 class="section-title">Education</h2>
+                        <h2 class="section-title">{{ label("education", "Education") }}</h2>
                         <div class="title-decoration"></div>
                     </div>
                     {% for edu in education %}
@@ -248,11 +248,12 @@
             {% for qr in qr_codes %}
             <div class="footer-content">
                 <div class="footer-text">
-                    <p class="footer-title">Connect on {{ qr.label }}</p>
+                    {% set caption = label("qr", "Connect on %s").replace("%s", qr.label) %}
+                    <p class="footer-title">{{ caption }}</p>
                     <p class="footer-url">{{ qr.url }}</p>
                 </div>
                 <div class="qr-code-wrapper">
-                    <img src="{{ qr.image }}" alt="{{ qr.label }} QR code" class="qr-code" />
+                    <img src="{{ qr.image }}" alt="{{ caption }}" class="qr-code" />
                 </div>
             </div>
             {% endfor %}
