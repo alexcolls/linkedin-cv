@@ -12,15 +12,6 @@
   "experience": [
     {
       "title": "CTO",
-      "company": "Aurea · Full-time",
-      "employment_type": "Full-time",
-      "duration": "Aug 2026 - Present · 5 mos",
-      "location": "Barcelona, Catalonia, Spain · Hybrid",
-      "description": "Strava for gamers.",
-      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQG1ycd_K462ig/company-logo_100_100/B4EaFd.nE_JQAQ-/0/1792578056739?e=1798675200&v=beta&t=q693mX2paOr9rRPgY3xcf0Il-dcar_sdcD3zOSvFY7k"
-    },
-    {
-      "title": "CTO",
       "company": "nexow.ai · Full-time",
       "employment_type": "Full-time",
       "duration": "Jan 2026 - Present · 1 yr",
@@ -30,12 +21,21 @@
     },
     {
       "title": "CTO",
-      "company": "kwami · Full-time",
-      "employment_type": "Full-time",
+      "company": "kwami · Part-time",
+      "employment_type": "Part-time",
       "duration": "Oct 2025 - Present · 1 yr 3 mos",
       "location": "United States · Remote",
       "description": "OS 3D AI companion platform: real-time avatars, low-latency voice, and on-chain identity.\n· Framework-agnostic TypeScript library for audio-reactive   3D avatars (Three.js/WebGL)\n· Rust/Axum backend with Qdrant vector memory and   PostgreSQL persistence ·\nLiveKit voice pipeline with interruptible turn-taking\n· Solana minting, DAO governance, and NFT marketplace",
       "logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQEIcgaut4xAXg/company-logo_100_100/B4DZnKRAq7JIAQ-/0/1760035081596/quami_ai_logo?e=1798675200&v=beta&t=7dZucj6hLUYJ3NdzatkoAYfabsgpMvQg7M9mJTUoDRs"
+    },
+    {
+      "title": "CTO",
+      "company": "Aurea · Full-time",
+      "employment_type": "Full-time",
+      "duration": "Aug 2026 - Dec 2026 · 5 mos",
+      "location": "Barcelona, Catalonia, Spain · Hybrid",
+      "description": "Strava for gamers.",
+      "logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQG1ycd_K462ig/company-logo_100_100/B4EaFd.nE_JQAQ-/0/1792578056739?e=1798675200&v=beta&t=q693mX2paOr9rRPgY3xcf0Il-dcar_sdcD3zOSvFY7k"
     },
     {
       "title": "CTO",
@@ -549,8 +549,8 @@
     "languages"
   ],
   "_metadata": {
-    "extracted_at": "2026-12-14T11:58:12.980702",
-    "parsed_at": "2026-12-14T11:59:10.404675",
+    "extracted_at": "2026-12-14T14:37:00.482020",
+    "parsed_at": "2026-12-14T14:37:09.217986",
     "profile_url": "https://www.linkedin.com/in/alex-colls-outumuro",
     "username": "alex-colls-outumuro"
   },
