@@ -47,9 +47,8 @@ class Config:
             if env_path.exists():
                 load_dotenv(env_path)
         else:
-            # Try to find .env in project root
-            project_root = Path(__file__).parent.parent
-            env_path = project_root / ".env"
+            # .env in the working directory, where the CLI also reads PROFILE_URL from
+            env_path = Path.cwd() / ".env"
             if env_path.exists():
                 load_dotenv(env_path)
 

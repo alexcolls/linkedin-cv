@@ -87,9 +87,8 @@ def main():
 
     print(f"✅ Found {len(cookies)} LinkedIn cookies")
 
-    # Save to session file in project .session/ directory
-    project_root = Path(__file__).parent.parent.parent
-    session_dir = project_root / ".session"
+    # Save to .session/ in the working directory, where the scraper looks for it
+    session_dir = Path.cwd() / ".session"
     session_dir.mkdir(exist_ok=True)
     session_file = session_dir / "linkedin_session.json"
     with open(session_file, "w") as f:

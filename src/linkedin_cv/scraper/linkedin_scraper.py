@@ -33,13 +33,12 @@ class LinkedInScraper:
         self.headless = headless
         self.debug = debug
         self.browser: Optional[Browser] = None
-        # Use .session/ directory in project root
         if session_file:
             self.session_file = session_file
         else:
-            # Get project root (parent of src directory)
-            project_root = Path(__file__).parent.parent.parent
-            session_dir = project_root / ".session"
+            # .session/ in the working directory, like ./output: the project root when
+            # run from the repo, by run.sh or by the installed wrapper.
+            session_dir = Path.cwd() / ".session"
             session_dir.mkdir(exist_ok=True)
             self.session_file = str(session_dir / "linkedin_session.json")
 

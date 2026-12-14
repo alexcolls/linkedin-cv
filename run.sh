@@ -29,9 +29,9 @@ show_menu() {
     clear
     
     # Display the ASCII banner from assets
-    if [ -f "$PROJECT_ROOT/src/assets/banner.txt" ]; then
+    if [ -f "$PROJECT_ROOT/src/linkedin_cv/assets/banner.txt" ]; then
         echo -e "${CYAN}${BOLD}"
-        cat "$PROJECT_ROOT/src/assets/banner.txt"
+        cat "$PROJECT_ROOT/src/linkedin_cv/assets/banner.txt"
         echo -e "${NC}"
     fi
     
