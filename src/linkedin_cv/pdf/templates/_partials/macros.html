@@ -39,7 +39,7 @@
 
 {% macro section(key, title) -%}
 <section class="section section-{{ key }}">
-    <h2 class="section-title"><span>{{ title }}</span></h2>
+    <h2 class="section-title"><span>{{ label(key, title) }}</span></h2>
     {{ caller() }}
 </section>
 {%- endmacro %}
@@ -130,7 +130,7 @@
 {% if certifications %}{% call section("certifications", title) %}
 <div class="entries">
 {% for c in certifications %}
-{{ entry(c.name, c.issuer, c.date, ("ID " ~ c.credential_id) if c.credential_id else None, url=c.url) }}
+{{ entry(c.name, c.issuer, c.date, (label("credential_id", "ID") ~ " " ~ c.credential_id) if c.credential_id else None, url=c.url) }}
 {% endfor %}
 </div>
 {% endcall %}{% endif %}
@@ -174,12 +174,13 @@
 {% endcall %}{% endif %}
 {%- endmacro %}
 
-{# caption takes the profile name, e.g. "LinkedIn" or "GitHub", through %s #}
+{# caption takes the profile name, e.g. "LinkedIn" or "GitHub", through %s; the "qr" label replaces it #}
 {% macro qr_block(caption="Scan for my %s profile") -%}
 {% for qr in qr_codes or [] %}
+{% set text = label("qr", caption).replace("%s", qr.label) %}
 <div class="qr-block">
-    <img class="qr-code" src="{{ qr.image }}" alt="QR code linking to the {{ qr.label }} profile">
-    <span class="qr-caption">{{ caption|format(qr.label) }}</span>
+    <img class="qr-code" src="{{ qr.image }}" alt="{{ text }}">
+    <span class="qr-caption">{{ text }}</span>
 </div>
 {% endfor %}
 {%- endmacro %}

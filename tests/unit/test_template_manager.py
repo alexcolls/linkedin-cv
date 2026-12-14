@@ -1,8 +1,12 @@
 """Theme discovery, options, context building and HTML rendering."""
 
+import re
+from html import unescape
+
 import pytest
 
 from linkedin_cv.pdf.template_manager import (
+    LABEL_KEYS,
     PALETTES,
     CVOptions,
     TemplateManager,
@@ -23,6 +27,40 @@ ALL_THEMES = {
     "modern",
     "terminal",
 }
+
+# Every section filled, with values no English word hides in; no optional extras
+EVERY_SECTION = {
+    "name": "N",
+    "headline": "H",
+    "location": "L",
+    "about": "A",
+    "contact_info": {
+        "email": "e@x.io",
+        "phone": "1",
+        "website": "x.io",
+        "linkedin": "in/x",
+        "github": "x",
+    },
+    "experience": [{"title": "T", "company": "C", "duration": "D", "skills": ["s"]}],
+    "education": [{"institution": "I", "degree": "B", "grade": "g", "activities": "a"}],
+    "skills": [{"name": "s"}],
+    "tech_stack": [{"category": "c", "skills": ["s"]}],
+    "github_projects": [{"category": "c", "projects": [{"name": "p", "url": "https://x.io"}]}],
+    "languages": [{"name": "l"}],
+    "certifications": [{"name": "c", "credential_id": "1", "url": "https://x.io"}],
+    "projects": [{"name": "p"}],
+    "volunteer": [{"role": "r"}],
+    "publications": [{"title": "t"}],
+    "honors": [{"title": "h"}],
+    "courses": [{"name": "k"}],
+    "qr_codes": [{"label": "LinkedIn", "url": "https://x.io", "image": "data:,"}],
+}
+
+
+def printed_text(html):
+    """The text a reader sees: no stylesheet, tags or attributes."""
+    html = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
+    return [unescape(t).strip() for t in re.findall(r">([^<]+)<", html) if t.strip()]
 
 
 class TestDiscovery:
@@ -186,6 +224,36 @@ class TestRender:
         html = TemplateManager().render_template(theme, {"name": "<script>alert(1)</script>"})
         assert "<script>alert(1)</script>" not in html
         assert "&lt;script&gt;" in html
+
+    @pytest.mark.parametrize("theme", sorted(ALL_THEMES))
+    def test_labels_replace_every_word_a_theme_prints(self, theme):
+        labels = {key: f"§{i}" for i, key in enumerate(LABEL_KEYS)}
+        profile = dict(EVERY_SECTION, labels=labels, lang="es")
+
+        html = TemplateManager().render_template(theme, profile)
+
+        assert '<html lang="es">' in html
+        english = re.compile(
+            r"About|Summary|Profile|Experience|Education|Skills|Expertise|Competencies"
+            r"|Stack|Projects|Languages|Certifications|Volunteer|Engagement|Publications"
+            r"|Honors|Courses|Contact|Scan|View|Connect|Grade|Activities|Verification"
+            r"|Email|Phone|Website|ID|CV"
+        )
+        leftovers = [t for t in printed_text(html) if english.search(t)]
+        assert not leftovers, f"{theme} prints English: {leftovers}"
+
+    @pytest.mark.parametrize("theme", sorted(ALL_THEMES))
+    def test_missing_values_print_nothing(self, theme):
+        html = TemplateManager().render_template(theme, EVERY_SECTION)
+
+        for text in printed_text(html):
+            assert "None" not in text, f"{theme}: {text!r}"
+            assert not text.startswith("•") and not text.endswith("•"), f"{theme}: {text!r}"
+            assert "{'" not in text, f"{theme}: {text!r}"
+
+    def test_unknown_labels_are_an_error(self):
+        with pytest.raises(ValueError, match="Unknown label"):
+            build_context({"labels": {"experiense": "Experiencia"}}, CVOptions())
 
     def test_icon_colour_follows_primary_override(self, sample_profile):
         tm = TemplateManager()

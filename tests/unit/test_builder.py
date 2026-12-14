@@ -35,11 +35,11 @@ async def test_github_qr_code_only_when_a_github_profile_is_given(tmp_path):
         return path.read_text()
 
     plain = await render()
-    assert "QR code linking to the LinkedIn profile" in plain
+    assert 'alt="Scan for my LinkedIn profile"' in plain
     assert "GitHub" not in plain
 
     dev = await render(options=CVOptions(contact={"github": "jo-dev"}))
-    assert "QR code linking to the GitHub profile" in dev
+    assert 'alt="Scan for my GitHub profile"' in dev
     assert "Scan for my GitHub profile" in dev
 
     off = await render(options=CVOptions(contact={"github": "jo-dev"}, qr_code=False))
