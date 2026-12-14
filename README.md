@@ -221,7 +221,7 @@ Rebuild them after changing a theme, then refresh the README gallery:
 
 ```bash
 uv run linkedin-cv --from-json examples/alex-colls-outumuro/profile_data.json \
-    --theme minimal --github alexcolls --email alexcollsoutumuro@gmail.com
+    --theme minimal --name "Alex Colls" --github alexcolls --email alexcollsoutumuro@gmail.com
 uv run python scripts/render_previews.py
 ```
 
