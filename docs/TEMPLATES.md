@@ -81,6 +81,7 @@ Template context, beyond the raw profile fields:
 | --------------- | --------------------------------------------------------------- |
 | `contact_items` | `[{kind, label, value, href}]`: email, phone, website, LinkedIn, GitHub, custom links |
 | `tech_stack`    | `[{category, skills}]` from the profile JSON or `--github-stack`; `m.tech_stack_section(title)` renders it |
+| `github_projects` | `[{category, projects: [{name, url, description}]}]` from `--github-projects`; `m.github_projects_section(title)` renders it |
 | `qr_codes`      | `[{label, url, image}]`: LinkedIn, plus GitHub when given; empty with `--no-qr-code` |
 | `job.logo`, `edu.logo` | Company / school logo as a data URI, or `None` (show initials instead) |
 | `photo_shape`   | `circle` / `rounded` / `square`, or `None` for the theme default |

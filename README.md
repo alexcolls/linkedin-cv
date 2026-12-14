@@ -44,6 +44,9 @@ to write a theme.
   the "Tech Stack" (or Skills/Tools) section of your GitHub profile README and adds
   one line per group: *Languages: Python · Go · Rust*. LinkedIn skills are often
   out of date; your README usually isn't.
+- **Projects from GitHub**: `--github-projects` adds the projects listed in your
+  README's tables (`| [name](url) | what it is |`), grouped by the heading above
+  each table, one line per project.
 - **Professional by default**: connection and endorsement counts, emoji and
   "Full-time" labels from LinkedIn are left out.
 - **Scrape or not**: log in once and scrape, parse a saved LinkedIn page, or
@@ -99,8 +102,8 @@ linkedin-cv you --json                    # → output/you/profile_data.json
 $EDITOR output/you/profile_data.json
 linkedin-cv --from-json output/you/profile_data.json --theme elegant
 
-# Developer CV: GitHub QR code and the tech stack from your GitHub profile README
-linkedin-cv you --github you --github-stack --theme terminal
+# Developer CV: GitHub QR code, plus the tech stack and projects from your GitHub profile README
+linkedin-cv you --github you --github-stack --github-projects --theme terminal
 
 # Brand colours
 linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
@@ -127,6 +130,7 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 | Identity | `--name` `--headline` `--location` `--summary` | Override profile text |
 | Contact | `--email` `--phone` `--website` `--github` `--linkedin` | Contact details (GitHub/LinkedIn accept a username or URL; `--github` also adds a GitHub QR code) |
 | | `--github-stack` | Add a Tech Stack section from the GitHub profile README (needs `--github`) |
+| | `--github-projects` | Add the projects listed in the GitHub profile README's tables (needs `--github`) |
 | | `--link LABEL=URL` | Extra links, repeatable |
 | Output | `-o, --output-dir` | Default `./output`; files go to `<dir>/<username>/` |
 | | `--format` | `pdf` (default) or `html` |
@@ -187,6 +191,7 @@ path = asyncio.run(
             hide_sections={"volunteer"},
             photo="me.jpg",                 # path or URL; show_photo=False for none
             github_stack=True,              # Tech Stack from the GitHub profile README
+            github_projects=True,           # and the projects in its tables
         ),
     )
 )
