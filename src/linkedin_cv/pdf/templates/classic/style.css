@@ -1,0 +1,925 @@
+/* LinkedIn CV Generator - Professional Stylesheet */
+
+/* Import logo color variations */
+
+:root {
+  /* LinkedIn Brand Colors */
+  --primary-color: #0a66c2;
+  --primary-hover: #004182;
+  --secondary-color: #70b5f9;
+  --accent-color: #057642;
+
+  /* Typography Colors */
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-light: #cccccc;
+
+  /* Background Colors */
+  --background-white: #ffffff;
+  --background-light: #f8f9fa;
+  --background-section: #f3f2ef;
+
+  /* Border Colors */
+  --border-color: #e0e0e0;
+  --border-light: #f0f0f0;
+
+  /* Fonts */
+  --font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Segoe UI Semibold', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--background-white);
+}
+
+/* Page Layout */
+@page {
+  size: A4;
+  margin: 1.5cm 1.5cm 2cm 1.5cm;
+}
+
+.container {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Header Section */
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl) 0;
+  border-bottom: 3px solid var(--primary-color);
+  margin-bottom: var(--spacing-xl);
+  page-break-inside: avoid;
+}
+
+.profile-photo {
+  flex-shrink: 0;
+}
+
+.profile-photo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary-color);
+}
+
+.header-content {
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.2;
+}
+
+.headline {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.location {
+  font-size: 14px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--background-light);
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.contact-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.contact-text {
+  word-break: break-all;
+  flex: 1;
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.section-content {
+  padding-left: 0;
+}
+
+/* Experience section specific */
+.experience-section .section-content {
+  position: relative;
+}
+
+.experience-section .section-content::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 52px;
+  bottom: 0;
+  width: 1px;
+  background: #e0e0e0;
+  z-index: 0;
+}
+
+/* About Section */
+.about-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: justify;
+  white-space: pre-wrap;
+}
+
+/* Experience Section - Enhanced LinkedIn Style */
+.experience-item {
+  position: relative;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e0e0e0;
+  page-break-inside: avoid;
+}
+
+.experience-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Company logo and container */
+/* Float, not flex: WeasyPrint can't split a flex row across pages. */
+.experience-container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.experience-header {
+  position: relative;
+}
+
+.company-logo {
+  position: absolute;
+  left: -64px;
+  top: 0;
+  width: 48px;
+  height: 48px;
+}
+
+.logo-placeholder {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.experience-content {
+  margin-left: 64px;
+}
+
+.experience-header {
+  margin-bottom: 12px;
+}
+
+.job-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 2px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* Inline metadata lines: WeasyPrint mis-sizes wrapping flex rows. */
+.company-info {
+  margin-bottom: 4px;
+}
+
+.company-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.company-separator {
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 400;
+}
+
+.employment-type {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.job-meta {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+}
+
+.job-duration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Meta items are stacked one per line, so the inline separator would sit alone. */
+.meta-separator {
+  display: none;
+}
+
+.job-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.job-description {
+  font-size: 14px;
+  line-height: 1.43;
+  color: rgba(0, 0, 0, 0.9);
+  margin-top: 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.job-description ul,
+.job-description ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.job-description li {
+  margin-bottom: 4px;
+  line-height: 1.43;
+}
+
+.job-skills {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.skills-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  margin-right: 4px;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  background: rgba(10, 102, 194, 0.1);
+  color: var(--primary-color);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(10, 102, 194, 0.2);
+  transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+  background: rgba(10, 102, 194, 0.15);
+  border-color: rgba(10, 102, 194, 0.3);
+}
+
+/* Education Section */
+.education-item {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-light);
+  page-break-inside: avoid;
+}
+
+.education-item:last-child {
+  border-bottom: none;
+}
+
+.institution-name {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.degree {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.field-of-study {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: var(--spacing-xs);
+}
+
+.education-meta {
+  display: flex;
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.education-duration {
+  font-style: italic;
+}
+
+.education-grade {
+  background: var(--background-section);
+  padding: 2px var(--spacing-sm);
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+.education-activities {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--background-light);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.education-activities strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.education-description {
+  margin-top: var(--spacing-sm);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding-left: var(--spacing-md);
+  border-left: 2px solid var(--border-color);
+  white-space: pre-wrap;
+}
+
+/* Skills Section */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.skill-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: var(--background-section);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.skill-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.skill-endorsements {
+  font-size: 11px;
+  background: var(--primary-color);
+  color: var(--background-white);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Certifications Section */
+.certification-item {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-light);
+  page-break-inside: avoid;
+}
+
+.certification-item:last-child {
+  border-bottom: none;
+}
+
+.certification-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.cert-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.certification-name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.certification-issuer {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.certification-meta {
+  display: flex;
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.certification-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.certification-credential {
+  background: var(--background-section);
+  padding: 2px var(--spacing-sm);
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--accent-color);
+}
+
+.certification-url {
+  font-size: 12px;
+  color: var(--primary-color);
+  margin-top: var(--spacing-xs);
+  word-break: break-all;
+}
+
+/* Languages Section */
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* WeasyPrint has no auto-fill */
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.language-item {
+  background: var(--background-light);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  page-break-inside: avoid;
+}
+
+.language-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.language-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.language-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.language-proficiency {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding-left: 28px; /* Align with name */
+}
+
+/* Projects Section */
+.project-item {
+  margin-bottom: var(--spacing-lg);
+  page-break-inside: avoid;
+}
+
+.project-name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.project-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.project-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: var(--spacing-xs);
+}
+
+/* Publications Section */
+.publication-item {
+  margin-bottom: var(--spacing-md);
+  page-break-inside: avoid;
+}
+
+.publication-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  font-style: italic;
+}
+
+.publication-publisher {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.publication-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Volunteer Section */
+.volunteer-item {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-light);
+  page-break-inside: avoid;
+}
+
+.volunteer-item:last-child {
+  border-bottom: none;
+}
+
+.volunteer-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.volunteer-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.volunteer-role {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.volunteer-organization {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.volunteer-meta {
+  display: flex;
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.volunteer-duration {
+  font-style: italic;
+}
+
+.volunteer-cause {
+  background: var(--background-section);
+  padding: 2px var(--spacing-sm);
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+.volunteer-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+  padding-left: var(--spacing-md);
+  border-left: 2px solid var(--border-color);
+  white-space: pre-wrap;
+}
+
+/* Honors & Awards Section */
+.honor-item {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-light);
+  page-break-inside: avoid;
+}
+
+.honor-item:last-child {
+  border-bottom: none;
+}
+
+.honor-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.honor-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.honor-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-color);
+  line-height: 1.3;
+}
+
+.honor-issuer {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.honor-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+.honor-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+  white-space: pre-wrap;
+}
+
+/* Courses Section */
+.courses-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.course-item {
+  padding: var(--spacing-xs) 0;
+  padding-left: var(--spacing-md);
+  border-left: 2px solid var(--border-color);
+  margin-bottom: var(--spacing-sm);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.course-item::before {
+  content: "✓";
+  color: var(--accent-color);
+  font-weight: bold;
+  margin-right: var(--spacing-sm);
+}
+
+/* Footer */
+.footer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Print Optimizations */
+@media print {
+  body {
+    background: white;
+  }
+
+  /* Prevent orphans and widows */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+
+  .section-title {
+    page-break-after: avoid;
+  }
+
+  /* Avoid breaking items across pages */
+  .experience-item,
+  .education-item,
+  .certification-item,
+  .language-item,
+  .volunteer-item,
+  .project-item,
+  .publication-item,
+  .honor-item {
+    page-break-inside: avoid;
+  }
+
+  /* Keep headers with content */
+  .experience-header,
+  .education-header,
+  .certification-header,
+  .volunteer-header,
+  .project-header,
+  .honor-header {
+    page-break-after: avoid;
+  }
+
+  a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  /* Remove unnecessary elements for print */
+  button {
+    display: none;
+  }
+}
+
+/* Utility Classes */
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.text-muted { color: var(--text-muted); }
+.text-primary { color: var(--primary-color); }
+.text-accent { color: var(--accent-color); }
+
+.font-bold { font-weight: 600; }
+.font-semibold { font-weight: 500; }
+.font-normal { font-weight: 400; }
+
+/* Dynamic Logo Color Gradients */
+
+/* Default gradients for company logos */
+.logo-placeholder:nth-child(1) { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+/* Specific company patterns */
+.logo-tech { background: linear-gradient(135deg, #0575E6 0%, #021B79 100%); }
+.logo-startup { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.logo-corp { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.logo-consulting { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.logo-finance { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+/* Color variations based on position in list */
+.experience-item:nth-child(odd) .logo-placeholder {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.experience-item:nth-child(even) .logo-placeholder {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.experience-item:nth-child(3n) .logo-placeholder {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.experience-item:nth-child(4n) .logo-placeholder {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.experience-item:nth-child(5n) .logo-placeholder {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.experience-item:nth-child(6n) .logo-placeholder {
+    background: linear-gradient(135deg, #0575E6 0%, #021B79 100%);
+}
+
+.experience-item:nth-child(7n) .logo-placeholder {
+    background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+}
+
+/* Hover effect for interactive viewing */
+.logo-placeholder {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logo-placeholder:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+/* Company and school logos */
+.logo-img { display: block; width: 48px; height: 48px; border-radius: 4px; }
+.education-item.has-logo { position: relative; padding-left: 40px; }
+.education-item.has-logo > .entry-logo { position: absolute; left: 0; top: 2px; margin: 0; }
+
+/* QR codes side by side at the end, caption beside each code to keep the row short
+   (inline-block: WeasyPrint can't fragment flex-wrap) */
+.qr-row { margin-top: var(--spacing-md); padding-top: var(--spacing-sm); border-top: 1px solid var(--border-light); break-inside: avoid; }
+.qr-row .qr-block { display: inline-block; margin-right: var(--spacing-xl); font-size: 10px; color: var(--text-secondary); }
+.qr-row .qr-code { display: inline-block; width: 60px; height: 60px; margin-right: var(--spacing-sm); vertical-align: middle; }
+.qr-row .qr-caption { display: inline-block; width: 90px; vertical-align: middle; }

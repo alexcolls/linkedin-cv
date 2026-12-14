@@ -74,8 +74,8 @@ check_command() {
     command -v "$1" >/dev/null 2>&1
 }
 
-check_poetry() {
-    if check_command poetry; then
+check_uv() {
+    if check_command uv; then
         return 0
     else
         return 1
@@ -83,17 +83,12 @@ check_poetry() {
 }
 
 check_dependencies() {
-    if ! check_poetry; then
-        print_error "Poetry not found"
+    if ! check_uv; then
+        print_error "uv not found"
         return 1
     fi
     
-    if ! poetry env info &> /dev/null; then
-        print_error "Poetry environment not initialized"
-        return 1
-    fi
-    
-    if ! poetry run python -c "import rich" &> /dev/null 2>&1; then
+    if ! uv run --no-sync python -c "import rich" &> /dev/null; then
         print_error "Dependencies not installed"
         return 1
     fi

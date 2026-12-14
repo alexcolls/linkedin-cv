@@ -37,8 +37,8 @@ By participating in this project, you agree to maintain a respectful and collabo
 
 Before you begin, ensure you have the following installed:
 
-- **Python 3.9+** ([Download](https://www.python.org/downloads/))
-- **Poetry** for dependency management ([Install Guide](https://python-poetry.org/docs/#installation))
+- **Python 3.10+** ([Download](https://www.python.org/downloads/))
+- **uv** for dependency management ([Install Guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **Git** for version control
 
 ### Fork and Clone
@@ -61,11 +61,11 @@ Before you begin, ensure you have the following installed:
 ### 1. Install Dependencies
 
 ```bash
-# Install all dependencies (including dev dependencies)
-poetry install
+# Install all dependencies (including dev dependencies) into .venv
+uv sync
 
-# Activate virtual environment
-poetry shell
+# Activate virtual environment (optional: `uv run` works without it)
+source .venv/bin/activate
 
 # Install Playwright browsers (if needed)
 playwright install chromium
@@ -87,7 +87,7 @@ cp .env.sample .env
 ./run.sh
 
 # Or run tests
-poetry run pytest
+uv run pytest
 ```
 
 ---
@@ -98,32 +98,33 @@ Understanding the project structure will help you navigate the codebase:
 
 ```
 linkedin-cv/
-├── src/                        # Source code
-│   ├── cli.py                  # CLI interface
-│   ├── scraper/                # Web scraping modules
-│   │   ├── linkedin_scraper.py # Browser automation
-│   │   └── parser.py           # HTML parsing (core extraction logic)
-│   ├── pdf/                    # PDF generation
-│   │   ├── generator.py        # PDF generator
-│   │   └── templates/          # HTML/CSS templates
-│   └── utils/                  # Utility modules
-│       ├── image_processor.py  # Image handling
-│       └── extract_cookies.py  # Cookie extraction
-├── tests/                      # Test suite
-│   ├── test_parser.py          # Parser tests
-│   └── test_pdf_generator.py   # PDF generation tests
-├── docs/                       # Documentation
-├── output/                     # Generated files (gitignored)
-├── .session/                   # Session data (gitignored)
-├── run.sh                      # Main entry point
-└── pyproject.toml             # Project configuration
+├── src/
+│   ├── linkedin_cv/              # The package (import linkedin_cv)
+│   │   ├── __init__.py           # Public API: build_cv, CVOptions, discover_themes
+│   │   ├── cli.py                # Command-line interface
+│   │   ├── scraper/              # Playwright scraper, SDUI + legacy HTML parsers
+│   │   ├── pdf/
+│   │   │   ├── builder.py        # Pipeline: photo, logos, QR codes, render, write
+│   │   │   ├── template_manager.py  # Themes, options, template context
+│   │   │   ├── generator.py      # Jinja2 + WeasyPrint rendering
+│   │   │   └── templates/        # One folder per theme, shared _partials/
+│   │   ├── batch/ security/ utils/
+│   ├── scripts/                  # Shell helpers used by run.sh
+│   └── assets/                   # Banner shown by run.sh
+├── tests/{unit,integration,e2e}/ # The three test tiers
+├── examples/                     # Sample profile, avatar, the author's CVs
+├── docs/                         # Documentation and theme previews
+├── output/                       # Generated files (gitignored)
+├── .session/                     # Session data (gitignored)
+├── run.sh                        # Interactive menu
+└── pyproject.toml                # Project configuration (uv)
 ```
 
 ### Key Files to Know
 
-- **`src/scraper/parser.py`** - Core extraction logic (1,260+ lines)
-- **`src/pdf/templates/cv_template.html`** - CV HTML template
-- **`src/pdf/templates/style.css`** - CV styling (800+ lines)
+- **`src/linkedin_cv/scraper/sdui.py`** - Parser for LinkedIn's current profile markup
+- **`src/linkedin_cv/pdf/template_manager.py`** - Theme discovery and CV options
+- **`src/linkedin_cv/pdf/templates/<theme>/`** - A theme's `cv_template.html` and `style.css`
 - **`run.sh`** - Interactive menu and main workflow
 - **`pyproject.toml`** - Dependencies and tool configurations
 
@@ -163,33 +164,32 @@ git checkout -b feature/your-feature-name
 ### 3. Test Your Changes
 
 ```bash
-# Run all tests
-poetry run pytest
+# Run everything (unit → integration → e2e)
+uv run pytest
 
-# Run tests with coverage
-poetry run pytest --cov=src --cov-report=term-missing
+# One tier at a time
+uv run pytest -m unit          # fast, isolated
+uv run pytest -m integration   # real Jinja + WeasyPrint rendering
+uv run pytest -m e2e           # the CLI as a subprocess + headless Chromium
 
-# Run specific test file
-poetry run pytest tests/test_parser.py
+# Coverage
+uv run pytest --cov=linkedin_cv --cov-report=term-missing
 
-# Run tests in verbose mode
-poetry run pytest -v
+# E2E browser tests need Chromium once:
+uv run playwright install chromium
 ```
 
 ### 4. Lint and Format
 
 ```bash
-# Format code with black
-poetry run black src/ tests/
+# Lint (pyflakes, pycodestyle, bugbear, import order, pyupgrade)
+uv run ruff check . --fix
 
-# Sort imports with isort
-poetry run isort src/ tests/
+# Format
+uv run ruff format .
 
-# Run linting with flake8
-poetry run flake8 src/ tests/
-
-# Type checking with mypy
-poetry run mypy src/
+# Or let pre-commit run both on every commit
+uv run pre-commit install
 ```
 
 ### 5. Commit Your Changes
@@ -210,8 +210,7 @@ git commit -m "✨ Add your feature description"
 We follow **PEP 8** with some modifications:
 
 - **Line length**: 100 characters (configured in `pyproject.toml`)
-- **Formatting**: Use `black` for automatic formatting
-- **Import sorting**: Use `isort` with black profile
+- **Formatting & imports**: `ruff format` and `ruff check` (configured in `pyproject.toml`)
 - **Type hints**: Use type hints for function signatures
 - **Docstrings**: Use Google-style docstrings
 
@@ -262,7 +261,7 @@ class ExampleClass:
 
 ### CSS Style Guide
 
-For template CSS (`src/pdf/templates/style.css`):
+For theme CSS (`src/linkedin_cv/pdf/templates/<theme>/style.css`):
 
 - Use meaningful class names
 - Group related styles together
@@ -295,7 +294,7 @@ Tests are organized in the `tests/` directory:
 
 ```python path=null start=null
 import pytest
-from src.scraper.parser import LinkedInParser
+from linkedin_cv.scraper.parser import LinkedInParser
 
 
 class TestParser:
@@ -326,11 +325,11 @@ class TestParser:
 # Run all tests
 ./run.sh  # Select option 7: Run tests
 
-# Or directly with poetry
-poetry run pytest
+# Or directly with uv
+uv run pytest
 
 # With coverage report
-poetry run pytest --cov=src --cov-report=html
+uv run pytest --cov=linkedin_cv --cov-report=html
 
 # View coverage in browser
 open htmlcov/index.html  # macOS
@@ -405,14 +404,13 @@ git commit -m "WIP"
 
 1. **Ensure all tests pass**:
    ```bash
-   poetry run pytest
+   uv run pytest
    ```
 
 2. **Run code quality checks**:
    ```bash
-   poetry run black src/ tests/
-   poetry run flake8 src/ tests/
-   poetry run mypy src/
+   uv run ruff check .
+   uv run ruff format --check .
    ```
 
 3. **Update documentation** if needed
@@ -506,7 +504,7 @@ What actually happened.
 ## Environment
 - OS: [e.g., Ubuntu 22.04, macOS 14.0]
 - Python version: [e.g., 3.11.5]
-- Poetry version: [e.g., 1.7.0]
+- uv version: [e.g., 0.12.10]
 - Project version: [e.g., 0.4.1]
 
 ## Additional Context
@@ -543,7 +541,7 @@ We welcome feature suggestions! When submitting a feature request:
 
 ### Tools and Libraries
 
-- [Poetry Documentation](https://python-poetry.org/docs/)
+- [uv Documentation](https://docs.astral.sh/uv/)
 - [Playwright Documentation](https://playwright.dev/python/)
 - [BeautifulSoup Documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 - [WeasyPrint Documentation](https://doc.courtbouillon.org/weasyprint/)
@@ -557,10 +555,10 @@ We welcome feature suggestions! When submitting a feature request:
 
 ```bash
 # Use the debug utilities
-python src/utils/debug/scrape_and_save.py username
+python src/linkedin_cv/utils/debug/scrape_and_save.py username
 
 # Extract data to JSON for inspection
-python src/utils/debug/extract_to_json.py username
+python src/linkedin_cv/utils/debug/extract_to_json.py username
 
 # Check the output directory
 ls -la output/username/
@@ -578,7 +576,7 @@ ls -la output/username/
 
 ### Common Pitfalls
 
-- **Import errors**: Ensure you're in the Poetry shell (`poetry shell`)
+- **Import errors**: Run commands through `uv run` (or activate `.venv`)
 - **Test failures**: Check if Playwright browsers are installed (`playwright install`)
 - **Cookie issues**: Clear `.session/` directory and re-authenticate
 - **Empty data**: Review `docs/TROUBLESHOOTING_EMPTY_DATA.md`

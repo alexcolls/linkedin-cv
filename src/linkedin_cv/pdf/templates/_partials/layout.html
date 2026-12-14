@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name or "Curriculum Vitae" }} – CV</title>
+    <style>
+{{ theme_css }}
+    </style>
+</head>
+<body class="theme-{{ theme }}{% if photo_shape %} photo-{{ photo_shape }}{% endif %}">
+{% block body %}{% endblock %}
+</body>
+</html>

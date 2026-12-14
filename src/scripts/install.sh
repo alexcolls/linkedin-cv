@@ -53,11 +53,11 @@ check_python() {
         PYTHON_MAJOR=$(echo $PYTHON_VERSION | cut -d. -f1)
         PYTHON_MINOR=$(echo $PYTHON_VERSION | cut -d. -f2)
         
-        if [ "$PYTHON_MAJOR" -ge 3 ] && [ "$PYTHON_MINOR" -ge 9 ]; then
+        if [ "$PYTHON_MAJOR" -ge 3 ] && [ "$PYTHON_MINOR" -ge 10 ]; then
             print_success "Python $PYTHON_VERSION detected"
             return 0
         else
-            print_warning "Python $PYTHON_VERSION found, need Python 3.9+"
+            print_warning "Python $PYTHON_VERSION found, need Python 3.10+"
             return 1
         fi
     else
@@ -66,12 +66,12 @@ check_python() {
     fi
 }
 
-check_poetry() {
-    if check_command poetry; then
-        print_success "Poetry detected"
+check_uv() {
+    if check_command uv; then
+        print_success "uv detected"
         return 0
     else
-        print_warning "Poetry not found"
+        print_warning "uv not found"
         return 1
     fi
 }
@@ -81,7 +81,7 @@ check_poetry() {
 # ═══════════════════════════════════════════════════════════════
 
 install_python() {
-    print_step "Installing Python 3.9+"
+    print_step "Installing Python 3.10+"
     
     case $OS in
         debian)
@@ -95,44 +95,33 @@ install_python() {
                 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
             fi
             print_info "Installing Python using brew..."
-            brew install python@3.9
+            brew install python@3.12
             ;;
         *)
             print_error "Automatic Python installation not supported"
-            print_info "Install Python 3.9+ from: https://www.python.org/downloads/"
+            print_info "Install Python 3.10+ from: https://www.python.org/downloads/"
             exit 1
             ;;
     esac
 }
 
-install_poetry() {
-    print_step "Installing Poetry"
+install_uv() {
+    print_step "Installing uv"
     
-    if check_command poetry; then
-        print_success "Poetry already installed"
+    if check_command uv; then
+        print_success "uv already installed"
         return 0
     fi
     
-    print_info "Downloading Poetry installer..."
-    curl -sSL https://install.python-poetry.org | python3 -
-    
-    # Add to PATH
+    # The installer puts uv in ~/.local/bin and adds it to the shell profile.
+    print_info "Downloading uv installer..."
+    curl -LsSf https://astral.sh/uv/install.sh | sh
     export PATH="$HOME/.local/bin:$PATH"
     
-    if [[ "$SHELL" == *"zsh"* ]]; then
-        SHELL_RC="$HOME/.zshrc"
+    if check_command uv; then
+        print_success "uv installed!"
     else
-        SHELL_RC="$HOME/.bashrc"
-    fi
-    
-    if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$SHELL_RC"; then
-        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$SHELL_RC"
-    fi
-    
-    if check_command poetry; then
-        print_success "Poetry installed!"
-    else
-        print_error "Poetry installation failed"
+        print_error "uv installation failed"
         exit 1
     fi
 }
@@ -162,7 +151,7 @@ install_dependencies() {
     print_step "Installing Python dependencies"
     
     print_info "This may take 2-5 minutes... ☕"
-    poetry install
+    uv sync
     
     print_success "Dependencies installed"
 }
@@ -171,7 +160,7 @@ install_playwright() {
     print_step "Installing Playwright browsers"
     
     print_info "Downloading Chromium browser..."
-    poetry run playwright install chromium
+    uv run playwright install chromium
     
     print_success "Playwright browser installed"
 }
@@ -187,7 +176,7 @@ setup_directories() {
 setup_pre_commit() {
     print_step "Setting up pre-commit hooks"
     
-    poetry run pre-commit install || print_warning "Pre-commit setup skipped"
+    uv run pre-commit install || print_warning "Pre-commit setup skipped"
     
     print_success "Pre-commit hooks configured"
 }
@@ -209,9 +198,9 @@ main() {
         install_python
     fi
     
-    # Check Poetry
-    if ! check_poetry; then
-        install_poetry
+    # Check uv
+    if ! check_uv; then
+        install_uv
     fi
     
     # Install system dependencies
@@ -240,8 +229,8 @@ main() {
     echo -e "${CYAN}${BOLD}Quick Start:${NC}"
     echo -e "  ${BLUE}./run.sh${NC}"
     echo ""
-    echo -e "${CYAN}${BOLD}Or use Poetry directly:${NC}"
-    echo -e "  ${BLUE}poetry run python -m src.cli${NC}"
+    echo -e "${CYAN}${BOLD}Or use uv directly:${NC}"
+    echo -e "  ${BLUE}uv run python -m linkedin_cv.cli${NC}"
     echo ""
     echo -e "${CYAN}${BOLD}For more options, run the interactive menu:${NC}"
     echo -e "  ${BLUE}./run.sh${NC}"

@@ -1,0 +1,99 @@
+/* Minimal — Swiss typographic CV */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #e11d48;
+    --secondary-color: #6b7280;
+    --accent-color: #e11d48;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --rule: #dddddd;
+}
+
+@page { size: A4; margin: 18mm 18mm 16mm; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background: #fff;
+}
+
+@media screen {
+    body { background: #f4f4f5; padding: 32px 0; }
+    .page { max-width: 210mm; margin: 0 auto; background: #fff; padding: 18mm; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 18px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.name {
+    font-size: 30pt;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+.name::after { content: "."; color: var(--primary-color); }
+
+.headline { font-size: 11pt; color: var(--text-secondary); margin: 6px 0 12px; font-weight: 400; }
+
+.profile-photo { width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; overflow: hidden; }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.contact-list { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 8.5pt; color: var(--text-secondary); }
+.contact-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.contact-item .icon { color: var(--primary-color); }
+
+/* Label left, content right. Float, not grid: WeasyPrint can't split a grid across pages. */
+.section {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+}
+.section::after { content: ""; display: block; clear: both; }
+.section > .section-title { float: left; width: 30mm; }
+.section > :not(.section-title) { margin-left: 38mm; }
+.section:last-of-type { border-bottom: none; }
+
+.section-title {
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--primary-color);
+    padding-top: 2px;
+}
+
+.entry { margin-bottom: 12px; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head { display: flex; justify-content: space-between; gap: 12px; }
+.entry-title { font-size: 10.5pt; font-weight: 600; }
+.entry-sub { color: var(--text-secondary); }
+.entry-meta { text-align: right; font-size: 8.5pt; color: var(--text-secondary); white-space: nowrap; }
+.entry-meta span { display: block; }
+.entry-desc { margin-top: 4px; color: #333; }
+
+.badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: var(--primary-color); }
+
+.tags { margin-top: 6px; }
+.tag { display: inline-block; margin: 0 6px 4px 0; }
+.tag { font-size: 8pt; color: var(--text-secondary); }
+.tag + .tag::before { content: "/ "; color: var(--rule); }
+.skills .tag { font-size: 9pt; color: var(--text-primary); }
+
+.languages, .courses { list-style: none; }
+.language { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: 2px 0; }
+.language-level { color: var(--text-secondary); font-size: 8.5pt; }
+.courses li::before { content: "— "; color: var(--primary-color); }
+
+.qr-block { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 8pt; color: var(--text-secondary); }
+.qr-code { width: 56px; height: 56px; }

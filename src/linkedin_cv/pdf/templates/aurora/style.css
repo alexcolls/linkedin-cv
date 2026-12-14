@@ -1,0 +1,99 @@
+/* Aurora — vibrant contemporary CV */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #7c3aed;
+    --secondary-color: #06b6d4;
+    --accent-color: #f43f5e;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --card: #f8fafc;
+    --line: #e2e8f0;
+}
+
+@page { size: A4; margin: 12mm; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Liberation Sans', Arial, sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background: #fff;
+}
+
+@media screen {
+    body { background: #eef2ff; padding: 32px 0; }
+    .page { max-width: 210mm; margin: 0 auto; padding: 12mm; background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(76, 29, 149, .12); }
+}
+
+.page::after { content: ""; display: block; clear: both; }
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(120deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    margin-bottom: 16px;
+}
+
+.profile-photo { width: 104px; height: 104px; flex-shrink: 0; border-radius: 24px; overflow: hidden; border: 3px solid rgba(255, 255, 255, .85); }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.name { font-size: 24pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.headline { font-size: 10pt; font-weight: 500; opacity: .92; margin: 4px 0 10px; }
+
+.contact-list { list-style: none; display: flex; flex-wrap: wrap; gap: 5px 6px; font-size: 7.6pt; }
+.contact-item { display: flex; align-items: center; gap: 5px; color: var(--text-primary); background: rgba(255, 255, 255, .92); border-radius: 999px; padding: 2px 9px; }
+
+/* Floats paginate in WeasyPrint; flex columns do not. */
+.side { float: left; width: 58mm; }
+.main { margin-left: 64mm; }
+
+.section { margin-bottom: 14px; }
+.section-title { font-size: 11pt; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.section-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+.about { color: var(--text-secondary); }
+
+.entry { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.entry-head { display: flex; justify-content: space-between; gap: 10px; }
+.entry-title { font-size: 10pt; font-weight: 700; }
+.entry-sub { color: var(--primary-color); font-weight: 600; font-size: 8.5pt; }
+.entry-meta { text-align: right; font-size: 7.5pt; color: var(--text-secondary); white-space: nowrap; }
+.entry-meta span { display: block; }
+.entry-date { font-weight: 600; color: var(--text-primary); }
+.entry-desc { color: var(--text-secondary); margin-top: 4px; }
+
+.badge { font-size: 7pt; color: #fff; background: var(--accent-color); border-radius: 999px; padding: 0 7px; margin-left: 4px; font-weight: 600; }
+
+.tags { margin-top: 6px; }
+.tag { display: inline-block; margin: 0 4px 4px 0; }
+.tag { font-size: 7.4pt; font-weight: 600; color: var(--primary-color); background: #ede9fe; border-radius: 6px; padding: 1px 7px; }
+.skills .tag:nth-child(3n+2) { color: #0e7490; background: #cffafe; }
+.skills .tag:nth-child(3n) { color: #be123c; background: #ffe4e6; }
+
+.side .entry { padding: 8px 10px; }
+.side .entry-head { display: block; }
+.side .entry-title { font-size: 8.5pt; }
+.side .entry-meta { text-align: left; }
+
+.languages, .courses { list-style: none; }
+.language { display: flex; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; margin-bottom: 4px; }
+.language-name { font-weight: 600; }
+.language-level { font-size: 7.5pt; color: var(--text-secondary); }
+.courses li { padding: 2px 0 2px 12px; position: relative; color: var(--text-secondary); }
+.courses li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--secondary-color); }
+
+.qr-block { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 7.5pt; color: var(--text-secondary); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.qr-code { width: 56px; height: 56px; }

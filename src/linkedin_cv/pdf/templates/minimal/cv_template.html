@@ -1,0 +1,17 @@
+{% extends "_partials/layout.html" %}
+{% import "_partials/macros.html" as m with context %}
+{% block body %}
+<div class="page">
+    <header class="header">
+        <div class="identity">
+            <h1 class="name">{{ name }}</h1>
+            {% if headline %}<p class="headline">{{ headline }}</p>{% endif %}
+            {{ m.contact_list() }}
+        </div>
+        {{ m.photo() }}
+    </header>
+    {{ m.main_sections() }}
+    {{ m.side_sections() }}
+    {{ m.qr_block() }}
+</div>
+{% endblock %}

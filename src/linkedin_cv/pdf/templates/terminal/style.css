@@ -1,0 +1,93 @@
+/* Terminal — a CV for developers */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+:root {
+    --primary-color: #3fb950;
+    --secondary-color: #58a6ff;
+    --accent-color: #d2a8ff;
+    --bg: #0d1117;
+    --panel: #161b22;
+    --line: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --warn: #e3b341;
+}
+
+@page { size: A4; margin: 12mm; background: #0d1117; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'JetBrains Mono', 'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace;
+    font-size: 8.3pt;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg);
+}
+
+@media screen {
+    body { padding: 32px 0; background: #010409; }
+    .page { max-width: 210mm; margin: 0 auto; padding: 12mm; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+}
+
+.window { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; background: var(--panel); }
+.window-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; background: #21262d; border-bottom: 1px solid var(--line); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+.window-title { flex: 1; text-align: center; color: var(--text-secondary); font-size: 7.5pt; margin-right: 46px; }
+.window-body { display: flex; gap: 18px; align-items: center; padding: 16px 18px; }
+
+.profile-photo { width: 92px; height: 92px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 2px solid var(--primary-color); }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.prompt { color: var(--text-secondary); }
+.prompt::before { content: "$ "; color: var(--primary-color); font-weight: 700; }
+
+.name { font-size: 20pt; font-weight: 800; line-height: 1.2; color: var(--primary-color); letter-spacing: -0.02em; }
+.name::after { content: "▌"; color: var(--primary-color); font-weight: 400; margin-left: 2px; }
+.headline { color: var(--text-secondary); margin: 2px 0 8px; }
+
+.contact-list { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 7.6pt; }
+.contact-item { display: flex; align-items: center; gap: 6px; color: var(--secondary-color); }
+
+.section { margin-top: 12px; }
+.section-title { font-size: 9pt; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+.section-title::before { content: "❯ cat "; color: var(--primary-color); }
+.section-languages .section-title::before,
+.section-skills .section-title::before { content: "❯ "; }
+.section-projects .section-title::before { content: "❯ ls "; }
+
+.section > :not(.section-title) { padding-left: 14px; border-left: 1px dashed var(--line); }
+
+.about { color: var(--text-secondary); }
+
+.entry { margin-bottom: 9px; }
+.entry-head { display: flex; justify-content: space-between; gap: 12px; }
+.entry-title { font-size: 8.8pt; font-weight: 700; color: var(--secondary-color); }
+.entry-sub { color: var(--accent-color); }
+.entry-sub::before { content: "@ "; color: var(--text-secondary); }
+.entry-meta { text-align: right; color: var(--warn); white-space: nowrap; font-size: 7.5pt; }
+.entry-meta span { display: block; }
+.entry-place { color: var(--text-secondary); }
+.entry-desc { color: var(--text-secondary); margin-top: 3px; }
+
+.badge { color: var(--primary-color); font-size: 7pt; }
+.badge::before { content: "--"; }
+
+.tags { margin-top: 4px; }
+.tag { display: inline-block; margin: 0 6px 4px 0; }
+.tag { color: var(--primary-color); font-size: 7.4pt; }
+.tag::before { content: "["; color: var(--text-secondary); }
+.tag::after { content: "]"; color: var(--text-secondary); }
+.skills .tag { font-size: 8pt; }
+
+.languages, .courses { list-style: none; }
+.languages { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.language-name { color: var(--text-primary); }
+.language-level { color: var(--text-secondary); margin-left: 6px; }
+.language-level::before { content: "→ "; color: var(--primary-color); }
+.courses li::before { content: "- "; color: var(--primary-color); }
+
+.qr-block { margin-top: 16px; display: flex; align-items: center; gap: 12px; color: var(--primary-color); }
+.qr-code { background: #fff; padding: 3px; border-radius: 4px; width: 60px; height: 60px; }
+.qr-caption { text-transform: lowercase; }

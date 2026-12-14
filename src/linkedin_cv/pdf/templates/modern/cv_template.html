@@ -1,0 +1,256 @@
+{% import "_partials/macros.html" as m with context %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Professional CV</title>
+    <style>
+{{ theme_css }}
+    </style>
+</head>
+<body class="theme-{{ theme }}{% if photo_shape %} photo-{{ photo_shape }}{% endif %}">
+    <div class="container">
+        <!-- Header with Gradient -->
+        <header class="header">
+            <div class="header-gradient">
+                <div class="header-content">
+                    {% if profile_image_data %}
+                    <div class="profile-photo">
+                        <img src="{{ profile_image_data }}" alt="{{ name }}">
+                    </div>
+                    {% endif %}
+                    <div class="header-text">
+                        {% if name %}
+                        <h1 class="name">{{ name }}</h1>
+                        {% endif %}
+                        {% if headline %}
+                        <p class="headline">{{ headline }}</p>
+                        {% endif %}
+                        <div class="header-meta">
+                            {% if location %}
+                            <span class="meta-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #fff">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                {{ location }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Two Column Layout -->
+        <div class="main-content">
+            <!-- Left Column (Sidebar) -->
+            <aside class="sidebar">
+                <!-- Contact Info -->
+                {% if contact_items %}
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Contact</h2>
+                    <div class="contact-items">
+                        {% for item in contact_items %}
+                        <div class="contact-item">{{ m.icon(item.kind) }}<a href="{{ item.href }}">{{ item.value }}</a></div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- Skills with Progress Bars -->
+                {% if skills and skills|length > 0 %}
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Top Skills</h2>
+                    <div class="skills-list">
+                        {% for skill in skills[:30] %}
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">{{ skill.name }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- Languages -->
+                {% if languages and languages|length > 0 %}
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Languages</h2>
+                    <div class="languages-list">
+                        {% for language in languages %}
+                        <div class="language-item">
+                            <span class="language-name">{{ language.name }}</span>
+                            {% if language.proficiency %}
+                            <span class="language-level">{{ language.proficiency }}</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- Certifications -->
+                {% if certifications and certifications|length > 0 %}
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Certifications</h2>
+                    <div class="cert-list">
+                        {% for cert in certifications[:5] %}
+                        <div class="cert-item">
+                            <div class="cert-name">{{ cert.name }}</div>
+                            <div class="cert-issuer">{{ cert.issuer }}</div>
+                            {% if cert.date %}
+                            <div class="cert-date">{{ cert.date }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+            </aside>
+
+            <!-- Right Column (Main Content) -->
+            <main class="content">
+                <!-- About/Summary -->
+                {% if about %}
+                <section class="content-section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="about-text">{{ about }}</p>
+                </section>
+                {% endif %}
+
+                <!-- Experience with Timeline -->
+                {% if experience and experience|length > 0 %}
+                <section class="content-section">
+                    <h2 class="section-title">Experience</h2>
+                    <div class="timeline">
+                        {% for job in experience %}
+                        <div class="timeline-item{{ ' long' if (job.description or '')|length > 300 else '' }}">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="job-header">
+                                    {% if job.logo %}<img class="entry-logo" src="{{ job.logo }}" alt="">{% endif %}
+                                    <div>
+                                        <h3 class="job-title">{{ job.title }}</h3>
+                                        <div class="company-info">
+                                            <span class="company-name">{{ (job.company or '').split('·')[0].strip() }}</span>
+                                            {% if job.employment_type %}
+                                            <span class="employment-badge">{{ job.employment_type }}</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="job-meta">
+                                        {% if job.duration %}
+                                        <span class="duration">{{ job.duration }}</span>
+                                        {% endif %}
+                                        {% if job.location %}
+                                        <span class="location">{{ job.location }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% if job.description %}
+                                <p class="job-description">{{ job.description }}</p>
+                                {% endif %}
+                                {% if job.skills and job.skills|length > 0 %}
+                                <div class="skill-tags">
+                                    {% for skill in job.skills[:6] %}
+                                    <span class="tag">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if tech_stack %}
+                <section class="content-section">
+                    <h2 class="section-title">Tech Stack</h2>
+                    {{ m.tech_stack_rows() }}
+                </section>
+                {% endif %}
+
+                {% if github_projects %}
+                <section class="content-section">
+                    <h2 class="section-title">Projects</h2>
+                    {{ m.github_project_rows() }}
+                </section>
+                {% endif %}
+
+                <!-- Education -->
+                {% if education and education|length > 0 %}
+                <section class="content-section">
+                    <h2 class="section-title">Education</h2>
+                    {% for edu in education %}
+                    <div class="education-item">
+                        <div class="edu-header">
+                            {% if edu.logo %}<img class="entry-logo" src="{{ edu.logo }}" alt="">{% endif %}
+                            <div>
+                                <h3 class="edu-institution">{{ edu.institution }}</h3>
+                                {% if edu.degree %}
+                                <div class="edu-degree">{{ edu.degree }}</div>
+                                {% endif %}
+                                {% if edu.field %}
+                                <div class="edu-field">{{ edu.field }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="edu-meta">
+                                {% if edu.duration %}
+                                <span class="duration">{{ edu.duration }}</span>
+                                {% endif %}
+                                {% if edu.grade %}
+                                <span class="grade">{{ edu.grade }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if edu.activities %}
+                        <div class="edu-activities">{{ edu.activities }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+
+                <!-- Projects -->
+                {% if projects and projects|length > 0 %}
+                <section class="content-section">
+                    <h2 class="section-title">Projects</h2>
+                    {% for project in projects %}
+                    <div class="project-item">
+                        <h3 class="project-name">{{ project.name }}</h3>
+                        {% if project.date %}
+                        <div class="project-date">{{ project.date }}</div>
+                        {% endif %}
+                        {% if project.description %}
+                        <p class="project-description">{{ project.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+            </main>
+        </div>
+        
+        <!-- Footer with QR Code -->
+        {% if qr_codes %}
+        <footer class="cv-footer">
+            {% for qr in qr_codes %}
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p class="footer-title">Scan to view my {{ qr.label }} profile</p>
+                    <p class="footer-url">{{ qr.url }}</p>
+                </div>
+                <div class="qr-code-container">
+                    <img src="{{ qr.image }}" alt="{{ qr.label }} QR code" class="qr-code" />
+                </div>
+            </div>
+            {% endfor %}
+        </footer>
+        {% endif %}
+    </div>
+</body>
+</html>

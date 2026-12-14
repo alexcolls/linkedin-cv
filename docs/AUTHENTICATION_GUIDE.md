@@ -29,13 +29,13 @@ Then select option **2) 🔐 Login to LinkedIn**
 ### Method 2: Command Line
 
 ```bash
-python -m src.cli --login
+python -m linkedin_cv.cli --login
 ```
 
-Or with Poetry:
+Or with uv:
 
 ```bash
-poetry run python -m src.cli --login
+uv run python -m linkedin_cv.cli --login
 ```
 
 ## Step-by-Step Login Process
@@ -56,7 +56,7 @@ poetry run python -m src.cli --login
 
 5. **Generate CVs** - Now run CV generation normally:
    ```bash
-   python -m src.cli alex-colls-outumuro
+   python -m linkedin_cv.cli alex-colls-outumuro
    ```
 
 ## 🔒 Security & Privacy
@@ -119,7 +119,7 @@ LinkedIn sessions typically expire after:
 
 **Solution:** Your session expired. Log in again:
 ```bash
-python -m src.cli --login
+python -m linkedin_cv.cli --login
 ```
 
 ### Problem: Browser doesn't open
@@ -130,7 +130,7 @@ python -m src.cli --login
 
 **Solution:**
 ```bash
-poetry run playwright install chromium
+uv run playwright install chromium
 ```
 
 ### Problem: "Failed to load session"
@@ -142,7 +142,7 @@ poetry run playwright install chromium
 **Solution:** Delete and recreate:
 ```bash
 rm ~/.linkedin_session.json
-python -m src.cli --login
+python -m linkedin_cv.cli --login
 ```
 
 ### Problem: Login page keeps refreshing
@@ -164,13 +164,13 @@ python -m src.cli --login
 **Solution:**
 ```bash
 # Try login again
-python -m src.cli --login --debug
+python -m linkedin_cv.cli --login --debug
 
 # Check session file exists
 ls -la ~/.linkedin_session.json
 
 # Try with visible browser
-python -m src.cli alex-colls-outumuro --no-headless --debug
+python -m linkedin_cv.cli alex-colls-outumuro --no-headless --debug
 ```
 
 ## Advanced Usage
@@ -188,24 +188,24 @@ export LINKEDIN_SESSION_FILE="/path/to/my/session.json"
 
 **Login** - Always non-headless (you need to interact)
 ```bash
-python -m src.cli --login
+python -m linkedin_cv.cli --login
 ```
 
 **Scraping** - Can be headless (no interaction needed)
 ```bash
 # Headless (default)
-python -m src.cli username
+python -m linkedin_cv.cli username
 
 # Non-headless (see what's happening)
-python -m src.cli username --no-headless
+python -m linkedin_cv.cli username --no-headless
 ```
 
 ### Debug Mode
 
 See what's happening:
 ```bash
-python -m src.cli --login --debug
-python -m src.cli username --debug
+python -m linkedin_cv.cli --login --debug
+python -m linkedin_cv.cli username --debug
 ```
 
 ## FAQs
@@ -255,21 +255,21 @@ python -m src.cli username --debug
 
 ```bash
 # 1. First time setup
-poetry install
-poetry run playwright install chromium
+uv sync
+uv run playwright install chromium
 
 # 2. Authenticate (once)
 ./run.sh  # Select option 2
-# Or: poetry run python -m src.cli --login
+# Or: uv run python -m linkedin_cv.cli --login
 
 # 3. Generate your CV
-poetry run python -m src.cli alex-colls-outumuro
+uv run python -m linkedin_cv.cli alex-colls-outumuro
 
 # 4. Generate for different profile
-poetry run python -m src.cli another-username
+uv run python -m linkedin_cv.cli another-username
 
 # 5. Session expired? Re-authenticate
-poetry run python -m src.cli --login
+uv run python -m linkedin_cv.cli --login
 ```
 
 ## Summary

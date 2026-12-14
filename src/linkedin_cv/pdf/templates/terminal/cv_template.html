@@ -1,0 +1,35 @@
+{% extends "_partials/layout.html" %}
+{% import "_partials/macros.html" as m with context %}
+{% block body %}
+<div class="page">
+    <header class="window">
+        <div class="window-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="window-title">~/{{ username or "cv" }} — zsh</span>
+        </div>
+        <div class="window-body">
+            {{ m.photo() }}
+            <div class="identity">
+                <p class="prompt">whoami</p>
+                <h1 class="name">{{ name }}</h1>
+                {% if headline %}<p class="headline"># {{ headline }}</p>{% endif %}
+                {{ m.contact_list() }}
+            </div>
+        </div>
+    </header>
+    {{ m.about_section("about.md") }}
+    {{ m.skills_section("skills --top") }}
+    {{ m.tech_stack_section("stack.toml") }}
+    {{ m.experience_section("experience.log") }}
+    {{ m.projects_section("projects/") }}
+    {{ m.github_projects_section("repos/") }}
+    {{ m.education_section("education.txt") }}
+    {{ m.certifications_section("certs.json") }}
+    {{ m.languages_section("locale -a") }}
+    {{ m.volunteer_section("volunteering.md") }}
+    {{ m.publications_section("publications.bib") }}
+    {{ m.honors_section("awards.txt") }}
+    {{ m.courses_section("courses.txt") }}
+    {{ m.qr_block("$ open %s") }}
+</div>
+{% endblock %}

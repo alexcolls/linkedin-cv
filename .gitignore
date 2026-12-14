@@ -219,6 +219,9 @@ __marimo__/
 # LinkedIn CV Generator
 output/
 *.pdf
-last_scraped.html  # Debug HTML saved during scraping
-.session/  # Stored LinkedIn authentication sessions
+# Example CVs are part of the docs
+!examples/**/*.pdf
+# Debug HTML saved during scraping
+last_scraped.html
+# Stored LinkedIn authentication sessions
 .session/

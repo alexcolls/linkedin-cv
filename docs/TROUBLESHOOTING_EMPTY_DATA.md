@@ -124,7 +124,7 @@ rm ~/.linkedin_session.json
 For detailed logging:
 
 ```bash
-poetry run python -m src.cli --debug --json "username"
+uv run python -m linkedin_cv.cli --debug --json "username"
 ```
 
 This will show:

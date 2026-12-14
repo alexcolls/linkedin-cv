@@ -1,467 +1,117 @@
-# CV Template Guide
+# Themes
 
-The LinkedIn CV Generator includes four professionally designed templates, each with unique styling and layout to suit different professional contexts.
+Nine themes ship with the generator. Each one renders the same data, supports
+every option (photo, contact overrides, palettes, hidden sections, page size)
+and produces both PDF and standalone HTML.
 
-## Available Themes
+| Theme       | Look                                                                 | Best for                      |
+| ----------- | -------------------------------------------------------------------- | ----------------------------- |
+| `modern`    | Gradient header, sidebar with skill bars, experience timeline        | Default, most roles           |
+| `minimal`   | Swiss typography, hairline rules, label column, one accent colour    | Designers, anyone who wants calm |
+| `midnight`  | Dark mode, neon accents, photo sidebar                               | Screen sharing, portfolios    |
+| `terminal`  | Monospace, terminal-window header, `❯ cat experience.log` headings   | Developers                    |
+| `elegant`   | Serif headings, centred header, gold ornaments                       | Senior, legal, academic       |
+| `aurora`    | Vibrant gradient hero, rounded cards, colourful chips                | Product, marketing, startups  |
+| `creative`  | Bold uppercase header, card sidebars                                 | Creative roles                |
+| `executive` | Traditional single column, serif, contact bar                        | Leadership                    |
+| `classic`   | The original LinkedIn-like layout with company initials              | A familiar LinkedIn feel      |
 
-### 1. 🎨 Modern Professional (Default)
-
-**Best for**: Tech professionals, designers, modern industries
-
-**Features**:
-- Two-column layout with gradient header
-- Timeline visualization for experience
-- Progress bars for skills
-- SVG icons throughout
-- Clean, contemporary design
-
-**Colors**:
-- Primary: Deep Blue (`#2563eb`)
-- Accent: Gold (`#f59e0b`)
-
-**Typography**: Inter + Poppins (sans-serif, modern)
-
-**Usage**:
-```bash
-poetry run python -m src.cli --theme modern https://linkedin.com/in/username
-```
-
----
-
-### 2. ✨ Creative Bold
-
-**Best for**: Creative professionals, marketers, startups
-
-**Features**:
-- Asymmetric three-column layout
-- Vibrant gradient backgrounds
-- Gradient skill badges
-- Bold uppercase typography
-- Organic shape borders for profile photo
-- Card-based sections
-
-**Colors**:
-- Primary: Purple (`#7c3aed`)
-- Secondary: Pink (`#ec4899`)
-- Accent: Green (`#10b981`)
-
-**Typography**: Montserrat + Raleway (bold, dynamic)
-
-**Usage**:
-```bash
-poetry run python -m src.cli --theme creative https://linkedin.com/in/username
-```
-
----
-
-### 3. 👔 Executive Elegant
-
-**Best for**: Senior executives, finance, legal, traditional industries
-
-**Features**:
-- Traditional single-column centered layout
-- Elegant decorative dividers
-- Serif typography for sophisticated look
-- Text-indented professional summary
-- Formal contact bar
-- Refined spacing and white space
-
-**Colors**:
-- Primary: Navy (`#1e3a8a`)
-- Secondary: Burgundy (`#881337`)
-- Accent: Gold (`#b45309`)
-
-**Typography**: Playfair Display + Source Serif Pro (serif, refined)
-
-**Usage**:
-```bash
-poetry run python -m src.cli --theme executive https://linkedin.com/in/username
-```
-
----
-
-### 4. 📘 Classic
-
-**Best for**: General professional use, traditional format
-
-**Features**:
-- Original single-column design
-- LinkedIn-inspired styling
-- Clean, professional layout
-- Conservative color scheme
-- Maximum compatibility
-
-**Colors**:
-- Primary: LinkedIn Blue (`#0a66c2`)
-- Accent: Green
-
-**Typography**: Segoe UI + Helvetica Neue
-
-**Usage**:
-```bash
-poetry run python -m src.cli --theme classic https://linkedin.com/in/username
-```
-
----
-
-## Theme Selection
-
-### Command Line
+Previews live in [`docs/themes/`](themes/). List everything from the CLI:
 
 ```bash
-# Using default theme (modern)
-poetry run python -m src.cli https://linkedin.com/in/username
-
-# Specifying a theme
-poetry run python -m src.cli --theme creative https://linkedin.com/in/username
-poetry run python -m src.cli --theme executive https://linkedin.com/in/username
-poetry run python -m src.cli --theme classic https://linkedin.com/in/username
-
-# List all available themes
-poetry run python -m src.cli --list-themes
+linkedin-cv --list-themes
 ```
 
-### Interactive Menu
+## Customising any theme
 
 ```bash
-./run.sh
-# Select option 1: Generate CV PDF
-# Theme selection will be prompted
+linkedin-cv --from-json examples/sample_profile.json \
+  --theme aurora \
+  --palette ocean \                 # ocean, forest, sunset, royal, rose, graphite
+  --color-accent '#f97316' \        # explicit colours beat the palette
+  --photo me.jpg --photo-shape rounded \
+  --email me@example.com --github octocat --link 'Blog=https://blog.dev' \
+  --hide publications --hide courses \
+  --page-size Letter --format html
 ```
 
----
+Colours map to the CSS custom properties every theme uses: `--primary-color`,
+`--secondary-color` and `--accent-color`.
 
-## Color Customization
+## Writing a theme
 
-All themes support custom color overrides for branding or personal preference.
+A theme is a folder in `src/linkedin_cv/pdf/templates/`. Add one and it is picked up
+automatically (CLI choices, `--list-themes`, the test suite):
 
-### Override Primary Color
+```
+src/linkedin_cv/pdf/templates/my-theme/
+├── theme.json        {"description": "...", "icon_color": "#2563eb"}
+├── cv_template.html  layout
+└── style.css         look
+```
+
+The smallest useful template reuses the shared layout and section macros:
+
+```jinja
+{% extends "_partials/layout.html" %}
+{% import "_partials/macros.html" as m with context %}
+{% block body %}
+<div class="page">
+    <header>{{ m.photo() }}<h1 class="name">{{ name }}</h1>{{ m.contact_list() }}</header>
+    {{ m.main_sections() }}   {# about, experience, education, projects, ... #}
+    {{ m.side_sections() }}   {# skills, languages, certifications, courses #}
+    {{ m.qr_block() }}
+</div>
+{% endblock %}
+```
+
+Every macro accepts a custom title, e.g. `m.experience_section("Work")`. The
+macros emit stable class names (`.section`, `.section-title`, `.entry`,
+`.entry-title`, `.entry-sub`, `.entry-meta`, `.tags`, `.tag`, `.contact-item`,
+`.profile-photo`) for the stylesheet to target. Entries with a logo get an
+`img.entry-logo` before `.entry-main`.
+
+`m.qr_block(caption)` renders one block per QR code; `%s` in the caption is
+replaced by the profile name, e.g. `m.qr_block("$ open %s")` gives
+`$ open LinkedIn` and `$ open GitHub`.
+
+Template context, beyond the raw profile fields:
+
+| Variable        | Meaning                                                         |
+| --------------- | --------------------------------------------------------------- |
+| `contact_items` | `[{kind, label, value, href}]`: email, phone, website, LinkedIn, GitHub, custom links |
+| `tech_stack`    | `[{category, skills}]` from the profile JSON or `--github-stack`; `m.tech_stack_section(title)` renders it |
+| `github_projects` | `[{category, projects: [{name, url, description}]}]` from `--github-projects`; `m.github_projects_section(title)` renders it |
+| `qr_codes`      | `[{label, url, image}]`: LinkedIn, plus GitHub when given; empty with `--no-qr-code` |
+| `job.logo`, `edu.logo` | Company / school logo as a data URI, or `None` (show initials instead) |
+| `photo_shape`   | `circle` / `rounded` / `square`, or `None` for the theme default |
+| `icon_color`    | Colour for inline SVG icons (see below)                        |
+| `theme_css`     | Shared + theme + override CSS, inlined by the layout            |
+
+### WeasyPrint rules of thumb
+
+PDFs are rendered by WeasyPrint, which paginates differently from a browser.
+These rules keep themes from breaking across pages:
+
+- **Columns: use floats, not flex or grid.** Flex and grid containers are not
+  split across pages, so a two-column layout pushes whole columns to the next
+  page. `float: left` for the sidebar and `margin-left` for the main column
+  paginates correctly.
+- **Never `break-inside: avoid` on a whole section**, only on entries. A long
+  Experience section cannot fit on one page and would be moved wholesale.
+- **No `flex-wrap` rows or `flex-direction: column` stacks** inside entries:
+  WeasyPrint mis-sizes them near page breaks. Use `display: inline-block` chips
+  and plain block flow.
+- **SVG icons ignore inherited `color`.** The icon macro sets the colour inline
+  from `icon_color` (from `theme.json`, or the user's primary colour).
+- **Dark themes:** set the background on `@page` so margins are painted too.
+- Use `@media screen` for browser-only chrome (page shadow, backdrop).
+
+Preview while you work:
 
 ```bash
-poetry run python -m src.cli --theme modern \
-  --color-primary "#FF5733" \
-  https://linkedin.com/in/username
+linkedin-cv --from-json examples/sample_profile.json --photo examples/avatar.jpg --theme my-theme
 ```
 
-### Override Accent Color
-
-```bash
-poetry run python -m src.cli --theme modern \
-  --color-accent "#C70039" \
-  https://linkedin.com/in/username
-```
-
-### Override Both Colors
-
-```bash
-poetry run python -m src.cli --theme executive \
-  --color-primary "#2C3E50" \
-  --color-accent "#E74C3C" \
-  https://linkedin.com/in/username
-```
-
-### Color Format
-
-- Must be in hexadecimal format: `#RRGGBB`
-- Both uppercase and lowercase accepted
-- Leading `#` is required
-
----
-
-## QR Code Integration
-
-All templates include optional QR codes linking to your LinkedIn profile.
-
-### Enable/Disable QR Codes
-
-```bash
-# Enable QR code (default)
-poetry run python -m src.cli --add-qr-code https://linkedin.com/in/username
-
-# Disable QR code
-poetry run python -m src.cli --no-qr-code https://linkedin.com/in/username
-```
-
-### QR Code Features
-
-- Automatically generated from LinkedIn profile URL
-- High error correction for reliability
-- Optimized size (70-80px) for scanning
-- Theme-specific styling:
-  - **Modern**: White container with shadow on gradient background
-  - **Creative**: Vibrant gradient background
-  - **Executive**: Formal border with divider line
-  - **Classic**: Simple footer placement
-
----
-
-## Template Comparison
-
-| Feature | Modern | Creative | Executive | Classic |
-|---------|--------|----------|-----------|---------|
-| **Layout** | Two-column | Three-column | Single-column | Single-column |
-| **Header Style** | Gradient | Bold Color Block | Centered Elegant | Simple |
-| **Typography** | Sans-serif | Bold Sans-serif | Serif | Sans-serif |
-| **Skill Display** | Progress Bars | Gradient Badges | Grid List | Simple List |
-| **Experience** | Timeline | Cards | Traditional | List |
-| **Best For** | Tech/Modern | Creative/Startup | Executive/Traditional | General |
-| **Visual Impact** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
-| **Professional** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| **Print Friendly** | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-
----
-
-## Template Structure
-
-Each template consists of:
-
-```
-src/pdf/templates/{theme}/
-├── cv_template.html    # HTML structure with Jinja2 variables
-└── style.css           # Theme-specific CSS styling
-```
-
-### Template Variables
-
-All templates use the following Jinja2 variables from profile data:
-
-**Personal Information**:
-- `name` - Full name
-- `headline` - Professional headline
-- `location` - Geographic location
-- `profile_image_data` - Base64 encoded profile picture
-- `linkedin_url` - LinkedIn profile URL
-- `qr_code` - QR code data URI (optional)
-
-**Contact Information**:
-- `email` - Email address
-- `phone` - Phone number
-- `website` - Personal website
-
-**Professional Data**:
-- `about` - Professional summary
-- `experience` - List of work experiences
-- `education` - List of educational background
-- `skills` - List of skills
-- `certifications` - List of certifications
-- `projects` - List of projects
-- `volunteer` - Volunteer experience
-- `languages` - Languages spoken
-
----
-
-## Creating Custom Templates
-
-To create your own template:
-
-1. Create a new directory in `src/pdf/templates/`:
-   ```bash
-   mkdir src/pdf/templates/mytheme
-   ```
-
-2. Create HTML template (`cv_template.html`):
-   ```html
-   <!DOCTYPE html>
-   <html>
-   <head>
-       <meta charset="UTF-8">
-       <title>{{ name }} - CV</title>
-   </head>
-   <body>
-       <h1>{{ name }}</h1>
-       <p>{{ headline }}</p>
-       <!-- Add more sections using Jinja2 variables -->
-   </body>
-   </html>
-   ```
-
-3. Create stylesheet (`style.css`):
-   ```css
-   body {
-       font-family: Arial, sans-serif;
-       color: #333;
-   }
-   h1 {
-       color: var(--primary-color, #000);
-   }
-   ```
-
-4. Use the custom template:
-   ```bash
-   poetry run python -m src.cli --theme mytheme https://linkedin.com/in/username
-   ```
-
-### Color Variables
-
-Templates can use CSS variables for color customization:
-
-- `--primary-color` - Main brand color
-- `--accent-color` - Secondary highlight color
-- `--primary-dark` - Darker shade of primary
-- `--primary-light` - Lighter shade of primary
-- `--text-primary` - Main text color
-- `--text-secondary` - Secondary text color
-- `--background-white` - Background color
-
----
-
-## Troubleshooting
-
-### Template Not Found
-
-```
-Error: Invalid theme: 'mytheme'. Available themes: modern, creative, executive, classic
-```
-
-**Solution**: Use `--list-themes` to see available options or check spelling.
-
-### Colors Not Applied
-
-**Issue**: Custom colors not showing up in PDF.
-
-**Solutions**:
-1. Verify hex format includes `#` prefix
-2. Check that template uses CSS variables (`var(--primary-color)`)
-3. Ensure colors are valid 6-digit hex codes
-
-### QR Code Not Appearing
-
-**Issue**: QR code section missing from PDF.
-
-**Solutions**:
-1. Verify `--add-qr-code` flag is set (enabled by default)
-2. Check that a valid LinkedIn URL was provided
-3. Ensure `qrcode` package is installed: `poetry install`
-
-### Layout Issues
-
-**Issue**: Content overlapping or misaligned.
-
-**Solutions**:
-1. Try a different theme suited to your content volume
-2. Very long text may require layout adjustments
-3. Check for special characters in profile data
-
----
-
-## Best Practices
-
-### Theme Selection
-
-1. **Match your industry**: 
-   - Tech → Modern
-   - Creative → Creative
-   - Finance/Legal → Executive
-   - General → Classic
-
-2. **Consider the recipient**:
-   - Startup → Creative or Modern
-   - Corporation → Executive or Classic
-   - Creative agency → Creative
-   - Tech company → Modern
-
-3. **Content volume**:
-   - Extensive experience → Modern (two-column fits more)
-   - Concise profile → Executive (single-column, elegant)
-   - Mixed content → Creative (three-column layout)
-
-### Color Customization
-
-1. **Brand alignment**: Use company colors for internal applications
-2. **Readability**: Ensure sufficient contrast (dark text on light background)
-3. **Professional tone**: Avoid overly bright or neon colors
-4. **Consistency**: Use complementary colors that work together
-
-### QR Codes
-
-1. **When to include**:
-   - ✅ Digital submission (PDF via email/portal)
-   - ✅ Print copies for networking events
-   - ✅ Portfolio presentations
-
-2. **When to exclude**:
-   - ❌ ATS (Applicant Tracking Systems) - may cause parsing issues
-   - ❌ Plain text resume requirements
-   - ❌ When specifically instructed not to include
-
----
-
-## Examples
-
-### Example 1: Tech Startup Application
-
-```bash
-poetry run python -m src.cli \
-  --theme creative \
-  --color-primary "#5851DB" \
-  --color-accent "#01FF89" \
-  --add-qr-code \
-  https://linkedin.com/in/username
-```
-
-### Example 2: Financial Services Role
-
-```bash
-poetry run python -m src.cli \
-  --theme executive \
-  --color-primary "#1e3a8a" \
-  --no-qr-code \
-  https://linkedin.com/in/username
-```
-
-### Example 3: General Professional Use
-
-```bash
-poetry run python -m src.cli \
-  --theme modern \
-  https://linkedin.com/in/username
-```
-
-### Example 4: Creative Portfolio
-
-```bash
-poetry run python -m src.cli \
-  --theme creative \
-  --add-qr-code \
-  https://linkedin.com/in/username
-```
-
----
-
-## Template Development
-
-### Testing Templates
-
-Test your template with sample data:
-
-```bash
-# Generate with test profile
-poetry run pytest tests/test_template_manager.py -v
-
-# Visual inspection
-poetry run python -m src.cli --theme yourtheme test-profile
-```
-
-### Template Guidelines
-
-1. **Responsive design**: Consider different content volumes
-2. **Print optimization**: Use `@media print` for printer-friendly styles
-3. **Page breaks**: Use `page-break-inside: avoid` for sections
-4. **Font loading**: Use web-safe fonts or embed fonts
-5. **Color variables**: Support CSS variable overrides
-
----
-
-## Support
-
-For issues or questions about templates:
-
-1. Check this documentation
-2. Review existing templates in `src/pdf/templates/`
-3. Open an issue on GitHub with template name and issue description
-
----
-
-**Last Updated**: v0.6.0  
-**Templates**: 4 (Modern, Creative, Executive, Classic)  
-**Customization**: Colors, QR codes, Layout
+The integration suite renders every discovered theme and fails if a theme loses
+content or spreads the sample profile over too many pages.

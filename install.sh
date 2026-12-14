@@ -4,7 +4,7 @@
 #
 # This script provides two installation modes:
 # 1. System Installation: Installs globally with 'linkedin-cv' command
-# 2. Development Installation: Installs with Poetry for local testing
+# 2. Development Installation: Installs with uv for local testing
 #
 # Usage: ./install.sh [--system|--dev|--both] [--dry-run]
 #
@@ -73,7 +73,7 @@ fi
 if [[ -f "$DEV_MARKER" ]]; then
     HAS_DEV=true
     print_success "Development installation detected"
-    print_info "LinkedIn CV is installed locally with Poetry"
+    print_info "LinkedIn CV is installed locally with uv"
 fi
 
 # Show current status
@@ -117,7 +117,7 @@ if [[ -z "$INSTALL_MODE" ]] && [[ "$DRY_RUN" == false ]]; then
     echo -e "     • Available system-wide"
     echo -e "     • Easier to use\n"
     echo -e "  ${GREEN}2)${NC} ${BOLD}Development Installation${NC}"
-    echo -e "     • Installs locally with Poetry"
+    echo -e "     • Installs locally with uv"
     echo -e "     • For testing and development"
     echo -e "     • Run with './run.sh'\n"
     echo -e "  ${GREEN}3)${NC} ${BOLD}Both System + Development${NC}"
@@ -150,11 +150,11 @@ check_python() {
         
         print_success "Python found: $PYTHON_VERSION"
         
-        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 9 ]]; then
-            print_success "Python version is compatible (>= 3.9)"
+        if [[ "$PYTHON_MAJOR" -ge 3 ]] && [[ "$PYTHON_MINOR" -ge 10 ]]; then
+            print_success "Python version is compatible (>= 3.10)"
             return 0
         else
-            print_error "Python version must be >= 3.9"
+            print_error "Python version must be >= 3.10"
             print_info "Current version: $PYTHON_VERSION"
             return 1
         fi
@@ -176,29 +176,25 @@ if ! check_python; then
     fi
 fi
 
-# Check and Install Poetry
-print_header "Step 2: Checking Poetry Installation"
+# Check and Install uv
+print_header "Step 2: Checking uv Installation"
 
-if command -v poetry &> /dev/null; then
-    POETRY_VERSION=$(poetry --version | cut -d' ' -f3 | tr -d ')')
-    print_success "Poetry found: $POETRY_VERSION"
+# uv installs to ~/.local/bin, which may not be on PATH yet
+export PATH="$HOME/.local/bin:$PATH"
+
+if command -v uv &> /dev/null; then
+    print_success "uv found: $(uv --version | cut -d' ' -f2)"
 else
-    print_warning "Poetry not found"
-    print_info "Installing Poetry..."
-    curl -sSL https://install.python-poetry.org | python3 -
-    export PATH="$HOME/.local/bin:$PATH"
+    print_warning "uv not found"
+    print_info "Installing uv..."
+    curl -LsSf https://astral.sh/uv/install.sh | sh
     
-    if command -v poetry &> /dev/null; then
-        print_success "Poetry installed successfully"
+    if command -v uv &> /dev/null; then
+        print_success "uv installed successfully"
     else
-        print_error "Poetry installation failed"
+        print_error "uv installation failed"
         exit 1
     fi
-fi
-
-# Ensure Poetry is in PATH
-if ! command -v poetry &> /dev/null; then
-    export PATH="$HOME/.local/bin:$PATH"
 fi
 
 # Install System Dependencies
@@ -269,15 +265,11 @@ if [[ "$INSTALL_MODE" == "system" ]] || [[ "$INSTALL_MODE" == "both" ]]; then
     
     print_step "Installing LinkedIn CV globally..."
     
-    # Configure Poetry
-    poetry config virtualenvs.create true --local
-    poetry config virtualenvs.in-project false --local
-    
     # Install dependencies
     print_info "Installing Python dependencies..."
-    if poetry install --no-interaction --quiet 2>&1 | tee /tmp/poetry-install.log | grep -q "error\|Error\|ERROR"; then
+    if uv sync --quiet 2>&1 | tee /tmp/uv-sync.log | grep -q "error\|Error\|ERROR"; then
         print_error "Failed to install Python dependencies"
-        print_info "Check /tmp/poetry-install.log for details"
+        print_info "Check /tmp/uv-sync.log for details"
         exit 1
     fi
     print_success "Python dependencies installed"
@@ -304,7 +296,7 @@ cd "$PROJECT_DIR"
 
 # If arguments provided, run CLI directly
 if [ $# -gt 0 ]; then
-    exec poetry run python -m src.cli "$@"
+    exec uv run python -m linkedin_cv.cli "$@"
 fi
 
 # Otherwise, show interactive menu (reuse run.sh)
@@ -312,7 +304,7 @@ if [ -f "$PROJECT_DIR/run.sh" ]; then
     exec bash "$PROJECT_DIR/run.sh"
 else
     # Fallback: run CLI with no args (will prompt for input)
-    exec poetry run python -m src.cli
+    exec uv run python -m linkedin_cv.cli
 fi
 EOF
     
@@ -330,12 +322,10 @@ EOF
     # Install dependencies in the installation directory
     print_info "Installing dependencies in installation directory..."
     cd "$INSTALL_DIR"
-    poetry config virtualenvs.create true --local
-    poetry config virtualenvs.in-project false --local
     
-    if ! poetry install --no-interaction 2>&1 | tee /tmp/poetry-install-system.log; then
+    if ! uv sync 2>&1 | tee /tmp/uv-sync-system.log; then
         print_error "Failed to install Python dependencies"
-        print_info "Check /tmp/poetry-install-system.log for details"
+        print_info "Check /tmp/uv-sync-system.log for details"
         cd "$SCRIPT_DIR"
         exit 1
     fi
@@ -343,7 +333,7 @@ EOF
     
     # Install Playwright browsers
     print_info "Installing Playwright browsers (this may take a few minutes)..."
-    if ! poetry run playwright install chromium --with-deps 2>&1 | tee /tmp/playwright-install.log; then
+    if ! uv run playwright install chromium --with-deps 2>&1 | tee /tmp/playwright-install.log; then
         print_warning "Playwright browser installation had issues"
         print_info "You may need to run: playwright install chromium --with-deps"
     else
@@ -371,24 +361,20 @@ if [[ "$INSTALL_MODE" == "dev" ]] || [[ "$INSTALL_MODE" == "both" ]]; then
     
     print_step "Installing LinkedIn CV for development..."
     
-    # Configure Poetry
-    poetry config virtualenvs.create true --local
-    poetry config virtualenvs.in-project false --local
-    
     # Install dependencies
     print_info "Installing Python dependencies..."
-    if ! poetry install --no-interaction 2>&1 | tee /tmp/poetry-install-dev.log; then
+    if ! uv sync 2>&1 | tee /tmp/uv-sync-dev.log; then
         print_error "Failed to install Python dependencies"
-        print_info "Check /tmp/poetry-install-dev.log for details"
+        print_info "Check /tmp/uv-sync-dev.log for details"
         exit 1
     fi
     print_success "Python dependencies installed"
     
     # Install Playwright browsers
     print_info "Installing Playwright browsers (this may take a few minutes)..."
-    if ! poetry run playwright install chromium --with-deps 2>&1 | tee /tmp/playwright-install-dev.log; then
+    if ! uv run playwright install chromium --with-deps 2>&1 | tee /tmp/playwright-install-dev.log; then
         print_warning "Playwright browser installation had issues"
-        print_info "You may need to run: poetry run playwright install chromium --with-deps"
+        print_info "You may need to run: uv run playwright install chromium --with-deps"
     else
         print_success "Playwright browsers installed"
     fi
