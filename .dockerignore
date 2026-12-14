@@ -55,3 +55,6 @@ test.sh
 # Development
 .editorconfig
 .pre-commit-config.yaml
+
+# The author's example CVs are docs, not needed in the image
+examples/alex-colls-outumuro/
