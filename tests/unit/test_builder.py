@@ -46,6 +46,30 @@ async def test_github_qr_code_only_when_a_github_profile_is_given(tmp_path):
     assert '<img class="qr-code"' not in off
 
 
+async def test_github_stack_is_fetched_only_when_asked(monkeypatch, tmp_path):
+    asked = []
+
+    async def fake_fetch(github):
+        asked.append(github)
+        if github == "no-readme":
+            raise OSError("404")
+        return [{"category": "Languages", "skills": ["Rust", "Go"]}]
+
+    monkeypatch.setattr("linkedin_cv.pdf.builder.fetch_tech_stack", fake_fetch)
+    data = {"name": "Jo Doe", "username": "jo"}
+
+    async def render(github, stack):
+        opts = CVOptions(contact={"github": github}, github_stack=stack)
+        path = await build_cv(data, tmp_path, theme="minimal", output_format="html", options=opts)
+        return path.read_text()
+
+    assert "Rust · Go" not in await render("jo-dev", stack=False)
+    assert asked == []
+    assert "Rust · Go" in await render("jo-dev", stack=True)
+    assert "Tech Stack" not in await render("no-readme", stack=True)  # CV still written
+    assert asked == ["jo-dev", "no-readme"]
+
+
 async def test_logos_are_fetched_once_and_never_from_local_paths(monkeypatch):
     fetched = []
 

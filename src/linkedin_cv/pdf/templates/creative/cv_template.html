@@ -186,6 +186,16 @@
                 </section>
                 {% endif %}
 
+                {% if tech_stack %}
+                <section class="content-card">
+                    <div class="card-header">
+                        <h2 class="section-title">Tech Stack</h2>
+                        <div class="title-decoration"></div>
+                    </div>
+                    {{ m.tech_stack_rows() }}
+                </section>
+                {% endif %}
+
                 <!-- Education -->
                 {% if education and education|length > 0 %}
                 <section class="content-card">

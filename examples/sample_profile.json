@@ -65,6 +65,10 @@
     { "name": "Observability", "endorsements": 12 },
     { "name": "Technical Leadership", "endorsements": 10 }
   ],
+  "tech_stack": [
+    { "category": "Languages", "skills": ["Go", "Rust", "TypeScript", "SQL"] },
+    { "category": "Observability", "skills": ["Prometheus", "Grafana", "OpenTelemetry"] }
+  ],
   "languages": [
     { "name": "Spanish", "proficiency": "Native" },
     { "name": "English", "proficiency": "Full professional" },

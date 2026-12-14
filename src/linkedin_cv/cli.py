@@ -123,6 +123,7 @@ def build_options(o: SimpleNamespace, validator: SecurityValidator) -> CVOptions
         hide_sections=set(o.hide),
         page_size=o.page_size,
         qr_code=o.add_qr_code,
+        github_stack=o.github_stack,
     )
 
 
@@ -207,7 +208,7 @@ THEMES = list(discover_themes())
     "--add-qr-code/--no-qr-code",
     default=True,
     show_default=True,
-    help="QR code linking to the LinkedIn profile.",
+    help="QR codes linking to the LinkedIn profile (and GitHub, with --github).",
 )
 @click.option(
     "-t",
@@ -231,7 +232,12 @@ THEMES = list(discover_themes())
 @click.option("--email", help="Contact email.")
 @click.option("--phone", help="Contact phone number.")
 @click.option("--website", help="Personal website URL.")
-@click.option("--github", help="GitHub username or URL.")
+@click.option("--github", help="GitHub username or URL (also adds a GitHub QR code).")
+@click.option(
+    "--github-stack",
+    is_flag=True,
+    help="Add a Tech Stack section read from the GitHub profile README (needs --github).",
+)
 @click.option(
     "--linkedin", help="LinkedIn URL or username shown in contacts (defaults to the profile URL)."
 )

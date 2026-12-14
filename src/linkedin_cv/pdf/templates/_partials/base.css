@@ -25,6 +25,10 @@ body.photo-rounded .profile-photo img { border-radius: 18%; }
 body.photo-square .profile-photo,
 body.photo-square .profile-photo img { border-radius: 0; }
 
+/* Tech stack: one line per group, "Languages  Python · Go · Rust" */
+.tech-row { margin: 0 0 4px; line-height: 1.45; break-inside: avoid; }
+.tech-cat { font-weight: 700; color: var(--primary-color, inherit); margin-right: 4px; }
+
 /* Keep entries whole across PDF page breaks */
 .entry, .experience-item, .education-item, .project-item, .cert-item { break-inside: avoid; }
 h2, h3 { break-after: avoid; }

@@ -89,6 +89,13 @@
         </section>
         {% endif %}
 
+        {% if tech_stack %}
+        <section class="section">
+            <h2 class="section-title">Tech Stack</h2>
+            {{ m.tech_stack_rows() }}
+        </section>
+        {% endif %}
+
         <!-- Education -->
         {% if education and education|length > 0 %}
         <section class="section">

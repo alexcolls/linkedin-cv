@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from linkedin_cv.github import fetch_tech_stack
 from linkedin_cv.pdf.generator import PDFGenerator
 from linkedin_cv.pdf.template_manager import CVOptions, contact_items
 from linkedin_cv.utils.image_processor import ImageProcessor
@@ -68,7 +69,7 @@ async def build_cv(
     profile_url: Optional[str] = None,
     output_file: Optional[Path] = None,
 ) -> Path:
-    """Fetch the photo and logos, add the QR codes, render and write the CV.
+    """Fetch the photo, logos and GitHub tech stack, add the QR codes, render and write the CV.
 
     Args:
         output_dir: Folder for ``<username>/<username>_<theme>_<timestamp>.<ext>``.
@@ -109,8 +110,14 @@ async def build_cv(
 
     await add_logos(data)
 
+    github = {**(data.get("contact_info") or {}), **options.contact}.get("github") or ""
+    if options.github_stack:
+        try:
+            data["tech_stack"] = await fetch_tech_stack(github)
+        except Exception as e:  # a missing README must not cost the user their CV
+            logger.warning("github_stack_unavailable", github=github, error=str(e))
+
     if options.qr_code:
-        github = {**(data.get("contact_info") or {}), **options.contact}.get("github") or ""
         targets = [("LinkedIn", url)] if url else []
         targets += [(i["label"], i["href"]) for i in contact_items({"github": github})]
         qr = QRGenerator(box_size=10, border=1)

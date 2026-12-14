@@ -92,6 +92,14 @@
 {% endcall %}{% endif %}
 {%- endmacro %}
 
+{% macro tech_stack_rows() -%}
+{% for group in tech_stack %}<p class="tech-row"><span class="tech-cat">{{ group.category }}</span> {{ group.skills|join(" · ") }}</p>{% endfor %}
+{%- endmacro %}
+
+{% macro tech_stack_section(title="Tech Stack") -%}
+{% if tech_stack %}{% call section("tech_stack", title) %}{{ tech_stack_rows() }}{% endcall %}{% endif %}
+{%- endmacro %}
+
 {% macro skills_section(title="Skills", limit=30) -%}
 {% if skills %}{% call section("skills", title) %}
 <div class="tags skills">{% for s in skills[:limit] %}<span class="tag skill">{{ s.name if s is mapping else s }}</span>{% endfor %}</div>
@@ -170,6 +178,7 @@
 {% macro main_sections() -%}
 {{ about_section() }}
 {{ experience_section() }}
+{{ tech_stack_section() }}
 {{ education_section() }}
 {{ projects_section() }}
 {{ volunteer_section() }}

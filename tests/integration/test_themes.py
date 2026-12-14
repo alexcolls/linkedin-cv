@@ -56,6 +56,7 @@ def test_theme_renders_full_profile(theme, full_profile, tmp_path):
         "avery.quinn@example.com",
         "github.com/averyq",
         "Certified Kubernetes Administrator",
+        "OpenTelemetry",  # tech_stack
     ):
         assert expected.casefold() in text, f"{theme}: missing {expected!r}"
     images = [img for page in reader.pages for img in page.images]
