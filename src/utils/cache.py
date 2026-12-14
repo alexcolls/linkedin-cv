@@ -1,11 +1,12 @@
 """Caching utilities for performance optimization."""
+
 import hashlib
 import json
 import pickle
 import time
-from pathlib import Path
-from typing import Any, Optional, Callable
 from functools import wraps
+from pathlib import Path
+from typing import Any, Callable, Optional
 
 
 class SimpleCache:
@@ -71,10 +72,10 @@ class SimpleCache:
             return False
 
         try:
-            with open(metadata_path, 'r') as f:
+            with open(metadata_path) as f:
                 metadata = json.load(f)
 
-            timestamp = metadata.get('timestamp', 0)
+            timestamp = metadata.get("timestamp", 0)
             return (time.time() - timestamp) < self.ttl
         except Exception:
             return False
@@ -96,17 +97,17 @@ class SimpleCache:
             return None
 
         try:
-            if extension in ['txt', 'json', 'html', 'css']:
+            if extension in ["txt", "json", "html", "css"]:
                 # Text files
-                with open(cache_path, 'r', encoding='utf-8') as f:
+                with open(cache_path, encoding="utf-8") as f:
                     return f.read()
-            elif extension == 'json':
+            elif extension == "json":
                 # JSON files
-                with open(cache_path, 'r') as f:
+                with open(cache_path) as f:
                     return json.load(f)
             else:
                 # Binary files (images, pickled data)
-                with open(cache_path, 'rb') as f:
+                with open(cache_path, "rb") as f:
                     return f.read()
         except Exception:
             return None
@@ -124,20 +125,20 @@ class SimpleCache:
 
         try:
             # Write value
-            if extension in ['txt', 'json', 'html', 'css']:
+            if extension in ["txt", "json", "html", "css"]:
                 # Text files
-                with open(cache_path, 'w', encoding='utf-8') as f:
+                with open(cache_path, "w", encoding="utf-8") as f:
                     if isinstance(value, str):
                         f.write(value)
                     else:
                         f.write(str(value))
-            elif extension == 'json':
+            elif extension == "json":
                 # JSON files
-                with open(cache_path, 'w') as f:
+                with open(cache_path, "w") as f:
                     json.dump(value, f)
             else:
                 # Binary files
-                with open(cache_path, 'wb') as f:
+                with open(cache_path, "wb") as f:
                     if isinstance(value, bytes):
                         f.write(value)
                     else:
@@ -146,13 +147,13 @@ class SimpleCache:
 
             # Write metadata
             metadata = {
-                'timestamp': time.time(),
-                'key': key,
-                'extension': extension,
-                'size': cache_path.stat().st_size
+                "timestamp": time.time(),
+                "key": key,
+                "extension": extension,
+                "size": cache_path.stat().st_size,
             }
 
-            with open(metadata_path, 'w') as f:
+            with open(metadata_path, "w") as f:
                 json.dump(metadata, f)
 
         except Exception as e:
@@ -205,12 +206,12 @@ class SimpleCache:
         valid_count = sum(1 for meta in meta_files if self._is_valid(meta))
 
         return {
-            'entry_count': entry_count,
-            'valid_count': valid_count,
-            'expired_count': entry_count - valid_count,
-            'total_size_bytes': total_size,
-            'total_size_mb': total_size / (1024 * 1024),
-            'cache_dir': str(self.cache_dir)
+            "entry_count": entry_count,
+            "valid_count": valid_count,
+            "expired_count": entry_count - valid_count,
+            "total_size_bytes": total_size,
+            "total_size_mb": total_size / (1024 * 1024),
+            "cache_dir": str(self.cache_dir),
         }
 
     def cleanup_expired(self):
@@ -261,7 +262,9 @@ class ImageCache(SimpleCache):
         self.set(url, image_data, extension="img")
 
 
-def cached(cache_instance: SimpleCache, key_func: Optional[Callable] = None, ttl: Optional[int] = None):
+def cached(
+    cache_instance: SimpleCache, key_func: Optional[Callable] = None, ttl: Optional[int] = None
+):
     """Decorator to cache function results.
 
     Args:
@@ -277,6 +280,7 @@ def cached(cache_instance: SimpleCache, key_func: Optional[Callable] = None, ttl
         def download_image(url):
             return requests.get(url).content
     """
+
     def decorator(func):
         @wraps(func)
         def wrapper(*args, **kwargs):
@@ -309,6 +313,7 @@ def cached(cache_instance: SimpleCache, key_func: Optional[Callable] = None, ttl
                 cache_instance.ttl = original_ttl
 
         return wrapper
+
     return decorator
 
 

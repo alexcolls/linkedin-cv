@@ -3,10 +3,10 @@
 
 class LinkedInCVError(Exception):
     """Base exception for LinkedIn CV Generator."""
-    
+
     def __init__(self, message: str, troubleshooting_hint: str = None):
         """Initialize exception with message and optional troubleshooting hint.
-        
+
         Args:
             message: Error message
             troubleshooting_hint: Optional hint to help users resolve the issue
@@ -14,7 +14,7 @@ class LinkedInCVError(Exception):
         self.message = message
         self.troubleshooting_hint = troubleshooting_hint
         super().__init__(self.message)
-    
+
     def __str__(self):
         """String representation with troubleshooting hint if available."""
         if self.troubleshooting_hint:
@@ -24,10 +24,10 @@ class LinkedInCVError(Exception):
 
 class LinkedInAuthError(LinkedInCVError):
     """Exception raised for LinkedIn authentication errors."""
-    
+
     def __init__(self, message: str = "LinkedIn authentication required"):
         """Initialize authentication error.
-        
+
         Args:
             message: Error message
         """
@@ -44,10 +44,10 @@ class LinkedInAuthError(LinkedInCVError):
 
 class ParsingError(LinkedInCVError):
     """Exception raised when parsing LinkedIn profile HTML fails."""
-    
+
     def __init__(self, message: str, section: str = None):
         """Initialize parsing error.
-        
+
         Args:
             message: Error message
             section: Optional section name where parsing failed
@@ -56,7 +56,7 @@ class ParsingError(LinkedInCVError):
             full_message = f"Failed to parse {section} section: {message}"
         else:
             full_message = f"Parsing error: {message}"
-        
+
         troubleshooting = (
             "This usually happens when:\n"
             "  • LinkedIn changed their HTML structure\n"
@@ -73,10 +73,10 @@ class ParsingError(LinkedInCVError):
 
 class ScrapingError(LinkedInCVError):
     """Exception raised when scraping LinkedIn profile fails."""
-    
+
     def __init__(self, message: str, url: str = None):
         """Initialize scraping error.
-        
+
         Args:
             message: Error message
             url: Optional URL that failed to scrape
@@ -85,7 +85,7 @@ class ScrapingError(LinkedInCVError):
             full_message = f"Failed to scrape {url}: {message}"
         else:
             full_message = f"Scraping error: {message}"
-        
+
         troubleshooting = (
             "Common causes:\n"
             "  • Network connection issues\n"
@@ -104,10 +104,10 @@ class ScrapingError(LinkedInCVError):
 
 class PDFGenerationError(LinkedInCVError):
     """Exception raised when PDF generation fails."""
-    
+
     def __init__(self, message: str):
         """Initialize PDF generation error.
-        
+
         Args:
             message: Error message
         """
@@ -127,10 +127,10 @@ class PDFGenerationError(LinkedInCVError):
 
 class ConfigurationError(LinkedInCVError):
     """Exception raised for configuration errors."""
-    
+
     def __init__(self, message: str, config_key: str = None):
         """Initialize configuration error.
-        
+
         Args:
             message: Error message
             config_key: Optional configuration key that caused the error
@@ -139,7 +139,7 @@ class ConfigurationError(LinkedInCVError):
             full_message = f"Configuration error for '{config_key}': {message}"
         else:
             full_message = f"Configuration error: {message}"
-        
+
         troubleshooting = (
             "Check your configuration:\n"
             "  1. Make sure .env file exists (copy from .env.sample)\n"
@@ -152,10 +152,10 @@ class ConfigurationError(LinkedInCVError):
 
 class SessionError(LinkedInCVError):
     """Exception raised for session management errors."""
-    
+
     def __init__(self, message: str):
         """Initialize session error.
-        
+
         Args:
             message: Error message
         """
@@ -171,10 +171,10 @@ class SessionError(LinkedInCVError):
 
 class ValidationError(LinkedInCVError):
     """Exception raised for validation errors."""
-    
+
     def __init__(self, message: str, field: str = None):
         """Initialize validation error.
-        
+
         Args:
             message: Error message
             field: Optional field name that failed validation
@@ -183,5 +183,5 @@ class ValidationError(LinkedInCVError):
             full_message = f"Validation error for '{field}': {message}"
         else:
             full_message = f"Validation error: {message}"
-        
+
         super().__init__(full_message, "Check that all required fields have valid values")
