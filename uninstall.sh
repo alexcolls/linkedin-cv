@@ -99,7 +99,7 @@ fi
 
 if [[ "$DEV_INSTALLED" == true ]]; then
     echo -e "${CYAN}Development Installation:${NC}"
-    echo -e "  • Poetry environment in project"
+    echo -e "  • uv virtual environment (.venv) in project"
     echo -e "  • Marker: ${YELLOW}$DEV_MARKER${NC}"
     echo ""
 fi
@@ -149,22 +149,12 @@ fi
 if [[ "$DEV_INSTALLED" == true ]]; then
     print_header "Removing Development Installation"
     
-    # Check if Poetry is available
-    if command -v poetry &> /dev/null; then
-        print_step "Removing Poetry virtual environment..."
-        
-        # Ensure Poetry is in PATH
-        export PATH="$HOME/.local/bin:$PATH"
-        
-        # Try to remove the virtual environment
-        if poetry env list &> /dev/null; then
-            poetry env remove --all 2>/dev/null || true
-            print_success "Poetry virtual environment removed"
-        else
-            print_info "No Poetry virtual environment found"
-        fi
+    if [[ -d "$SCRIPT_DIR/.venv" ]]; then
+        print_step "Removing virtual environment..."
+        rm -rf "$SCRIPT_DIR/.venv"
+        print_success "Virtual environment removed"
     else
-        print_warning "Poetry not found - skipping virtual environment removal"
+        print_info "No virtual environment found"
     fi
     
     # Remove marker
@@ -251,7 +241,7 @@ fi
 
 if [[ "$DEV_INSTALLED" == true ]]; then
     print_info "Development installation removed:"
-    echo -e "  • Poetry environment cleaned"
+    echo -e "  • Virtual environment removed"
     echo -e "  • You can still reinstall with: ${YELLOW}./install.sh --dev${NC}"
     echo ""
 fi

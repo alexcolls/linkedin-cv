@@ -82,7 +82,7 @@ def main():
         print("\n💡 Try:")
         print("   1. Close Chrome completely")
         print("   2. Run this script again")
-        print("   3. Or log in using: poetry run python -m src.cli --login")
+        print("   3. Or log in using: uv run python -m src.cli --login")
         sys.exit(1)
 
     print(f"✅ Found {len(cookies)} LinkedIn cookies")
@@ -96,7 +96,7 @@ def main():
         json.dump(cookies, f, indent=2)
 
     print(f"✅ Saved to: {session_file}")
-    print("\n🎉 You can now run: poetry run python -m src.cli alex-colls-outumuro")
+    print("\n🎉 You can now run: uv run python -m src.cli alex-colls-outumuro")
 
 
 if __name__ == "__main__":

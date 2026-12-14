@@ -119,7 +119,7 @@ class PDFGenerationError(LinkedInCVError):
             "\n"
             "Try:\n"
             "  1. Check that profile data was extracted correctly\n"
-            "  2. Verify WeasyPrint is installed: poetry run pip list | grep -i weasyprint\n"
+            "  2. Verify WeasyPrint is installed: uv pip list | grep -i weasyprint\n"
             "  3. Try regenerating with --debug flag for more details"
         )
         super().__init__(f"PDF generation failed: {message}", troubleshooting)
