@@ -38,6 +38,9 @@ to write a theme.
 - **PDF or HTML** from the same renderer: one standalone file with inlined CSS
   and embedded images.
 - **Hide sections**, choose **A4 / Letter / Legal**.
+- **Any language**: `labels` in the profile JSON replace every word a theme
+  prints (section titles, contact labels, the QR caption), and `lang` sets the
+  page language. See [CV in another language](#cv-in-another-language).
 - **QR codes** to your LinkedIn profile, plus your GitHub profile when you pass
   `--github` (so CVs outside tech keep a single code).
 - **Tech stack from GitHub** for developer CVs: `--github-stack` reads the badges of
@@ -162,6 +165,43 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 ```
 
 [examples/sample_profile.json](examples/sample_profile.json) shows every section.
+
+### CV in another language
+
+LinkedIn's text comes as you wrote it; the words the theme adds stay English
+unless the profile JSON names them in `labels`. `lang` goes on `<html lang>`, so
+screen readers and spell checkers of the HTML output know the language:
+
+```json
+{
+  "lang": "es",
+  "labels": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "skills": "Aptitudes",
+    "languages": "Idiomas",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "qr": "Mi perfil de %s",
+    "cv": "Currículum"
+  }
+}
+```
+
+Every key is optional; a theme keeps its own English wording, e.g.
+"Professional Experience", for the ones left out. An unknown key is an error
+that lists the valid ones:
+
+| Keys | Replace |
+| ---- | ------- |
+| `about`, `experience`, `education`, `skills`, `tech_stack`, `languages`, `certifications`, `projects`, `volunteer`, `publications`, `honors`, `courses`, `github_projects`, `contact` | Section titles |
+| `email`, `phone`, `website`, `linkedin`, `github` | Contact labels |
+| `job_skills`, `grade`, `activities`, `credential_id`, `verification` | Words inside entries: before a role's skills, a degree's grade and activities, a certificate's ID and link |
+| `qr` | QR code caption; `%s` becomes the site, e.g. "LinkedIn" |
+| `cv` | The document title, after your name |
+
+From Python, put the same keys in the profile dict.
 
 ## Use it from Python
 
