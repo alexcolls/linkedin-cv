@@ -141,7 +141,7 @@ linkedin-cv you --color-primary '#0f766e' --color-accent '#f59e0b'
 | | `--headless/--no-headless` | Browser visibility |
 | | `--extract-html` / `--parse-html USER` / `--generate-pdf USER` | Step-by-step workflow (see [docs/WORKFLOW.md](docs/WORKFLOW.md)) |
 | Batch | `--batch-file CSV` / `--create-sample-csv` / `--max-concurrent N` | Many profiles at once |
-| Other | `--list-themes` / `--generate-key` / `--debug` / `--no-banner` | |
+| Other | `--list-themes` / `--version` / `--generate-key` / `--debug` / `--no-banner` | |
 
 `linkedin-cv --help` prints the same list.
 
@@ -208,8 +208,8 @@ From Python, put the same keys in the profile dict.
 Install a release into another project (Python 3.11.5+):
 
 ```bash
-uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v1.2.0/linkedin_cv-1.2.0-py3-none-any.whl"
-# or: pip install https://github.com/alexcolls/linkedin-cv/releases/download/v1.2.0/linkedin_cv-1.2.0-py3-none-any.whl
+uv add "linkedin-cv @ https://github.com/alexcolls/linkedin-cv/releases/download/v1.2.1/linkedin_cv-1.2.1-py3-none-any.whl"
+# or: pip install https://github.com/alexcolls/linkedin-cv/releases/download/v1.2.1/linkedin_cv-1.2.1-py3-none-any.whl
 ```
 
 Then build CVs from any profile dict in the [Profile JSON](#profile-json) format:

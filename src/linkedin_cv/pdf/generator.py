@@ -59,10 +59,7 @@ class PDFGenerator:
             base_url = str(self.template_manager.templates_dir / self.theme) + "/"
             HTML(string=html, base_url=base_url).write_pdf(output_path)
         except Exception as e:
-            raise PDFGenerationError(
-                f"Failed to generate PDF: {e}",
-                context={"output_path": output_path, "theme": self.theme},
-            ) from e
+            raise PDFGenerationError(f"{e} (theme {self.theme}, writing {output_path})") from e
 
     def validate_template(self, template_path: str) -> bool:
         """Return True if the file parses as a Jinja2 template."""

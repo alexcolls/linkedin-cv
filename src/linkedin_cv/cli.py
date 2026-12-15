@@ -16,6 +16,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
+from linkedin_cv import __version__
 from linkedin_cv.exceptions import LinkedInCVError
 from linkedin_cv.pdf.builder import build_cv, resolve_username
 from linkedin_cv.pdf.template_manager import (
@@ -187,6 +188,7 @@ THEMES = list(discover_themes())
     help="CV theme (see --list-themes).",
 )
 @click.option("--list-themes", is_flag=True, help="List themes and palettes, then exit.")
+@click.version_option(__version__, prog_name="linkedin-cv", message="%(prog)s %(version)s")
 @click.option(
     "--palette",
     type=click.Choice(list(PALETTES), case_sensitive=False),
