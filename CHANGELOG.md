@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Added
+- CVs in any language: `labels` in the profile JSON replace every word a theme prints
+  (section titles, contact labels, words inside entries, the QR code caption and the
+  document title), and `lang` sets `<html lang>`. Themes keep their own English
+  wording for the labels left out, so English CVs don't change; an unknown key is an
+  error. See "CV in another language" in the README.
+- Custom themes get `label(key, default)` and `lang` in the template context.
+
+### Changed
+- A QR code image's alt text is its caption.
+
+### Fixed
+- A value missing from the profile prints as nothing instead of "None", in the themes
+  and in custom templates: modern and creative showed a certification without an
+  issuer that way.
+- Executive no longer leaves a dangling bullet when a volunteering organisation or a
+  certification issuer is missing, and classic prints courses given as
+  `{"name": ...}` by name instead of as raw data.
+
 ## [1.1.1] - 2026-12-14
 
 ### Fixed
@@ -580,7 +601,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.2.0
 [1.1.1]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.1
 [1.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.0
 [1.0.5]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.0.5

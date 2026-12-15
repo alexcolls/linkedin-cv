@@ -65,7 +65,8 @@ The smallest useful template reuses the shared layout and section macros:
 {% endblock %}
 ```
 
-Every macro accepts a custom title, e.g. `m.experience_section("Work")`. The
+Every macro accepts a custom title, e.g. `m.experience_section("Work")`; a
+profile's `labels` still take precedence over it. The
 macros emit stable class names (`.section`, `.section-title`, `.entry`,
 `.entry-title`, `.entry-sub`, `.entry-meta`, `.tags`, `.tag`, `.contact-item`,
 `.profile-photo`) for the stylesheet to target. Entries with a logo get an
@@ -79,7 +80,9 @@ Template context, beyond the raw profile fields:
 
 | Variable        | Meaning                                                         |
 | --------------- | --------------------------------------------------------------- |
-| `contact_items` | `[{kind, label, value, href}]`: email, phone, website, LinkedIn, GitHub, custom links |
+| `contact_items` | `[{kind, label, value, href}]`: email, phone, website, LinkedIn, GitHub, custom links; `label` is already translated |
+| `label(key, default)` | The profile's label for `key` (see `LABEL_KEYS` in `template_manager.py`), else `default`: write `{{ label("experience", "Work History") }}` for every word the theme prints, so it can be translated |
+| `lang`          | The page language from the profile; the shared layout puts it on `<html lang>` |
 | `tech_stack`    | `[{category, skills}]` from the profile JSON or `--github-stack`; `m.tech_stack_section(title)` renders it |
 | `github_projects` | `[{category, projects: [{name, url, description}]}]` from `--github-projects`; `m.github_projects_section(title)` renders it |
 | `qr_codes`      | `[{label, url, image}]`: LinkedIn, plus GitHub when given; empty with `--no-qr-code` |
