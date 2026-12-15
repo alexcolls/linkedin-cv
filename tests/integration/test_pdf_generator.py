@@ -1,5 +1,8 @@
 """Tests for PDFGenerator class."""
 
+import pytest
+
+from linkedin_cv.exceptions import PDFGenerationError
 from linkedin_cv.pdf.generator import PDFGenerator
 
 
@@ -54,6 +57,13 @@ class TestPDFGenerator:
         # Should not raise exception
         generator.generate(minimal_data, str(output_file))
         assert output_file.exists()
+
+    def test_a_failed_write_names_its_cause(self, sample_profile_data, tmp_path):
+        """A PDF that can't be written raises PDFGenerationError with the reason."""
+        unwritable = tmp_path / "missing-folder" / "cv.pdf"
+
+        with pytest.raises(PDFGenerationError, match="No such file"):
+            PDFGenerator().generate(sample_profile_data, str(unwritable))
 
     def test_validate_template_valid(self, tmp_path):
         """Test template validation with valid template."""
