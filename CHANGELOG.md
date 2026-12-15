@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-15
+
+### Added
+- `linkedin-cv --version` prints `linkedin-cv <version>`, so tools that run the
+  command, such as linkedin-spider, can check which release is installed.
+
+### Fixed
+- A PDF that can't be rendered or written, e.g. on a full disk, reports the real
+  cause with the theme and output path, instead of a `TypeError`.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
@@ -601,7 +611,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚡ Async scraping for better performance
 - 🔧 Development tools integration (Black, Flake8, MyPy, isort, pre-commit)
 
-[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/alexcolls/linkedin-cv/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.2.1
 [1.2.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.2.0
 [1.1.1]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.1
 [1.1.0]: https://github.com/alexcolls/linkedin-cv/releases/tag/v1.1.0
