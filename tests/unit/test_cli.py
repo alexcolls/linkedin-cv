@@ -17,6 +17,14 @@ class TestCLI:
         assert result.exit_code == 0
         assert "LinkedIn profile URL" in result.output or "PROFILE_URL" in result.output
 
+    def test_cli_version(self):
+        from linkedin_cv import __version__
+
+        result = CliRunner().invoke(main, ["--version"])
+
+        assert result.exit_code == 0
+        assert result.output == f"linkedin-cv {__version__}\n"
+
     def test_normalize_profile_url_full(self):
         """Test URL normalization with full URL."""
         url = "https://www.linkedin.com/in/john-doe/"
